@@ -28,9 +28,9 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 button:disabled{opacity:.5;cursor:not-allowed}
 [hidden]{display:none!important}
 #screen{min-height:100dvh}
-.app-shell{max-width:1440px;margin:auto;padding:14px clamp(14px,5vw,72px) 125px}
-.app-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 22px;min-height:46px}
-.brand{font-size:21px;font-weight:760;letter-spacing:-.06em}
+.app-shell{max-width:1440px;margin:auto;padding:76px clamp(14px,5vw,72px) 125px}
+.app-top{position:fixed;top:0;left:0;transform:none;z-index:25;display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin:0;min-height:62px;padding:8px clamp(14px,5vw,72px);background:var(--paper)}
+.brand{font-size:17px;font-weight:760;letter-spacing:-.045em;text-transform:uppercase}
 .top-actions{display:flex;align-items:center;gap:10px}
 .round-icon{
   width:42px;height:42px;border-radius:50%;border:1px solid var(--line);
@@ -290,6 +290,22 @@ button:disabled{opacity:.5;cursor:not-allowed}
 @keyframes profileAppear{to{opacity:1;transform:scale(1)}}
 .coach-clock{transform-box:fill-box;transform-origin:center}
 .nav-anim-coach .coach-clock{animation:clockAppear .65s .1s ease both}
+/* COACH: cronómetro neutro; al entrar, el icono se colorea progresivamente */
+.coach-face{fill:#007AFF;fill-opacity:0;stroke:#8E8E93}
+.coach-outline{stroke:#8E8E93}
+.coach-center{fill:#8E8E93}
+.coach-hands{stroke:#8E8E93}
+.navbar button.active[data-tab="COACH"] .coach-face{animation:coachFaceColor 1.8s cubic-bezier(.2,.7,.25,1) forwards}
+.navbar button.active[data-tab="COACH"] .coach-outline{animation:coachOutlineColor 1.8s cubic-bezier(.2,.7,.25,1) forwards}
+.navbar button.active[data-tab="COACH"] .coach-center{animation:coachCenterColor 1.8s cubic-bezier(.2,.7,.25,1) forwards}
+.navbar button.active[data-tab="COACH"] .coach-hands{animation:coachHandsColor 1.8s cubic-bezier(.2,.7,.25,1) forwards}
+.navbar button.active[data-tab="COACH"] .coach-hand-minute,
+.navbar button.active[data-tab="COACH"] .coach-hand-second{transform-box:view-box;transform-origin:12px 13px;animation:coachHandsMove 1.8s cubic-bezier(.2,.7,.25,1) forwards}
+@keyframes coachFaceColor{0%{fill-opacity:0}100%{fill-opacity:.2}}
+@keyframes coachOutlineColor{0%{stroke:#8E8E93}100%{stroke:#007AFF}}
+@keyframes coachCenterColor{0%{fill:#8E8E93}100%{fill:#007AFF}}
+@keyframes coachHandsColor{0%{stroke:#8E8E93}100%{stroke:#007AFF}}
+@keyframes coachHandsMove{to{transform:rotate(180deg)}}
 .nav-anim-inicio .coach-clock,.nav-anim-entrenar .coach-clock,.nav-anim-calendario .coach-clock,.nav-anim-progreso .coach-clock{animation:clockReturn .5s ease both}
 @keyframes clockReturn{0%{opacity:.2;transform:scale(.45) rotate(-35deg)}65%{opacity:1;transform:scale(1.15) rotate(8deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
 .coach-person{transform-origin:center}
@@ -304,12 +320,20 @@ button:disabled{opacity:.5;cursor:not-allowed}
   75%{transform:translateX(-2px)}
   100%{transform:translateX(0);opacity:1}
 }
-.calendar-clock{opacity:0;transform:scale(.4)}
-.nav-anim-calendario .calendar-clock{animation:clockAppear .65s ease forwards}
-@keyframes clockAppear{
-  0%{opacity:0;transform:scale(.35) rotate(-45deg)}
-  65%{opacity:1;transform:scale(1.13) rotate(8deg)}
-  100%{opacity:1;transform:scale(1) rotate(0)}
+.calendar-sheet{transform-box:fill-box;transform-origin:center}
+.nav-anim-calendario .calendar-sheet{animation:calendarMove .58s cubic-bezier(.2,.8,.2,1) both}
+.calendar-one{opacity:0;transform-box:fill-box;transform-origin:center}
+.nav-anim-calendario .calendar-one{animation:calendarOneIn .38s .28s cubic-bezier(.2,.8,.2,1) both}
+@keyframes calendarMove{
+  0%{transform:translateY(0) rotate(0)}
+  35%{transform:translateY(-2px) rotate(-7deg)}
+  68%{transform:translateY(1px) rotate(4deg)}
+  100%{transform:translateY(0) rotate(0)}
+}
+@keyframes calendarOneIn{
+  0%{opacity:0;transform:scale(.35) translateY(2px)}
+  70%{opacity:1;transform:scale(1.18) translateY(0)}
+  100%{opacity:1;transform:scale(1)}
 }
 .progress-bar{transform-box:fill-box;transform-origin:bottom}
 .nav-anim-progreso .progress-bar{animation:barGrow .65s cubic-bezier(.2,.8,.2,1) both}
@@ -341,6 +365,22 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .weekly-chart-track i{display:block;width:100%;min-height:0;background:linear-gradient(180deg,#007AFF,#0066CC);border-radius:8px 8px 4px 4px;transition:height .45s ease}
 .weekly-chart-day b{font-size:10px;text-transform:capitalize}
 .weekly-chart-day small{font-size:8px;color:var(--muted);min-height:10px;text-align:center}
+/* PROGRESO · indicadores circulares y barras de registro */
+.registration-overview{display:grid;grid-template-columns:92px minmax(0,1fr);align-items:center;gap:17px;margin-top:12px}
+.registration-ring{--ring-value:0%;width:88px;height:88px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#007AFF var(--ring-value),#E5E5EA 0);position:relative;flex:none}
+.registration-ring:before{content:"";position:absolute;inset:8px;border-radius:50%;background:#fff}
+.registration-ring strong{position:relative;font-size:19px;letter-spacing:-.05em}
+.registration-ring small{position:relative;display:block;font-size:8px;color:var(--muted);text-align:center;margin-top:-20px}
+.registration-copy{min-width:0}
+.registration-copy p{margin:5px 0 0}
+.zone-registration{display:grid;grid-template-columns:42px minmax(0,1fr) 34px;align-items:center;gap:11px;margin-top:17px}
+.zone-ring{--ring-value:0%;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#007AFF var(--ring-value),#E5E5EA 0);position:relative}
+.zone-ring:before{content:"";position:absolute;inset:4px;border-radius:50%;background:#fff}
+.zone-ring span{position:relative;font-size:10px;font-weight:800}
+.zone-registration-main{min-width:0}
+.zone-registration-main .flex{gap:8px}
+.zone-registration-main .progress-track{margin:7px 0 0;height:7px}
+.zone-registration-count{font-size:10px;color:var(--muted);text-align:right}
 .material-icons{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px}
 .material-name-pill{display:inline-flex;align-items:center;justify-content:center;padding:6px 11px;border-radius:999px;background:#E5F1FF;border:1px solid #C9DFFF;color:#0066CC;font-size:9px;font-weight:750;letter-spacing:.01em}
 .material-name-pill.no-material{background:#F2F2F7;border-color:#D1D1D6;color:#8E8E93}
@@ -387,8 +427,8 @@ button:disabled{opacity:.5;cursor:not-allowed}
   .plan-card:last-child{grid-column:1/-1}
 }
 @media(max-width:700px){
-  .app-shell{padding:12px 14px calc(112px + env(safe-area-inset-bottom))}
-  .app-top{margin-bottom:17px}
+  .app-shell{padding:76px 14px calc(112px + env(safe-area-inset-bottom))}
+  .app-top{min-height:62px}
   .grid{grid-template-columns:1fr}
   .home-stat-grid{gap:7px}
   .home-stat-grid .card{padding:13px 11px}
@@ -635,9 +675,8 @@ function icon(name,active=tab===name){
   </svg>`;
   if(name==='Calendario')return `
   <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
-    <rect x="3" y="5" width="18" height="16" rx="2"/>
-    <path d="M16 3v4M8 3v4M3 10h18"/>
-    <g class="calendar-clock"><circle cx="16.5" cy="16" r="4.5" fill="#1C1C1E" stroke="#007AFF"/><path d="M16.5 13.5v2.7l1.8 1.1" stroke="#fff"/></g>
+    <g class="calendar-sheet"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></g>
+    <text class="calendar-one" x="12" y="18" text-anchor="middle" font-size="8" font-weight="800" fill="currentColor" stroke="none">1</text>
   </svg>`;
   if(name==='Progreso')return `
   <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
@@ -646,12 +685,17 @@ function icon(name,active=tab===name){
     <path class="progress-bar" d="M14 20v-9"/>
     <path class="progress-bar" d="M19 20V3"/>
   </svg>`;
-  if(name==='COACH')return active?`
-  <svg class="ico coach-profile-icon" viewBox="0 0 24 24" aria-hidden="true">
-    <g class="coach-person-full"><circle cx="12" cy="7.5" r="3.6"/><path d="M4.5 21c.55-4.45 3.05-6.7 7.5-6.7s6.95 2.25 7.5 6.7"/></g>
-  </svg>`:`
+  if(name==='COACH')return `
   <svg class="ico coach-stopwatch" viewBox="0 0 24 24" aria-hidden="true">
-    <g class="coach-clock"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.8 1.8M9 2h6M12 2v3M18.5 6.5l1.3-1.3"/></g>
+    <g class="coach-clock">
+      <circle class="coach-face" cx="12" cy="13" r="7.2" fill="none" stroke="currentColor"/>
+      <path class="coach-outline" d="M9.6 3.8h4.8M12 3.8v2M16.8 7.8l1.3-1.3"/>
+      <g class="coach-hands" stroke="currentColor" stroke-width="1.25" stroke-linecap="round">
+        <path class="coach-hand-minute" d="M12 13V8.8"/>
+        <path class="coach-hand-second" d="M12 13l3.1 1.8"/>
+      </g>
+      <circle class="coach-center" cx="12" cy="13" r=".8" stroke="none"/>
+    </g>
   </svg>`;
   return '';
 }
@@ -668,7 +712,8 @@ function nav(){
     :'';
 }
 function topBar(){
-  return `<header class="app-top"><div class="brand">NOVA SWIM</div><div class="top-actions">
+  const sectionTitle=tab==='Entrenar'?'ENTRENAMIENTO':tab.toUpperCase();
+  return `<header class="app-top"><div class="brand">${sectionTitle}</div><div class="top-actions">
     <button class="round-icon profile-trigger" data-action="open-profile" aria-label="Abrir perfil" title="Mi perfil">
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <circle cx="12" cy="8" r="3.7"/>
@@ -718,18 +763,29 @@ function assignAutomaticZone(data){
   return 'Zona 2';
 }
 
+
 function buildWorkout(data){
   const goal=randomItem(data.goal);
   const level=randomItem(data.level);
   const zoneId=assignAutomaticZone({...data,goal,level});
   const zone=zoneInfo(zoneId);
+
   const selectedStyles=data.styles.length?data.styles:['Crol'];
-  const style=randomItem(selectedStyles);
   const selectedMaterials=(data.materials||[]).filter(x=>x&&x!=='Sin material');
   const hasEquipment=selectedMaterials.length>0;
-  const material=hasEquipment?selectedMaterials.join(' + '):'Sin material';
+
   const totalTarget=Number(data.distance)||1500;
   const targetDate=data.date||todayISO();
+
+  const styleNames={
+    Crol:'libre',
+    Dorso:'espalda',
+    Pecho:'pecho',
+    Mariposa:'mariposa'
+  };
+
+  const styleText=s=>styleNames[s]||s.toLowerCase();
+  const stylesText=selectedStyles.map(styleText);
 
   const intensity={
     'Zona 1':'ritmo suave y cómodo',
@@ -739,119 +795,361 @@ function buildWorkout(data){
     'Zona 5':'esfuerzo máximo en repeticiones cortas'
   }[zoneId];
 
-  // La sesión conserva la distancia solicitada y distribuye el volumen
-  // entre calentamiento, bloques de trabajo y afloje.
+  const pick=(arr)=>randomItem(arr);
+
+  const isTechnique=/técnica/i.test(goal);
+  const isResistance=/resistencia|fondo/i.test(goal);
+  const isSpeed=/velocidad|potencia/i.test(goal);
+  const isGeneral=/preparación general/i.test(goal);
+
+  const mixed=selectedStyles.length>1;
+  const style=randomItem(selectedStyles);
+
+  // Distribución exacta del volumen en unidades de 25 metros.
   const totalUnits=Math.max(1,Math.round(totalTarget/25));
-  const warmUnits=totalUnits>=3?Math.max(1,Math.round(totalUnits*.23)):1;
-  const coolUnits=totalUnits>=3?Math.max(1,Math.round(totalUnits*.08)):(totalUnits>=2?1:0);
+  const warmUnits=Math.max(1,Math.round(totalUnits*.20));
+  const coolUnits=totalUnits>=12?Math.max(1,Math.round(totalUnits*.07)):0;
+
   const workUnits=Math.max(0,totalUnits-warmUnits-coolUnits);
   const warmTarget=warmUnits*25;
   const coolTarget=coolUnits*25;
-  const workTarget=workUnits*25;
-  const blockCount=workUnits>=72?3:workUnits>=36?2:workUnits>=1?1:0;
-  const weights=blockCount===3?[.44,.33,.23]:blockCount===2?[.55,.45]:blockCount===1?[1]:[];
+
+  const blockCount=workUnits>=64?4:
+                   workUnits>=36?3:
+                   workUnits>=15?2:1;
+
+  const weights=blockCount===4?[.28,.25,.23,.24]:
+                blockCount===3?[.38,.34,.28]:
+                blockCount===2?[.55,.45]:[1];
+
   const blockDistances=[];
   let allocated=0;
-  weights.forEach((weight,index)=>{
-    const units=index===weights.length-1?workUnits-allocated:Math.max(1,Math.round(workUnits*weight));
+
+  weights.forEach((weight,i)=>{
+    const units=i===weights.length-1
+      ?workUnits-allocated
+      :Math.max(1,Math.round(workUnits*weight));
+
     blockDistances.push(units*25);
     allocated+=units;
   });
-  // Ajuste exacto: la suma de todas las partes siempre coincide con la distancia elegida.
-  if(blockDistances.length)blockDistances[blockDistances.length-1]+=(workUnits-allocated)*25;
 
-  const repFor=distance=>{
-    const preferred=distance>=1800?[300,200,400,100]:distance>=600?[200,100,300,400]:distance>=300?[100,200,50,150]:[50,25,100];
-    const choices=preferred.filter(rep=>distance%rep===0&&distance/rep>=1&&distance/rep<=8);
-    return choices.length?choices[0]:25;
-  };
-  const restFor=distance=>distance>=300?'30–40"':distance>=150?'25–30"':'15–20"';
-  const styleText=style==='Crol'?'libre':style.toLowerCase();
-  const movement={
-    'Crol':'nado de libre',
-    'Dorso':'nado de espalda',
-    'Pecho':'nado de pecho',
-    'Mariposa':'nado de mariposa'
-  }[style]||`nado de ${styleText}`;
+  if(blockDistances.length){
+    blockDistances[blockDistances.length-1]+=(workUnits-allocated)*25;
+  }
 
-  const gearInstructions={
-    'Aletas':'usa las aletas durante toda la repetición y mantén una patada continua desde la cadera',
-    'Paletas':'coloca las paletas en ambas manos y mantén un agarre firme sin forzar los hombros',
-    'Pull boy':'coloca el pull buoy entre los muslos para mantener las piernas elevadas y concentrarte en la brazada',
-    'Pull buoy':'coloca el pull buoy entre los muslos para mantener las piernas elevadas y concentrarte en la brazada',
-    'Tabla':'sostén la tabla al frente con los brazos extendidos y realiza la patada indicada',
-    'Snorkel':'coloca el snorkel frontal y mantén la cabeza estable para concentrarte en la alineación',
-    'Paracaídas':'sujeta el paracaídas a la cintura y nada con tracción constante, sin perder la técnica',
-    'Tabla + Aletas':'sostén la tabla al frente con los brazos extendidos y utiliza las aletas durante toda la patada de libre'
-  };
-  const orderedMaterials=['Pull boy','Tabla','Aletas','Paletas','Snorkel','Paracaídas'].filter(x=>selectedMaterials.includes(x));
-  const blockGear=blockDistances.map((_,i)=>{
+  // Material: únicamente se utiliza lo que el nadador seleccionó.
+  const availableGear=selectedMaterials;
+
+  function getGear(index){
     if(!hasEquipment)return 'Sin material';
-    if(i===0&&orderedMaterials.includes('Pull boy'))return 'Pull boy';
-    if(i===1&&orderedMaterials.includes('Tabla')&&orderedMaterials.includes('Aletas'))return 'Tabla + Aletas';
-    if(i===2&&orderedMaterials.includes('Aletas'))return 'Aletas';
-    return orderedMaterials[i%orderedMaterials.length];
-  });
-  const blockSections=blockDistances.map((distance,i)=>{
-    const rep=repFor(distance),count=distance/rep;
-    const gear=blockGear[i];
-    let action;
-    if(gear==='Sin material'){
-      action=`Realiza ${movement} a ${intensity}. Mantén el cuerpo alineado, una patada activa y una brazada eficiente durante cada repetición.`;
-    }else if(gear==='Tabla'||gear==='Tabla + Aletas'){
-      action=`Realiza patada de ${style==='Dorso'?'espalda':'libre'}. ${gearInstructions[gear].charAt(0).toUpperCase()+gearInstructions[gear].slice(1)}.`;
-    }else if(gear==='Aletas'){
-      action=`${gearInstructions[gear].charAt(0).toUpperCase()+gearInstructions[gear].slice(1)}.`;
-    }else{
-      action=`${gearInstructions[gear].charAt(0).toUpperCase()+gearInstructions[gear].slice(1)}.`;
+
+    const preferred=[
+      ['Pull boy','Pull buoy'],
+      ['Tabla + Aletas','Tabla','Aletas'],
+      ['Aletas','Paletas'],
+      ['Sin material','Pull boy','Paletas']
+    ];
+
+    const candidates=preferred[index%preferred.length];
+
+    if(candidates.includes('Tabla + Aletas') &&
+       availableGear.includes('Tabla') &&
+       availableGear.includes('Aletas')){
+      return 'Tabla + Aletas';
     }
-    const objective=/técnica/i.test(goal)?'Prioriza la posición corporal, el agarre y la coordinación':/velocidad|potencia/i.test(goal)?'Aumenta el ritmo de forma progresiva sin perder la técnica':/resistencia|fondo/i.test(goal)?'Mantén un ritmo aeróbico estable, una respiración controlada y una brazada eficiente':'Combina continuidad y atención técnica';
+
+    const valid=candidates.filter(x=>availableGear.includes(x));
+
+    return valid.length?pick(valid):pick(availableGear);
+  }
+
+  function gearText(gear){
+    const instructions={
+      'Sin material':'Sin material.',
+      'Pull boy':'Coloca el pull buoy entre los muslos para aislar la tracción y mantener el cuerpo alineado.',
+      'Pull buoy':'Coloca el pull buoy entre los muslos para aislar la tracción y mantener el cuerpo alineado.',
+      'Aletas':'Utiliza las aletas durante toda la repetición para mantener una patada constante.',
+      'Paletas':'Utiliza las paletas para trabajar el agarre y la tracción, sin forzar los hombros.',
+      'Tabla':'Sostén la tabla al frente y mantén una patada continua.',
+      'Tabla + Aletas':'Tabla al frente y aletas durante toda la repetición. Mantén una patada constante.'
+    };
+    return instructions[gear]||'Utiliza el material seleccionado durante toda la repetición.';
+  }
+
+  function restFor(distance){
+    return distance>=200?'30"':
+           distance>=100?'25"':'20"';
+  }
+
+  // Selección de estructuras diferentes para cada objetivo.
+  const resistanceTemplates=[
+    ['UMBRAL CONTROLADO','PROGRESIÓN','PATADA SOSTENIDA','RITMO AERÓBICO'],
+    ['RESISTENCIA CONTINUA','CAMBIO DE RITMO','FUERZA DE PATADA','RITMO SOSTENIDO'],
+    ['RITMO DE COMPETENCIA','RESISTENCIA PROGRESIVA','TRACCIÓN','CONTROL AERÓBICO'],
+    ['BASE AERÓBICA','BLOQUES DE UMBRAL','PATADA ACTIVA','FINAL SOSTENIDO']
+  ];
+
+  const speedTemplates=[
+    ['VELOCIDAD CONTROLADA','ACELERACIÓN','PATADA POTENTE','RITMO FUERTE'],
+    ['CAMBIOS DE RITMO','VELOCIDAD PROGRESIVA','TRACCIÓN RÁPIDA','FINAL INTENSO'],
+    ['RITMO ALTO','ACELERACIONES','POTENCIA DE PATADA','CONTROL DE VELOCIDAD']
+  ];
+
+  const techniqueTemplates=[
+    ['POSICIÓN Y ALINEACIÓN','AGARRE Y TRACCIÓN','COORDINACIÓN','INTEGRACIÓN DEL ESTILO'],
+    ['CONTROL CORPORAL','EFICIENCIA DE BRAZADA','PATADA Y POSICIÓN','NADO COMPLETO'],
+    ['TÉCNICA DE BRAZADA','RESPIRACIÓN','COORDINACIÓN','NADO TÉCNICO']
+  ];
+
+  const generalTemplates=[
+    ['CONTINUIDAD AERÓBICA','RESISTENCIA','CONTROL CORPORAL','RECUPERACIÓN ACTIVA'],
+    ['NADO CONTINUO','RITMO ESTABLE','CAMBIO DE RITMO','AFINACIÓN'],
+    ['BASE GENERAL','RESISTENCIA PROGRESIVA','CONTROL DE RESPIRACIÓN','NADO SUAVE']
+  ];
+
+  const templates=isTechnique?techniqueTemplates:
+    isSpeed?speedTemplates:
+    isGeneral?generalTemplates:resistanceTemplates;
+
+  const template=pick(templates);
+
+  // El entrenamiento mixto respeta todos los estilos elegidos.
+  function styleAt(index){
+    if(mixed)return selectedStyles[index%selectedStyles.length];
+    return style;
+  }
+
+  const blockSections=blockDistances.map((distance,i)=>{
+    const gear=getGear(i);
+    const currentStyle=styleAt(i);
+    const currentStyleText=styleText(currentStyle);
+    const nextStyle=styleAt(i+1);
+    const nextStyleText=styleText(nextStyle);
+
+    const label=template[i%template.length];
+    const rest=restFor(distance);
+
+    const rep=distance>=400?200:
+              distance>=200?100:
+              distance>=100?50:25;
+
+    const count=Math.floor(distance/rep);
+    const remainder=distance%rep;
+
+    let text='';
+
+    if(isTechnique){
+
+      if(mixed){
+        text=pick([
+          `${count}×${distanceText(rep)} de técnica. Alterna ${currentStyleText} y ${nextStyleText}, respetando el estilo asignado a cada repetición. Prioriza posición corporal, coordinación y eficiencia. ${rest} de descanso.`,
+          `${count}×${distanceText(rep)}. Trabaja ${currentStyleText} y ${nextStyleText} con atención al agarre, alineación y coordinación de brazos y piernas. ${rest} de descanso.`,
+          `${count}×${distanceText(rep)} alternando los estilos seleccionados. Primer tramo enfocado en coordinación y segundo tramo en nado completo. ${rest} de descanso.`
+        ]);
+      }else{
+        const drills={
+          Crol:[
+            'Realiza ejercicios de un brazo, alternando derecho e izquierdo.',
+            'Trabaja el recobro relajado y la entrada de la mano alineada con el hombro.',
+            'Practica respiración bilateral y rotación controlada del cuerpo.'
+          ],
+          Dorso:[
+            'Trabaja la rotación de hombros y la entrada del brazo alineada.',
+            'Mantén la cabeza estable y la cadera elevada.',
+            'Alterna un brazo por repetición para controlar la trayectoria.'
+          ],
+          Pecho:[
+            'Coordina brazada, respiración, patada y deslizamiento.',
+            'Trabaja la patada de pecho con cierre completo de piernas.',
+            'Mantén una posición hidrodinámica entre cada ciclo.'
+          ],
+          Mariposa:[
+            'Trabaja la ondulación desde la cadera y la coordinación de patada.',
+            'Practica dos patadas por cada ciclo de brazada.',
+            'Mantén una recuperación relajada y una entrada simultánea de manos.'
+          ]
+        };
+
+        text=`${count}×${distanceText(rep)} ${currentStyleText}. ${pick(drills[currentStyle]||drills.Crol)} ${gearText(gear)} Descansa ${rest} entre repeticiones.`;
+      }
+
+    }else if(isGeneral){
+
+      text=pick([
+        `${distanceText(distance)} continuos a ritmo aeróbico estable. Mantén una respiración controlada y una posición corporal eficiente. Cada 200 m revisa la alineación y la relajación de hombros.`,
+        `${count}×${distanceText(rep)} a ritmo cómodo-moderado. Mantén continuidad y una brazada económica. Los últimos ${Math.min(100,rep)} m de cada repetición ligeramente más fuertes. Descansa ${rest}.`,
+        `${distanceText(distance)} de nado continuo. Comienza suave, estabiliza el ritmo y termina con una progresión ligera. ${gearText(gear)}`
+      ]);
+
+    }else if(isSpeed){
+
+      text=pick([
+        `${count}×${distanceText(rep)} ${currentStyleText}. Primer 50% controlado y segundo 50% fuerte. Mantén la técnica durante la aceleración. ${gearText(gear)} Descansa ${rest}.`,
+        `${count}×${distanceText(rep)} alternando ritmo estable y velocidad alta. Acelera sin perder alineación ni frecuencia de patada. ${gearText(gear)} Descansa ${rest}.`,
+        `${distanceText(distance)} de trabajo de velocidad. Alterna segmentos de ritmo intenso con recuperación activa dentro de cada repetición. ${gearText(gear)}`
+      ]);
+
+    }else{
+
+      text=pick([
+        `${count}×${distanceText(rep)} ${currentStyleText} a ${intensity}. Mantén un ritmo de umbral controlado. Primer 50% estable y segundo 50% ligeramente más fuerte. ${gearText(gear)} Descansa ${rest}.`,
+        `${count}×${distanceText(rep)} ${currentStyleText}. Mantén continuidad, respiración controlada y una brazada eficiente. Aumenta ligeramente el ritmo en los últimos 100 m. ${gearText(gear)} Descansa ${rest}.`,
+        `${distanceText(distance)} a ritmo sostenido. Cada 200 m revisa respiración, posición corporal y orientación. Los últimos metros deben mantener una técnica estable. ${gearText(gear)}`,
+        `${count}×${distanceText(rep)}. Alterna ritmo aeróbico y ritmo de umbral. Evita cambios bruscos y conserva una patada constante. ${gearText(gear)} Descansa ${rest}.`
+      ]);
+    }
+
+    if(remainder>0){
+      text+=` Completa los ${distanceText(remainder)} restantes a ritmo suave.`;
+    }
+
     return {
-      name:`BLOQUE ${i+1} · ${gear==='Pull boy'?'PULL BUOY':gear.toUpperCase()}`,label:String(i+2).padStart(2,'0'),distance,
-      text:`${count}×${distanceText(rep)} ${styleText}. ${action} ${objective}. Descansa ${restFor(rep)} entre repeticiones.`,
+      name:`BLOQUE ${i+1} · ${label}`,
+      label:String(i+2).padStart(2,'0'),
+      distance,
+      text,
       gear
     };
   });
 
-  const warmUnitsList=warmUnits>=3?[Math.max(1,Math.round(warmUnits*.5)),Math.max(1,Math.round(warmUnits*.33))]:[warmUnits];
-  if(warmUnitsList.length===2)warmUnitsList.push(warmUnits-warmUnitsList[0]-warmUnitsList[1]);
-  if(warmUnitsList.length===3&&warmUnitsList[2]<=0){warmUnitsList[1]=Math.max(1,warmUnitsList[1]-1);warmUnitsList[2]=warmUnits-warmUnitsList[0]-warmUnitsList[1];}
-  const warmParts=warmUnitsList.filter(x=>x>0).map((units,i)=>`${distanceText(units*25)} ${i===0?styleText+' suave':i===1?styleText+' progresivo':'espalda'}`);
-  const warmText=`${warmParts.join(' + ')}. Comienza a ritmo cómodo, aumenta ligeramente la frecuencia de brazada y prepara la respiración y la movilidad para el trabajo principal. Sin material.`;
-  const coolText=coolTarget?`${distanceText(coolTarget)} muy suave, alternando ${styleText} y espalda cuando sea posible. Reduce progresivamente el ritmo, relaja hombros y piernas y recupera la respiración. Sin material.`:'';
+  // Variaciones de calentamiento.
+  const warmVariants=[
+    [
+      `300 m libre suave`,
+      `200 m libre progresivo`,
+      `100 m espalda`
+    ],
+    [
+      `200 m libre suave`,
+      `100 m espalda`,
+      `100 m pecho`,
+      `200 m libre progresivo`
+    ],
+    [
+      `300 m libre suave`,
+      `100 m espalda`,
+      `100 m pecho`,
+      `100 m libre progresivo`
+    ],
+    [
+      `${Math.round(warmTarget*.5/25)*25} m ${styleText(style)} suave`,
+      `${Math.round(warmTarget*.25/25)*25} m ${styleText(style)} progresivo`,
+      `${Math.max(25,warmTarget-Math.round(warmTarget*.75/25)*25)} m espalda`
+    ]
+  ];
 
-  const materialLines=[];
-  if(hasEquipment){
-    [...new Set(blockGear.filter(x=>x!=='Sin material'))].forEach(gear=>{
-      const blocks=blockGear.map((x,i)=>x===gear?`Bloque ${i+1} (${distanceText(blockDistances[i])})`:null).filter(Boolean).join(' y ');
-      materialLines.push(`${gear==='Pull boy'?'PULL BUOY':gear.toUpperCase()}: se utiliza en ${blocks}.`);
+  let warmText;
+
+  if(warmTarget>=500){
+    const parts=pick(warmVariants.slice(0,3));
+    const scale=warmTarget/parts.reduce((sum,p)=>sum+Number(p.match(/\d+/)[0]),0);
+
+    const scaled=parts.map(p=>{
+      const m=p.match(/^(\d+)\s+m\s+(.+)$/);
+      return `${Math.max(25,Math.round(Number(m[1])*scale/25)*25)} m ${m[2]}`;
     });
+
+    warmText=`${scaled.join(' + ')}. Comienza suave y aumenta progresivamente la frecuencia de brazada. Prepara respiración, movilidad y posición corporal. Sin material.`;
   }else{
-    materialLines.push('SIN MATERIAL: toda la sesión se realiza sin accesorios. Mantén una posición corporal estable, una patada activa y una brazada eficiente durante cada bloque.');
+    warmText=`${distanceText(warmTarget)} de nado suave. Comienza a ritmo cómodo y prepara la respiración y la movilidad para el trabajo principal. Sin material.`;
   }
 
-  const focusText=`${zone.name} (${zoneId} · ${zone.rpe}). ${/técnica/i.test(goal)?'Enfoque en posición del cuerpo, agarre, coordinación y eficiencia de brazada.':/velocidad|potencia/i.test(goal)?'Enfoque en aceleración controlada, frecuencia de brazada y potencia sin perder alineación.':/resistencia|fondo/i.test(goal)?'Enfoque en capacidad aeróbica, ritmo constante, respiración y eficiencia para sostener metros.':'Enfoque en condición general, control del ritmo y eficiencia de movimiento.'}`;
+  const coolText=coolTarget
+    ?`${distanceText(coolTarget)} muy suave. Alterna libre y espalda, relaja hombros y piernas y recupera progresivamente la respiración. Sin material.`
+    :'';
+
+  // Preparación general: algunos entrenamientos utilizan segmentos continuos.
+  if(isGeneral&&totalTarget>=2000&&Math.random()>.45){
+    const mainDistance=blockDistances.reduce((a,b)=>a+b,0);
+    blockSections.length=0;
+
+    blockSections.push({
+      name:'BLOQUE PRINCIPAL · CONTINUIDAD AERÓBICA',
+      label:'02',
+      distance:mainDistance,
+      gear:'Sin material',
+      text:`${distanceText(mainDistance)} continuos a ritmo aeróbico estable. Cada 200 m realiza una breve revisión de respiración, posición corporal y orientación. Mantén un esfuerzo sostenible durante toda la sesión.`
+    });
+  }
+
+  const materialLines=[];
+
+  if(hasEquipment){
+    [...new Set(blockSections.map(x=>x.gear).filter(x=>x!=='Sin material'))]
+      .forEach(gear=>{
+        materialLines.push(`${gear.toUpperCase()}: se utiliza en los bloques donde está indicado.`);
+      });
+  }else{
+    materialLines.push('SIN MATERIAL: toda la sesión se realiza sin accesorios.');
+  }
+
+  const focusText=
+    `${zone.name} (${zoneId} · ${zone.rpe}). `+
+    (isTechnique
+      ?'Enfoque en posición corporal, agarre, coordinación y eficiencia de cada estilo.'
+      :isSpeed
+      ?'Enfoque en aceleración, frecuencia de brazada y potencia sin perder alineación.'
+      :isResistance
+      ?'Enfoque en capacidad aeróbica, ritmo constante, respiración y eficiencia para sostener metros.'
+      : 'Enfoque en condición general, continuidad, control de ritmo y eficiencia de movimiento.');
+
   const nameOptions={
     'Técnica':['Control de brazada','Alineación y coordinación','Eficiencia en el agua'],
     'Resistencia':['Base aeróbica','Continuidad y fondo','Resistencia progresiva'],
     'Velocidad':['Velocidad controlada','Aceleración y ritmo','Potencia en el agua'],
     'Preparación general':['Condición en el agua','Ritmo y resistencia','Sesión integral']
   };
-  const title=randomItem(nameOptions[goal]||nameOptions['Preparación general']);
-  const trainingDay=weekdayIndex(targetDate);
+
+  const title=pick(nameOptions[goal]||nameOptions['Preparación general']);
+
+  const sections=[
+    {
+      name:'CALENTAMIENTO · SIN MATERIAL',
+      label:'01',
+      distance:warmTarget,
+      text:warmText,
+      gear:'Sin material'
+    },
+    ...blockSections,
+    ...(coolTarget?[{
+      name:'AFLOJE · SIN MATERIAL',
+      label:String(blockSections.length+2).padStart(2,'0'),
+      distance:coolTarget,
+      text:coolText,
+      gear:'Sin material'
+    }]:[])
+  ];
+
+  // Garantiza que la suma de las partes coincida con la distancia solicitada.
+  const difference=totalTarget-sections.reduce((sum,x)=>sum+x.distance,0);
+  if(difference!==0){
+    const last=sections[sections.length-1];
+    last.distance+=difference;
+  }
 
   return {
-    id:uid(),title,category:goal.toUpperCase(),goal,level,style,material,
-    distance:totalTarget,zone:zoneId,zoneName:zone.name,zoneDesc:zone.desc,zoneRpe:zone.rpe,
-    materialSummary:materialLines.join(' '),focusText,
-    trainingDay,createdAt:new Date().toISOString(),date:targetDate,
-    sections:[
-      ...(warmTarget? [{name:'CALENTAMIENTO · SIN MATERIAL',label:'01',distance:warmTarget,text:warmText}]:[]),
-      ...blockSections,
-      ...(coolTarget? [{name:'AFLOJE · SIN MATERIAL',label:String(blockSections.length+2).padStart(2,'0'),distance:coolTarget,text:coolText}]:[])
-    ]
+    id:uid(),
+    title,
+    category:goal.toUpperCase(),
+    goal,
+    level,
+    style:mixed?selectedStyles.join(' + '):style,
+    material:hasEquipment?selectedMaterials.join(' + '):'Sin material',
+    distance:totalTarget,
+    zone:zoneId,
+    zoneName:zone.name,
+    zoneDesc:zone.desc,
+    zoneRpe:zone.rpe,
+    materialSummary:materialLines.join(' '),
+    focusText,
+    trainingDay:weekdayIndex(targetDate),
+    createdAt:new Date().toISOString(),
+    date:targetDate,
+    sections
   };
 }
+
 
 /* CALENDARIO DEL CICLO PARA LA PREGUNTA 6 */
 function surveyCalendarMarkup(){
@@ -905,8 +1203,6 @@ function surveyMarkup(challengeMode=false){
       <span>Fin: <b>${cycleEndLabel}</b></span>
     </div>
     <p>${isPremium()?'Tu membresía está activa.':'Tu ciclo permite generar hasta siete entrenamientos durante 30 días consecutivos. Al terminar, comienza un nuevo ciclo con tu siguiente generación.'}</p></div>
-
-    ${challengeMode?`<label class="field challenge-name">Nombre del desafío<input id="challengeName" maxlength="48" placeholder="Ej. Mi primer 1,500 m" value="${esc(survey.challengeName||'')}" /></label>`:''}
 
     <section class="survey-section"><h3>1. ¿Cuál es tu objetivo?</h3>
       <p class="muted">Puedes elegir más de uno.</p>
@@ -970,6 +1266,73 @@ function refreshSurveyModal(){
   if(updated)updated.scrollTop=scrollTop;
 }
 
+function createAutomaticChallenge(){
+  const window=getCycleWindow();
+  if(!isPremium()&&cycleRemaining()<3){
+    showToast('Necesitas al menos tres generaciones disponibles para crear el desafío.');return;
+  }
+  const dates=[];
+  for(let i=0;i<30&&dates.length<3;i++){
+    const date=iso(addDays(parseDate(window.start),i));
+    if(date>=todayISO()&&dateInCycle(date,window)&&!state.assignments[date])dates.push(date);
+  }
+  if(dates.length<3){showToast('No hay tres fechas disponibles en tu ciclo para programar el desafío.');return;}
+
+  startNewCycleIfNeeded();
+  const challengeId=uid();
+  const specs=[
+    {goal:'Técnica',distance:1200,materials:['Sin material'],styles:styles.slice(),level:['Intermedio','Avanzado']},
+    {goal:'Resistencia',distance:3500,materials:['Aletas','Paletas','Pull boy'],styles:styles.slice(),level:['Intermedio','Avanzado']},
+    {goal:'Velocidad',distance:2300,materials:['Sin material'],styles:styles.slice(),level:['Intermedio','Avanzado']}
+  ];
+  const generated=specs.map((spec,index)=>{
+    const workout=buildWorkout({goal:[spec.goal],level:[randomItem(spec.level)],distance:String(spec.distance),styles:[randomItem(spec.styles)],materials:spec.materials,date:dates[index]});
+    workout.title=`Desafío · ${spec.goal}`;
+    workout.category=spec.goal.toUpperCase();
+    workout.challenge=true;
+    workout.challengeId=challengeId;
+    if(index===1){
+      const blocks=workout.sections.filter(x=>/^BLOQUE/.test(x.name));
+      const gear=['Aletas','Paletas','Pull boy'];
+      blocks.slice(0,3).forEach((block,i)=>{
+        block.gear=gear[i];
+        block.text+=` Material obligatorio: ${gear[i].toLowerCase()}.`;
+      });
+      workout.material='Aletas + Paletas + Pull boy';
+      workout.materialSummary='ALETA, PALETAS Y PULL BOY: utiliza cada material en el bloque donde está indicado.';
+    }
+    if(index===2){
+      const firstBlock=workout.sections.find(x=>/^BLOQUE/.test(x.name));
+      if(firstBlock){
+        const sprintDistance=500;
+        const originalDistance=firstBlock.distance;
+        const extra=Math.max(0,originalDistance-sprintDistance);
+        firstBlock.distance=sprintDistance;
+        let deficit=Math.max(0,sprintDistance-originalDistance);
+        workout.sections.filter(x=>/^BLOQUE/.test(x.name)&&x!==firstBlock).forEach(block=>{
+          if(deficit<=0)return;
+          const reduction=Math.min(deficit,Math.max(0,block.distance-25));
+          block.distance-=reduction;deficit-=reduction;
+        });
+        firstBlock.text=`10×50 m de sprints a máxima velocidad controlada, con recuperación amplia entre repeticiones.${extra?` Completa ${distanceText(extra)} adicionales a ritmo suave.`:''} Mantén la técnica y la alineación en cada sprint. Sin material.`;
+        firstBlock.gear='Sin material';
+      }
+      workout.material='Sin material';
+      workout.materialSummary='SIN MATERIAL: toda la sesión se realiza sin accesorios.';
+    }
+    return workout;
+  });
+  generated.forEach(workout=>{
+    state.workouts.unshift(workout);
+    state.assignments[workout.date]=workout.id;
+  });
+  state.cycleGenerations=(Number(state.cycleGenerations)||0)+3;
+  save();
+  tab='Entrenar';render();
+  openWorkoutModal(generated[0].id);
+  showToast('Desafío creado: 3 entrenamientos programados.');
+}
+
 function generateAndOpen(challengeMode=false){
   ensureSurveyDate();
   const window=getCycleWindow();
@@ -1013,7 +1376,6 @@ function workoutModalMarkup(w){
     <section class="modal-card training-modal-content" role="dialog" aria-modal="true">
       <div class="modal-head"><div>
         <div class="eyebrow">NOVA SWIM · SESIÓN GENERADA</div><h2>${esc(w.title)}</h2>
-        <p>${distanceText(w.distance)} · ${esc(w.style)} · ${esc(w.material)}</p>
       </div><button class="modal-close" data-action="close-modal" aria-label="Cerrar">×</button></div>
 
       <div class="flex" style="justify-content:flex-start;margin-bottom:12px">
@@ -1142,13 +1504,7 @@ function homePage(){
   const next=Object.entries(state.assignments).filter(([date,id])=>date>=todayISO()&&getWorkout(id)&&!isCompleted(id)).sort((a,b)=>a[0].localeCompare(b[0]))[0];
   const nextWorkout=next?getWorkout(next[1]):null,upcoming=upcomingCompetitions();
 
-  return `<div class="page"><section class="home-hero">
-    <div class="eyebrow">NOVA SWIM · TRAINING</div>
-    <h1>Cada sesión<br>cuenta.</h1>
-    <p>Construye constancia en el agua. Organiza tu semana, entrena con intención y registra cada avance.</p>
-    <div class="home-actions"><button class="primary" data-action="open-challenge">CREAR DESAFÍO</button></div>
-  </section>
-
+  return `<div class="page">
   <section class="section"><div class="flex"><h2>Actividad</h2><span class="tag accent">${completed.length} sesiones registradas</span></div>
     <div class="home-stat-grid"><div class="card"><span class="stat-label">ENTRENAMIENTOS</span><div class="stat">${completed.length}</div><span class="stat-support">Completados</span></div>
     <div class="card"><span class="stat-label">DISTANCIA</span><div class="stat">${(meters/1000).toFixed(2)}</div><span class="stat-support">Kilómetros registrados</span></div></div>
@@ -1173,8 +1529,16 @@ function trainingPage(){
   const all=[...state.workouts],recent=all.slice(0,8);
   const remaining=cycleRemaining();
   const window=getCycleWindow();
-  return `<div class="page"><div class="eyebrow">ENTRENAMIENTOS PERSONALIZADOS</div><h1>Entrenar.</h1>
-    <p class="sub">Crea una sesión nueva con base en tus objetivos, distancia, estilos, material disponible e intensidad.</p>
+  return `<div class="page">
+    <section class="home-hero training-hero">
+      <div class="eyebrow">NOVA SWIM · TRAINING</div>
+      <h1>Cada sesión<br>cuenta.</h1>
+      <p>Construye constancia en el agua. Organiza tu semana, entrena con intención y registra cada avance.</p>
+      <div class="home-actions">
+        <button class="primary" data-action="open-challenge">CREAR DESAFÍO</button>
+        <button class="secondary" data-action="open-generator">CREAR ENTRENO</button>
+      </div>
+    </section>
     <div class="generate-box"><div class="flex"><div><div class="eyebrow">GENERACIONES POR CICLO</div><div class="quota-number">${remaining} <span class="muted">/ 7 disponibles</span></div></div><span class="tag accent">CICLO DE 30 DÍAS</span></div>
       <div class="quota-dots">${Array.from({length:7},(_,i)=>`<i class="${i<Number(window.used||0)?'used':''}"></i>`).join('')}</div>
       <p>${isPremium()?'Tienes una membresía activa.':`Tu ciclo actual termina el ${formatDate(window.end,{day:'numeric',month:'long',year:'numeric'})}.`}</p>
@@ -1216,13 +1580,9 @@ function calendarPage(){
   const maxMonth=nextCalendarMonth();
   const atCurrent=iso(calendarMonth).slice(0,7)===iso(minMonth).slice(0,7);
   const atNext=iso(calendarMonth).slice(0,7)===iso(maxMonth).slice(0,7);
-  const date=parseDate(selectedDate),id=state.assignments[selectedDate],workout=id?getWorkout(id):null;
   const window=getCycleWindow();
-  const selectedAllowed=dateInCycle(selectedDate,window);
-  const selectedMissed=!!(workout&&workout.date&&workout.date<todayISO()&&!isCompleted(id));
 
-  return `<div class="page"><div class="eyebrow">PLANIFICACIÓN PERSONAL</div><h1>Calendario.</h1>
-    <p class="sub">Organiza tus entrenamientos dentro de tu ciclo activo de 30 días. Los días fuera del ciclo no están disponibles para asignar sesiones.</p>
+  return `<div class="page">
     <section class="card"><div class="flex" style="margin-bottom:13px">
       <button class="round-icon" data-action="month-prev" aria-label="Mes anterior" ${atCurrent?'disabled':''}>‹</button>
       <h2 style="text-transform:capitalize;margin:0">${calendarMonth.toLocaleDateString('es-MX',{month:'long',year:'numeric'})}</h2>
@@ -1231,11 +1591,16 @@ function calendarPage(){
       <div class="calendar-legend"><span><i></i> Programada</span><span><i class="done-dot"></i> Completada</span></div>
       <p class="notice">Ciclo: ${formatDate(window.start,{day:'numeric',month:'short'})} – ${formatDate(window.end,{day:'numeric',month:'short',year:'numeric'})}.</p>
     </section>
-    <section class="section card"><div class="eyebrow">${date.toLocaleDateString('es-MX',{dateStyle:'full'})}</div>
-      ${workout?`<h2 style="margin-top:10px">${esc(workout.title)}</h2><p>${distanceText(workout.distance)} · ${esc(workout.zone)} · ${isCompleted(id)?'Completada':selectedMissed?'Día transcurrido · sin registro':'Programada'}</p><button class="primary" style="margin-top:10px" data-workout="${id}">ABRIR ENTRENAMIENTO</button>`:
-      selectedAllowed?`<h2 style="margin-top:10px">Día libre.</h2><p>No tienes una sesión asignada para esta fecha.</p><button class="secondary" style="margin-top:10px" data-action="open-generator">GENERAR ENTRENAMIENTO</button>`:
-      `<h2 style="margin-top:10px">Fuera del ciclo.</h2><p>Esta fecha no está disponible para programar entrenamientos.</p>`}
-    </section></div>`;
+    <section class="section card" id="calendarSelectedDetail">${calendarSelectedDetailMarkup(selectedDate)}</section></div>`;
+}
+function calendarSelectedDetailMarkup(dateKey){
+  const date=parseDate(dateKey),id=state.assignments[dateKey],workout=id?getWorkout(id):null;
+  const window=getCycleWindow(),selectedAllowed=dateInCycle(dateKey,window);
+  const selectedMissed=!!(workout&&workout.date&&workout.date<todayISO()&&!isCompleted(id));
+  return `<div class="eyebrow">${date.toLocaleDateString('es-MX',{dateStyle:'full'})}</div>
+    ${workout?`<h2 style="margin-top:10px">${esc(workout.title)}</h2><p>${distanceText(workout.distance)} · ${esc(workout.zone)} · ${isCompleted(id)?'Completada':selectedMissed?'Día transcurrido · sin registro':'Programada'}</p><button class="primary" style="margin-top:10px" data-workout="${id}">ABRIR ENTRENAMIENTO</button>`:
+    selectedAllowed?`<h2 style="margin-top:10px">Día libre.</h2><p>No tienes una sesión asignada para esta fecha.</p><button class="secondary" style="margin-top:10px" data-action="open-generator">GENERAR ENTRENAMIENTO</button>`:
+    `<h2 style="margin-top:10px">Fuera del ciclo.</h2><p>Esta fecha no está disponible para programar entrenamientos.</p>`}`;
 }
 
 /* PROGRESO */
@@ -1254,8 +1619,7 @@ function statsPage(){
     const used=[...new Set(entries.flatMap(entry=>(getWorkout(entry.workoutId)?.material||entry.material||'Sin material').split('+').map(material=>material.trim()).filter(Boolean)))];
     return {...z,count:entries.length,materials:used};
   });
-  return `<div class="page"><div class="eyebrow">CONSISTENCIA Y EVOLUCIÓN</div><h1>Progreso.</h1>
-    <p class="sub">Consulta la distancia que has nadado y los materiales que has utilizado en tus sesiones completadas.</p>
+  return `<div class="page">
     <div class="grid">
       <div class="card"><span class="stat-label">ENTRENAMIENTOS</span><div class="stat">${completed.length}</div><span class="stat-support">Sesiones completadas</span></div>
       <div class="card"><span class="stat-label">DISTANCIA TOTAL</span><div class="stat">${(meters/1000).toFixed(2)} km</div><span class="stat-support">Metros registrados</span></div>
@@ -1266,12 +1630,19 @@ function statsPage(){
       <p class="notice">Los metros de cada día suman todas las sesiones completadas en esa fecha.</p>
     </section>
     <section class="section card"><div class="flex"><h2>Actividad registrada</h2><span class="tag accent">${percent}%</span></div>
-      <div class="progress-track"><i style="width:${percent}%"></i></div><p>${completed.length} de ${generated} entrenamientos generados han sido registrados como completados.</p>
+      <div class="registration-overview">
+        <div class="registration-ring" style="--ring-value:${percent}%"><strong>${percent}%</strong></div>
+        <div class="registration-copy"><span class="stat-label">SESIONES COMPLETADAS</span><div class="stat" style="font-size:23px;margin:5px 0">${completed.length} <span class="muted">/ ${generated}</span></div><div class="progress-track"><i style="width:${percent}%"></i></div><p>${completed.length} de ${generated} entrenamientos generados han sido registrados.</p></div>
+      </div>
     </section>
     <section class="section card"><h2>Distribución por zonas</h2>
-      ${zonesCount.map(z=>`<div style="margin-top:15px"><div class="flex"><span style="font-size:11px;font-weight:700">${z.id} · ${z.name}</span><span class="muted">${z.count} ${z.count===1?'sesión':'sesiones'}</span></div>
-      <div class="progress-track" style="margin:7px 0"><i style="width:${completed.length?z.count/completed.length*100:0}%"></i></div>
-      ${z.count?`<div class="material-icons" aria-label="Material utilizado en ${z.id}">${z.materials.map(material=>`<span class="material-name-pill ${material==='Sin material'?'no-material':''}">${esc(material)}</span>`).join('')}</div>`:'<small class="muted">Sin sesiones registradas en esta zona.</small>'}</div>`).join('')}
+      ${zonesCount.map(z=>{const share=completed.length?Math.round(z.count/completed.length*100):0;return `<div class="zone-registration">
+        <div class="zone-ring" style="--ring-value:${share}%"><span>${share}%</span></div>
+        <div class="zone-registration-main"><div class="flex"><span style="font-size:11px;font-weight:700">${z.id} · ${z.name}</span><span class="muted">${z.count} ${z.count===1?'sesión':'sesiones'}</span></div>
+        <div class="progress-track"><i style="width:${share}%"></i></div>
+        ${z.count?`<div class="material-icons" aria-label="Material utilizado en ${z.id}">${z.materials.map(material=>`<span class="material-name-pill ${material==='Sin material'?'no-material':''}">${esc(material)}</span>`).join('')}</div>`:'<small class="muted">Sin sesiones registradas en esta zona.</small>'}</div>
+        <div class="zone-registration-count">${z.count}</div>
+      </div>`}).join('')}
     </section></div>`;
 }
 
@@ -1285,10 +1656,7 @@ function coachDashboardPage(){
   ];
   return `<div class="page">
     <section class="coach-page-hero">
-      <div class="flex" style="align-items:flex-start">
-        <div><div class="eyebrow">NOVA SWIM · ACOMPAÑAMIENTO</div><h1>Coach.</h1></div>
-        <button class="coach-message-trigger" type="button" data-action="open-coach-chat" aria-label="Abrir mensajes de Coach Alan" title="Mensajes de Coach Alan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-6.5A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 11h8M8 14h5"/></svg></button>
-      </div>
+      <div><div class="eyebrow">NOVA SWIM · ACOMPAÑAMIENTO</div><h1>Coach.</h1></div>
       <h2 style="margin:8px 0 6px">Hola${state.name?' '+esc(state.name.trim().split(/\s+/)[0]):''}, bienvenido a tu espacio Coach.</h2>
       <p>Este es el lugar para trabajar directamente con Coach Alan, revisar tu técnica y construir un plan de entrenamiento a tu medida.</p>
     </section>
@@ -1476,7 +1844,12 @@ document.addEventListener('click',async e=>{
 
   if(button.dataset.date){
     if(button.disabled)return;
-    selectedDate=button.dataset.date;render();
+    selectedDate=button.dataset.date;
+    document.querySelectorAll('.month-day[data-date]').forEach(day=>{
+      day.classList.toggle('selected',day.dataset.date===selectedDate);
+    });
+    const detail=$('#calendarSelectedDetail');
+    if(detail)detail.innerHTML=calendarSelectedDetailMarkup(selectedDate);
     const id=state.assignments[selectedDate];
     if(id){const w=getWorkout(id);if(w)openWorkoutModal(id)}
     return;
@@ -1494,9 +1867,7 @@ document.addEventListener('click',async e=>{
     case'brand-info':openBrandInfo();break;
     case'close-modal':closeModal();break;
     case'open-challenge':
-      closeModal();ensureSurveyDate();
-      if(!survey.date){showToast('No hay fechas disponibles en tu ciclo.');return}
-      openModal(surveyMarkup(true),'challenge');break;
+      closeModal();createAutomaticChallenge();break;
     case'open-generator':
       closeModal();
       ensureSurveyDate();
