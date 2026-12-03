@@ -78,9 +78,14 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .progress-track i{display:block;height:100%;background:linear-gradient(90deg,#5AC8FA,#007AFF);border-radius:inherit;transition:width .45s}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .home-hero{background:linear-gradient(135deg,#EAF3FF 0%,#fff 78%);border:1px solid #C9DFFF;border-radius:25px;padding:clamp(22px,4vw,34px);overflow:hidden}
-.home-hero h1{font-size:clamp(30px,4.4vw,44px);line-height:1.04;letter-spacing:-.055em;font-weight:760;margin:12px 0}
+.home-hero h1{font-size:13px;line-height:1.6;letter-spacing:-.018em;font-weight:650;margin:0 0 6px;color:var(--ink)}
 .home-hero p{max-width:550px;margin:0}
 .home-hero .eyebrow{color:var(--accent-ink)}
+.home-benefits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px;max-width:680px}
+.home-benefit{display:flex;align-items:center;gap:11px;min-height:48px;color:var(--ink);font-size:13px;font-weight:650}
+.home-benefit-icon{width:36px;height:36px;flex:0 0 36px;border-radius:12px;background:#fff;border:1px solid rgba(80,130,190,.16);display:grid;place-items:center;color:var(--accent-ink)}
+.home-benefit-icon svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:520px){.home-benefits{grid-template-columns:1fr;gap:9px;margin-top:18px}.home-benefit{min-height:42px}}
 .profile-plan{background:#F2F2F7;border:1px solid var(--line);border-radius:17px;padding:15px;margin-top:18px}
 .profile-plan strong{display:block;font-size:15px;letter-spacing:-.025em;margin-top:6px}
 .profile-plan small{display:block;color:var(--muted);font-size:10px;line-height:1.5;margin-top:5px}
@@ -411,52 +416,6 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .toast{position:fixed;z-index:150;bottom:100px;left:50%;transform:translate(-50%,15px);background:#1C1C1E;color:#fff;padding:11px 16px;border-radius:999px;font-size:11px;opacity:0;pointer-events:none;transition:.25s;white-space:nowrap}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
-
-/* AJUSTE VISUAL · simetría y consistencia entre secciones */
-:root{--card-radius:22px;--section-gap:22px}
-.page{width:100%;min-width:0}
-.page>.section:first-child{margin-top:18px}
-.section{margin-top:var(--section-gap)}
-.card,.generate-box,.home-hero{min-width:0}
-.grid,.home-stat-grid,.session-list,.plan-list{align-items:stretch}
-.grid>.card,.home-stat-grid>.card,.session-list>.session-card,.plan-list>.plan-card{height:100%;min-width:0}
-.home-hero{display:flex;flex-direction:column;align-items:flex-start;min-height:255px;justify-content:center}
-.home-hero p{max-width:620px}
-.home-actions{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.home-actions button{width:100%;min-height:44px;white-space:normal}
-.training-hero .home-actions{margin-top:20px}
-.generate-box{margin-top:16px}
-.session-card{display:flex;flex-direction:column}
-.session-card img{height:clamp(145px,18vw,190px);flex:none}
-.session-content{display:flex;flex:1;flex-direction:column;min-width:0}
-.session-content .flex{margin-top:auto;padding-top:12px;align-items:center}
-.session-content .pill{min-height:36px}
-.competition-list{height:100%}
-.challenge-picker{width:min(100%,650px)}
-.challenge-choice-list{display:grid;gap:10px;margin-top:18px}
-.challenge-choice{display:grid;grid-template-columns:38px minmax(0,1fr) auto;align-items:center;gap:13px;padding:15px;border:1px solid var(--line);border-radius:18px;background:#fff;min-width:0}
-.challenge-choice-number{width:36px;height:36px;border-radius:12px;background:var(--accent-soft);color:var(--accent-ink);display:grid;place-items:center;font-size:11px;font-weight:800}
-.challenge-choice-copy{min-width:0}
-.challenge-choice-copy h3{font-size:20px;letter-spacing:-.045em;margin:4px 0 2px}
-.challenge-choice-copy p{font-size:11px;margin:0;color:var(--ink);font-weight:650}
-.challenge-choice-copy small{display:block;color:var(--muted);font-size:10px;line-height:1.4;margin-top:4px}
-.challenge-choice-button{min-width:104px;min-height:38px;padding:10px 13px;font-size:9px}
-.challenge-choice.is-locked{background:#F8F8FA;border-color:#E5E5EA}
-.challenge-choice.is-locked .challenge-choice-number{background:#ECECF0;color:#8E8E93}
-.challenge-quota{margin-top:16px}
-.challenge-quota p{margin-bottom:0}
-@media(max-width:700px){
-  .home-hero{min-height:0;padding:22px 19px}
-  .home-actions{grid-template-columns:1fr 1fr;gap:8px}
-  .home-actions button{padding:11px 9px;font-size:9px;min-height:43px}
-  .challenge-choice{grid-template-columns:34px minmax(0,1fr);gap:10px;padding:13px}
-  .challenge-choice-number{width:32px;height:32px}
-  .challenge-choice-button{grid-column:2;justify-self:stretch;width:100%}
-  .session-card{display:grid;grid-template-columns:105px minmax(0,1fr)}
-  .session-card img{height:100%;min-height:145px}
-  .session-content .flex{align-items:flex-start;flex-direction:column}
-}
-
 /* BIENVENIDA */
 .welcome{min-height:100dvh;position:relative;overflow:hidden;background:#111;display:flex;align-items:flex-end;padding:clamp(24px,8vw,110px);color:#fff}
 .welcome img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;opacity:.78}
@@ -542,8 +501,8 @@ const uid=()=>`ns_${Date.now().toString(36)}_${Math.random().toString(36).slice(
 
 const initialState={
   name:'',planGenerated:false,generations:{},workouts:[],completed:[],
-  assignments:{},survey:{},messages:[],
-  cycleStart:'',cycleEnd:'',cycleGenerations:0,challengeChoices:{}
+  assignments:{},survey:{},messages:[],challenges:[],
+  cycleStart:'',cycleEnd:'',cycleGenerations:0
 };
 let state;
 try{state={...initialState,...JSON.parse(localStorage.getItem('nova_demo')||'{}')}}
@@ -552,8 +511,8 @@ if(!state.generations||typeof state.generations!=='object')state.generations={};
 if(!Array.isArray(state.workouts))state.workouts=[];
 if(!Array.isArray(state.completed))state.completed=[];
 if(!state.assignments||typeof state.assignments!=='object')state.assignments={};
+if(!Array.isArray(state.challenges))state.challenges=[];
 if(!Number.isFinite(Number(state.cycleGenerations)))state.cycleGenerations=0;
-if(!state.challengeChoices||typeof state.challengeChoices!=='object')state.challengeChoices={};
 
 let tab='Inicio';
 let screenMode=state.planGenerated?'app':'welcome';
@@ -771,8 +730,7 @@ function topBar(){
 function welcome(){
   return `<section class="welcome">
     <img src="${APP_IMAGES.welcome}" alt="Nadadora sonriente con botella y aletas junto a la alberca">
-    <div class="welcome-copy"><div class="eyebrow" style="color:#fff">NOVA SWIM · TRAINING</div>
-      <h1>ENTRENA.<br>EVOLUCIONA.</h1>
+    <div class="welcome-copy"><h1>ENTRENA.<br>EVOLUCIONA.</h1>
       <p>Tu espacio para organizar entrenamientos, construir constancia y seguir tu progreso en el agua.</p>
       <button class="primary" data-action="begin">COMENZAR</button>
     </div></section>`;
@@ -1313,102 +1271,6 @@ function refreshSurveyModal(){
   if(updated)updated.scrollTop=scrollTop;
 }
 
-function challengeSpecs(){
-  return [
-    {id:'tecnica',goal:'Técnica',distance:1200,materials:['Sin material'],detail:'Control, coordinación y eficiencia de nado.'},
-    {id:'resistencia',goal:'Resistencia',distance:3500,materials:['Aletas','Paletas','Pull boy'],detail:'Volumen progresivo utilizando los tres materiales.'},
-    {id:'velocidad',goal:'Velocidad',distance:2300,materials:['Sin material'],detail:'Trabajo de velocidad con un bloque de sprints.'}
-  ];
-}
-function challengeCycleKey(){return getCycleWindow().start;}
-function usedChallengeChoices(){
-  const key=challengeCycleKey();
-  const value=state.challengeChoices?.[key];
-  return Array.isArray(value)?value:[];
-}
-function challengePickerMarkup(){
-  const used=usedChallengeChoices();
-  const remaining=cycleRemaining();
-  const specs=challengeSpecs();
-  return `<div class="modal-card challenge-picker">
-    <div class="modal-head"><div><div class="eyebrow">NOVA SWIM · DESAFÍO</div><h2>Elige tu próximo reto.</h2></div><button class="modal-close" data-action="close-modal" aria-label="Cerrar">×</button></div>
-    <div class="challenge-choice-list">${specs.map((item,index)=>{
-      const locked=used.includes(item.id);
-      return `<article class="challenge-choice ${locked?'is-locked':''}">
-        <div class="challenge-choice-number">0${index+1}</div>
-        <div class="challenge-choice-copy"><span class="eyebrow">${item.goal.toUpperCase()}</span><h3>${item.distance.toLocaleString('es-MX')} m</h3><small>${item.detail}</small></div>
-        <button class="${locked?'secondary':'primary'} challenge-choice-button" data-action="generate-challenge-choice" data-choice="${item.id}" ${locked||(!isPremium()&&remaining<1)?'disabled':''}>${locked?'COMPLETADO':'ELEGIR'}</button>
-      </article>`;
-    }).join('')}</div>
-    <div class="generate-box challenge-quota"><div class="flex"><div><div class="eyebrow">GENERACIONES DISPONIBLES</div><div class="quota-number">${remaining} <span class="muted">/ 7</span></div></div><span class="tag accent">CICLO DE 30 DÍAS</span></div><div class="quota-dots">${Array.from({length:7},(_,i)=>`<i class="${i<Number(getCycleWindow().used||0)?'used':''}"></i>`).join('')}</div><p>Las opciones utilizadas se desbloquearán al comenzar tu siguiente ciclo.</p></div>
-  </div>`;
-}
-function openChallengePicker(){
-  openModal(challengePickerMarkup(),'challenge-picker');
-}
-function createAutomaticChallenge(choiceId){
-  const spec=challengeSpecs().find(item=>item.id===choiceId);
-  if(!spec)return;
-  const used=usedChallengeChoices();
-  if(used.includes(choiceId)){showToast('Este entrenamiento ya fue generado en tu ciclo actual.');return;}
-  if(!isPremium()&&cycleRemaining()<1){showToast('Alcanzaste las siete generaciones de este ciclo.');return;}
-  const window=getCycleWindow();
-  let date='';
-  for(let i=0;i<30;i++){
-    const candidate=iso(addDays(parseDate(window.start),i));
-    if(candidate>=todayISO()&&dateInCycle(candidate,window)&&!state.assignments[candidate]){date=candidate;break;}
-  }
-  if(!date){showToast('No hay fechas disponibles dentro de tu ciclo.');return;}
-
-  startNewCycleIfNeeded();
-  const workout=buildWorkout({goal:[spec.goal],level:[randomItem(['Intermedio','Avanzado'])],distance:String(spec.distance),styles:[randomItem(styles)],materials:spec.materials,date});
-  workout.title=`Desafío · ${spec.goal}`;
-  workout.category=spec.goal.toUpperCase();
-  workout.challenge=true;
-  workout.challengeType=choiceId;
-
-  if(choiceId==='tecnica'){
-    workout.material='Sin material';
-    workout.materialSummary='SIN MATERIAL: toda la sesión se realiza sin accesorios.';
-    workout.sections.forEach(section=>{section.gear='Sin material';});
-  }
-  if(choiceId==='resistencia'){
-    const blocks=workout.sections.filter(x=>/^BLOQUE/.test(x.name));
-    const gear=['Aletas','Paletas','Pull boy'];
-    blocks.forEach((block,index)=>{
-      block.gear=gear[index%gear.length];
-      block.text+=` Material obligatorio: ${block.gear.toLowerCase()}.`;
-    });
-    workout.material='Aletas + Paletas + Pull boy';
-    workout.materialSummary='ALETA, PALETAS Y PULL BOY: utiliza cada material en los bloques donde está indicado.';
-  }
-  if(choiceId==='velocidad'){
-    const firstBlock=workout.sections.find(x=>/^BLOQUE/.test(x.name))||workout.sections[0];
-    const before=workout.sections.reduce((sum,x)=>sum+(Number(x.distance)||0),0);
-    firstBlock.distance=500;
-    firstBlock.text='10×50 m de sprints a máxima velocidad controlada, con recuperación amplia entre repeticiones. Mantén la técnica y la alineación en cada sprint. Sin material.';
-    firstBlock.gear='Sin material';
-    const after=workout.sections.reduce((sum,x)=>sum+(Number(x.distance)||0),0);
-    const correction=2300-after;
-    const last=workout.sections[workout.sections.length-1];
-    if(last&&last!==firstBlock)last.distance=Math.max(0,(Number(last.distance)||0)+correction);
-    workout.distance=2300;
-    workout.material='Sin material';
-    workout.materialSummary='SIN MATERIAL: toda la sesión se realiza sin accesorios.';
-  }
-  workout.distance=spec.distance;
-  state.workouts.unshift(workout);
-  state.assignments[workout.date]=workout.id;
-  const cycleKey=state.cycleStart||todayISO();
-  if(!state.challengeChoices[cycleKey])state.challengeChoices[cycleKey]=[];
-  state.challengeChoices[cycleKey].push(choiceId);
-  state.cycleGenerations=(Number(state.cycleGenerations)||0)+1;
-  save();
-  closeModal();
-  tab='Entrenar';render();
-  openWorkoutModal(workout.id);
-  showToast(`Desafío de ${spec.goal.toLowerCase()} creado.`);
-}
 function generateAndOpen(challengeMode=false){
   ensureSurveyDate();
   const window=getCycleWindow();
@@ -1439,6 +1301,191 @@ function generateAndOpen(challengeMode=false){
   state.survey={...survey};
   save();
   openWorkoutModal(workout.id);
+}
+
+
+/* DESAFÍO AUTOMÁTICO · TÉCNICA + RESISTENCIA + VELOCIDAD */
+function buildChallengeWorkout(type,challengeId){
+  const presets={
+    technique:{
+      goal:'Técnica',distance:1200,materials:['Sin material'],
+      styles:['Crol','Dorso','Pecho'],level:['Intermedio','Avanzado']
+    },
+    resistance:{
+      goal:'Resistencia',distance:3500,
+      materials:['Aletas','Paletas','Pull boy'],
+      styles:['Crol'],level:['Intermedio','Avanzado']
+    },
+    speed:{
+      goal:'Velocidad',distance:2300,materials:['Sin material'],
+      styles:['Crol'],level:['Intermedio','Avanzado']
+    }
+  };
+  const preset=presets[type];
+  const workout=buildWorkout({
+    goal:[preset.goal],
+    level:[randomItem(preset.level)],
+    distance:preset.distance,
+    styles:preset.styles,
+    materials:preset.materials,
+    date:todayISO()
+  });
+
+  workout.date='';
+  workout.challenge=true;
+  workout.challengeId=challengeId;
+  workout.goal=preset.goal;
+  workout.category=preset.goal.toUpperCase();
+  workout.distance=preset.distance;
+
+  if(type==='technique'){
+    workout.title=randomItem([
+      'Técnica y eficiencia',
+      'Control de brazada',
+      'Alineación en el agua',
+      'Coordinación y nado'
+    ]);
+    workout.material='Sin material';
+    workout.materialSummary='SIN MATERIAL: completa los 1,200 m sin accesorios. Prioriza alineación, agarre, coordinación y eficiencia.';
+  }
+
+  if(type==='resistance'){
+    workout.title=randomItem([
+      'Resistencia progresiva',
+      'Fondo y control de ritmo',
+      'Continuidad aeróbica',
+      'Resistencia en el agua'
+    ]);
+    const gearPlan=['Aletas','Paletas','Pull boy','Aletas'];
+    const gearInstructions={
+      'Aletas':'Utiliza aletas para mantener una patada continua y estable.',
+      'Paletas':'Utiliza paletas para trabajar el agarre y la tracción sin forzar los hombros.',
+      'Pull boy':'Coloca el pull boy entre los muslos para concentrarte en la tracción y la alineación.'
+    };
+    const main=workout.sections.filter(section=>section.name.startsWith('BLOQUE'));
+    main.forEach((section,index)=>{
+      const gear=gearPlan[index%gearPlan.length];
+      section.gear=gear;
+      section.text=`${distanceText(section.distance)} de ${section.name.replace(/^BLOQUE \d+ · /,'').toLowerCase()}. Mantén un ritmo aeróbico constante, respiración controlada y brazada eficiente. ${gearInstructions[gear]}`;
+    });
+    workout.material='Aletas + Paletas + Pull boy';
+    workout.materialSummary='MATERIAL OBLIGATORIO: aletas, paletas y pull boy. Distribuye el uso del material en los bloques principales: aletas para patada y continuidad, paletas para agarre y tracción, y pull boy para trabajar la posición y la fuerza de brazos.';
+    workout.focusText='Resistencia aeróbica y control del ritmo. Mantén una intensidad sostenible durante los 3,500 m y conserva la técnica incluso cuando aparezca fatiga.';
+  }
+
+  if(type==='speed'){
+    workout.title=randomItem([
+      'Velocidad y aceleración',
+      'Sprints en el agua',
+      'Potencia y frecuencia',
+      'Velocidad controlada'
+    ]);
+    const main=workout.sections.filter(section=>section.name.startsWith('BLOQUE'));
+    if(main.length){
+      const sprintBlock=main[0];
+      const previousDistance=sprintBlock.distance;
+      sprintBlock.distance=500;
+      sprintBlock.name='BLOQUE 1 · 10×50 SPRINTS';
+      sprintBlock.label='02';
+      sprintBlock.gear='Sin material';
+      sprintBlock.text='10×50 m sprint. Realiza cada repetición a velocidad alta, con 20–30 segundos de recuperación entre sprints. Busca aceleración, frecuencia de brazada y potencia sin perder alineación. Los 50 m de cada repetición deben completarse a máxima velocidad controlada.';
+      const difference=500-previousDistance;
+      if(difference!==0){
+        const last=main[main.length-1];
+        last.distance-=difference;
+      }
+      main.slice(1).forEach((section,index)=>{
+        section.name=`BLOQUE ${index+2} · ${randomItem([
+          'VELOCIDAD PROGRESIVA','ACELERACIÓN','RITMO ALTO','CONTROL DE VELOCIDAD'
+        ])}`;
+        section.label=String(index+3).padStart(2,'0');
+        section.text=`${distanceText(section.distance)} de trabajo de velocidad. Alterna tramos de ritmo intenso con recuperación activa. Mantén una técnica limpia, buena posición corporal y una salida potente en cada repetición.`;
+        section.gear='Sin material';
+      });
+    }
+    workout.material='Sin material';
+    workout.materialSummary='SIN MATERIAL: toda la sesión se realiza sin accesorios.';
+    workout.focusText='Velocidad, aceleración y potencia. El bloque integrado de 10×50 m se realiza en formato sprint, cuidando que la técnica se mantenga estable a alta velocidad.';
+  }
+
+  // El volumen de cada rutina debe coincidir exactamente con su objetivo.
+  const total=workout.sections.reduce((sum,section)=>sum+section.distance,0);
+  if(total!==workout.distance){
+    workout.sections[workout.sections.length-1].distance+=workout.distance-total;
+  }
+  return workout;
+}
+
+function challengeModalMarkup(challenge){
+  const items=challenge.workoutIds.map((id,index)=>{
+    const workout=getWorkout(id);
+    if(!workout)return '';
+    return `<article class="workout-part">
+      <div class="flex" style="align-items:flex-start">
+        <div>
+          <span class="eyebrow">ENTRENAMIENTO ${index+1}</span>
+          <h3 style="margin:5px 0">${esc(workout.goal.toUpperCase())}</h3>
+          <p style="margin:0">${distanceText(workout.distance)} · ${esc(workout.material)}</p>
+        </div>
+        <button class="pill" data-workout="${workout.id}">VER RUTINA</button>
+      </div>
+      <p>${esc(workout.title)}</p>
+    </article>`;
+  }).join('');
+
+  return `<div class="modal-card training-modal-content">
+    <div class="modal-head">
+      <div>
+        <div class="eyebrow">NOVA SWIM · DESAFÍO CREADO</div>
+        <h2>${esc(challenge.title)}</h2>
+        <p>Tres entrenamientos aleatorios para trabajar técnica, resistencia y velocidad.</p>
+      </div>
+      <button class="modal-close" data-action="close-modal" aria-label="Cerrar">×</button>
+    </div>
+    <div class="generate-box">
+      <div class="eyebrow">VOLUMEN TOTAL DEL DESAFÍO</div>
+      <div class="quota-number">7,000 m</div>
+      <p>3 entrenamientos · Rutinas generadas automáticamente.</p>
+    </div>
+    ${items}
+    <p class="notice">Las tres rutinas están guardadas en Mis entrenamientos. Abre cada una para programar su fecha y registrar tu avance.</p>
+    <div class="modal-actions">
+      <button class="primary" data-action="close-modal">COMENZAR DESAFÍO</button>
+    </div>
+  </div>`;
+}
+
+function createChallenge(){
+  if(cycleRemaining()<3&&!isPremium()){
+    showToast('Necesitas tres generaciones disponibles para crear el desafío.');
+    return;
+  }
+
+  startNewCycleIfNeeded();
+  const challengeId=uid();
+  const challenge={
+    id:challengeId,
+    title:'Desafío NOVA · 3 sesiones',
+    createdAt:new Date().toISOString(),
+    workoutIds:[]
+  };
+
+  const workouts=[
+    buildChallengeWorkout('technique',challengeId),
+    buildChallengeWorkout('resistance',challengeId),
+    buildChallengeWorkout('speed',challengeId)
+  ];
+
+  workouts.forEach(workout=>{
+    challenge.workoutIds.push(workout.id);
+    state.workouts.unshift(workout);
+  });
+
+  state.challenges.unshift(challenge);
+  state.cycleGenerations=(Number(state.cycleGenerations)||0)+3;
+  save();
+  openModal(challengeModalMarkup(challenge),'challenge-result');
+  showToast('Desafío creado: 3 entrenamientos listos.');
 }
 
 function workoutModalMarkup(w){
@@ -1580,7 +1627,17 @@ function homePage(){
   const next=Object.entries(state.assignments).filter(([date,id])=>date>=todayISO()&&getWorkout(id)&&!isCompleted(id)).sort((a,b)=>a[0].localeCompare(b[0]))[0];
   const nextWorkout=next?getWorkout(next[1]):null,upcoming=upcomingCompetitions();
 
-  return `<div class="page">
+  return `<div class="page"><section class="home-hero">
+    <h1 class="home-hero-title">Cada sesión cuenta.</h1>
+    <p>Todo lo que necesitas para desarrollar un estilo de vida más saludable:</p>
+    <div class="home-benefits">
+      <div class="home-benefit"><span class="home-benefit-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></span><span>Consejos y bienestar</span></div>
+      <div class="home-benefit"><span class="home-benefit-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 .8.8L6 5M3.5 12l.8.8L6 11M3.5 18l.8.8L6 17"/></svg></span><span>Motivación y recordatorios</span></div>
+      <div class="home-benefit"><span class="home-benefit-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span><span>Horarios de entrenamiento</span></div>
+      <div class="home-benefit"><span class="home-benefit-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9v6M3.5 10v4M18 9v6m2.5-5v4M6 12h12"/><path d="M3.5 10h2.5m-2.5 4h2.5m12-4h2.5m-2.5 4h2.5"/></svg></span><span>Entrenamientos personalizados</span></div>
+    </div>
+  </section>
+
   <section class="section"><div class="flex"><h2>Actividad</h2><span class="tag accent">${completed.length} sesiones registradas</span></div>
     <div class="home-stat-grid"><div class="card"><span class="stat-label">ENTRENAMIENTOS</span><div class="stat">${completed.length}</div><span class="stat-support">Completados</span></div>
     <div class="card"><span class="stat-label">DISTANCIA</span><div class="stat">${(meters/1000).toFixed(2)}</div><span class="stat-support">Kilómetros registrados</span></div></div>
@@ -1594,7 +1651,6 @@ function homePage(){
 
   <section class="section"><div class="flex"><h2>Próximas competencias</h2><a href="${EVENTS_URL}" target="_blank" rel="noopener" style="font-size:10px;color:var(--accent-ink);font-weight:750;text-decoration:none">VER CALENDARIO</a></div>
     <div class="card competition-list">${upcoming.length?upcoming.map(competitionMarkup).join(''):'<p>No hay próximas competencias cargadas.</p>'}</div>
-    <p class="notice">Calendario de referencia: Gran Retto. Confirma fechas, sedes y convocatorias con cada organizador.</p>
   </section>
 
   </div>`;
@@ -1606,16 +1662,15 @@ function trainingPage(){
   const remaining=cycleRemaining();
   const window=getCycleWindow();
   return `<div class="page">
-    <section class="home-hero training-hero">
-      <div class="eyebrow">NOVA SWIM · TRAINING</div>
-      <h1>Cada sesión<br>cuenta.</h1>
+    <section class="home-hero">
+      <h1 class="home-hero-title">Cada sesión cuenta.</h1>
       <p>Construye constancia en el agua. Organiza tu semana, entrena con intención y registra cada avance.</p>
       <div class="home-actions">
         <button class="primary" data-action="open-challenge">CREAR DESAFÍO</button>
         <button class="secondary" data-action="open-generator">CREAR ENTRENAMIENTO</button>
       </div>
     </section>
-    <div class="generate-box"><div class="flex"><div><div class="eyebrow">GENERACIONES POR CICLO</div><div class="quota-number">${remaining} <span class="muted">/ 7 disponibles</span></div></div><span class="tag accent">CICLO DE 30 DÍAS</span></div>
+    <div class="generate-box section"><div class="flex"><div><div class="eyebrow">GENERACIONES POR CICLO</div><div class="quota-number">${remaining} <span class="muted">/ 7 disponibles</span></div></div><span class="tag accent">CICLO DE 30 DÍAS</span></div>
       <div class="quota-dots">${Array.from({length:7},(_,i)=>`<i class="${i<Number(window.used||0)?'used':''}"></i>`).join('')}</div>
       <p>${isPremium()?'Tienes una membresía activa.':`Tu ciclo actual termina el ${formatDate(window.end,{day:'numeric',month:'long',year:'numeric'})}.`}</p>
     </div>
@@ -1732,7 +1787,6 @@ function coachDashboardPage(){
   ];
   return `<div class="page">
     <section class="coach-page-hero">
-      <div><div class="eyebrow">NOVA SWIM · ACOMPAÑAMIENTO</div><h1>Coach.</h1></div>
       <h2 style="margin:8px 0 6px">Hola${state.name?' '+esc(state.name.trim().split(/\s+/)[0]):''}, bienvenido a tu espacio Coach.</h2>
       <p>Este es el lugar para trabajar directamente con Coach Alan, revisar tu técnica y construir un plan de entrenamiento a tu medida.</p>
     </section>
@@ -1823,10 +1877,9 @@ function profileMarkup(){
   const remaining=Math.max(0,7-used);
   const percent=Math.round(used/7*100);
   return `<section class="modal-card profile-modal" role="dialog" aria-modal="true">
-    <div class="modal-head"><div><div class="eyebrow">PERFIL DEL NADADOR</div><h2>Mi perfil.</h2></div>
+    <div class="modal-head"><div><h2>Mi perfil.</h2></div>
       <button class="modal-close" data-action="close-modal" aria-label="Cerrar">×</button></div>
     <div class="profile-hero">
-      <div class="eyebrow">NOVA SWIM · TU ESPACIO</div>
       <h2>Hola, ${esc(firstName)}.</h2>
       <p>Genera sesiones, organiza tu calendario y construye tu progreso en el agua.</p>
     </div>
@@ -1943,9 +1996,7 @@ document.addEventListener('click',async e=>{
     case'brand-info':openBrandInfo();break;
     case'close-modal':closeModal();break;
     case'open-challenge':
-      openChallengePicker();break;
-    case'generate-challenge-choice':
-      createAutomaticChallenge(button.dataset.choice);break;
+      closeModal();createChallenge();break;
     case'open-generator':
       closeModal();
       ensureSurveyDate();
@@ -1954,7 +2005,7 @@ document.addEventListener('click',async e=>{
       }
       tab='Entrenar';render();openModal(surveyMarkup(),'generator');break;
     case'generate-workout':generateAndOpen();break;
-    case'generate-challenge':generateAndOpen(true);break;
+    case'generate-challenge':createChallenge();break;
     case'schedule-workout':scheduleWorkout(button.dataset.id);break;
     case'share-workout':shareWorkout(button.dataset.id);break;
     case'complete-workout':completeWorkout(button.dataset.id);break;
