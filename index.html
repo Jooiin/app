@@ -115,6 +115,26 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .quota-chart-unit i.used{background:linear-gradient(180deg,#007AFF,#0066CC);border-color:#007AFF;box-shadow:0 3px 9px #0066CC25}
 .quota-chart-unit small{font-size:9px;color:var(--muted)}
 
+/* CUENTA NOVA · REGISTRO OPCIONAL POR CORREO */
+.account-card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:15px;margin-top:15px}
+.account-card-head{display:flex;align-items:center;gap:11px}
+.account-mail-icon{width:40px;height:40px;flex:0 0 40px;border-radius:13px;background:var(--accent-soft);color:var(--accent-ink);display:grid;place-items:center}
+.account-mail-icon svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.account-card h3{font-size:13px;margin:0 0 4px}
+.account-card p{font-size:10px;line-height:1.5;color:var(--muted);margin:0}
+.account-card .account-actions{display:grid;gap:8px;margin-top:13px}
+.account-card .account-actions button{width:100%}
+.account-email{font-size:12px;font-weight:700;overflow-wrap:anywhere;margin-top:5px}
+.auth-modal{width:min(100%,460px)}
+.auth-form{display:grid;gap:12px;margin-top:17px}
+.auth-form label{display:grid;gap:6px;font-size:10px;font-weight:750;color:#636366}
+.auth-form input{width:100%;border:1px solid var(--line);border-radius:12px;background:#fff;padding:13px;font:inherit;font-size:13px;color:var(--ink)}
+.auth-switch{display:flex;justify-content:center;gap:5px;align-items:center;margin-top:14px;font-size:11px;color:var(--muted)}
+.auth-switch button{border:0;background:none;color:var(--accent-ink);font-size:11px;font-weight:750;padding:5px}
+.auth-note{padding:11px 12px;border-radius:12px;background:#F2F2F7;color:var(--muted);font-size:10px;line-height:1.5;margin-top:12px}
+.auth-providers{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.auth-providers button{width:100%}
+.auth-error{color:#B42332;font-size:11px;line-height:1.45;min-height:0}
 .profile-modal{width:min(100%,520px)}
 .profile-identity{display:flex;align-items:center;gap:15px;margin:4px 0 15px}
 .profile-avatar-picker{position:relative;width:76px;height:76px;flex:0 0 76px;border-radius:50%;display:grid;place-items:center;background:#E5F1FF;border:1px solid #C9DFFF;color:var(--accent-ink);cursor:pointer;overflow:hidden}
@@ -302,9 +322,45 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .coach-chat-send-locked{width:38px;height:38px;flex:none;border:0;border-radius:50%;background:#DCEBFF;color:#007AFF;display:grid;place-items:center}
 .coach-chat-send-locked svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .coach-chat-unlock{padding:13px 16px 17px;background:#fff}.coach-chat-unlock button{width:100%}
+
+/* ESTRUCTURA NOVA · PANEL, ENTRENAMIENTOS, CALENDARIO Y COACH */
+.page-heading{display:flex;align-items:center;gap:10px;margin:0 0 13px}
+.heading-icon{width:34px;height:34px;flex:0 0 34px;border-radius:11px;background:var(--accent-soft);color:var(--accent-ink);display:grid;place-items:center}
+.heading-icon svg,.action-card-icon svg,.week-open svg,.app-top .round-icon svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.heading-icon svg{width:18px;height:18px}
+.profile-summary{display:flex;align-items:center;gap:13px}
+.profile-summary-avatar{width:52px;height:52px;flex:0 0 52px;border-radius:17px;overflow:hidden;background:var(--accent-soft);display:grid;place-items:center;color:var(--accent-ink)}
+.profile-summary-avatar img{width:100%;height:100%;object-fit:cover}
+.profile-summary-avatar svg{width:25px;height:25px;stroke:currentColor;fill:none;stroke-width:1.6}
+.profile-summary-copy{min-width:0;flex:1}.profile-summary-copy strong{display:block;font-size:15px}.profile-summary-copy small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.week-panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.week-open{width:36px;height:36px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--accent-ink);display:grid;place-items:center;flex:0 0 36px}
+.week-open:active,.action-card:active{transform:scale(.985)}
+.action-card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.action-card{width:100%;min-height:142px;padding:18px;border:1px solid var(--line);border-radius:21px;background:#fff;text-align:left;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:14px;box-shadow:0 5px 22px rgba(35,31,55,.04);transition:transform .2s,box-shadow .2s,border-color .2s}
+.action-card:hover{border-color:#B8D8FF;box-shadow:0 9px 24px rgba(0,122,255,.08)}
+.action-card-icon{width:42px;height:42px;border-radius:14px;background:var(--accent-soft);color:var(--accent-ink);display:grid;place-items:center}
+.action-card-icon svg{width:21px;height:21px}
+.action-card strong{display:block;font-size:14px;letter-spacing:-.025em}.action-card small{display:block;color:var(--muted);font-size:10px;line-height:1.45;margin-top:4px}
+.donut-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.donut-card{display:flex;align-items:center;gap:13px;min-height:130px;padding:15px;background:#fff;border:1px solid var(--line);border-radius:20px}
+.donut{--donut-value:0%;width:76px;height:76px;flex:0 0 76px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) var(--donut-value),#E5E5EA 0);position:relative}
+.donut:before{content:"";position:absolute;inset:8px;border-radius:50%;background:#fff}
+.donut strong{position:relative;font-size:16px;letter-spacing:-.04em}
+.donut-copy{min-width:0}.donut-copy .stat-label{font-size:8px;line-height:1.4}.donut-copy small{display:block;color:var(--muted);font-size:10px;line-height:1.4;margin-top:5px}
+.coach-intro{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(150px,.75fr);gap:15px;align-items:stretch}
+.coach-intro-copy{display:flex;flex-direction:column;justify-content:center}.coach-intro-image{width:100%;height:100%;min-height:170px;max-height:230px;object-fit:cover;border-radius:18px}
+.coach-method-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.coach-method{padding:14px;border:1px solid var(--line);border-radius:17px;background:#fff}
+.coach-method .heading-icon{margin-bottom:10px}.coach-method strong{display:block;font-size:11px}.coach-method p{font-size:10px;line-height:1.5;margin:5px 0 0}
+.coach-competitions{margin-top:24px}
+.app-top .top-actions{gap:8px}
+@media(max-width:600px){.coach-intro{grid-template-columns:1fr}.coach-intro-image{max-height:175px;min-height:145px}.coach-method-list{grid-template-columns:1fr}.donut-card{gap:9px;padding:12px}.donut{width:65px;height:65px;flex-basis:65px}.action-card{min-height:132px;padding:15px}}
+@media(max-width:380px){.donut-grid{grid-template-columns:1fr}.action-card-grid{gap:9px}}
+
 /* NAVEGACIÓN */
-.navbar{position:fixed;z-index:30;bottom:max(8px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(720px,calc(100% - 20px));padding:6px;background:rgba(255,255,255,.58);border:1px solid rgba(255,255,255,.76);border-radius:20px;box-shadow:0 10px 34px rgba(28,28,30,.13),inset 0 1px 0 rgba(255,255,255,.82);backdrop-filter:blur(28px) saturate(180%);-webkit-backdrop-filter:blur(28px) saturate(180%);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
-.navbar button{min-width:0;min-height:54px;padding:6px 2px;border:0;background:transparent;color:#8E8E93;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:15px;font-size:8px;font-weight:700;transition:color .22s}
+.navbar{position:fixed;z-index:30;bottom:max(8px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(720px,calc(100% - 20px));padding:6px;background:rgba(255,255,255,.58);border:1px solid rgba(255,255,255,.76);border-radius:20px;box-shadow:0 10px 34px rgba(28,28,30,.13),inset 0 1px 0 rgba(255,255,255,.82);backdrop-filter:blur(28px) saturate(180%);-webkit-backdrop-filter:blur(28px) saturate(180%);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
+.navbar button{min-width:0;min-height:54px;padding:6px 3px;border:0;background:transparent;color:#8E8E93;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:15px;font-size:8px;font-weight:700;line-height:1.15;text-align:center;transition:color .22s}.navbar button span{max-width:100%;white-space:normal}
 .navbar button.active{color:#007AFF;background:rgba(0,122,255,.08)}
 .navbar button:active{transform:none}
 .ico{width:20px;height:20px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
@@ -632,6 +688,109 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .home-week-detail .pill{flex:none;padding:8px 12px}
 .next-session-panel{border-bottom:0}
 
+
+
+/* NOVA SWIM · ORGANIZACIÓN VISUAL INSPIRADA EN SMARTWOD
+   Ajustes de presentación únicamente: conserva lógica, datos y acciones. */
+:root{
+  --surface-radius:24px;
+  --section-space:0px;
+  --card-space:clamp(18px,2.2vw,25px);
+}
+.app-shell{max-width:1320px;padding-top:82px}
+.app-top{
+  min-height:66px;
+  background:rgba(242,242,247,.88);
+  -webkit-backdrop-filter:blur(20px) saturate(155%);
+  backdrop-filter:blur(20px) saturate(155%);
+}
+.brand{font-size:15px;letter-spacing:.045em;font-weight:800}
+.page{max-width:1160px;display:grid;gap:20px;align-content:start}
+.page>.section{margin-top:0}
+.page h2{font-size:18px;letter-spacing:-.04em}
+.page p{line-height:1.55}
+.card,.page>.section.card,.page>.card:first-child{
+  border:1px solid #E1E1E8;
+  box-shadow:0 7px 24px rgba(28,28,30,.045);
+}
+.page-home{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.page-home>.section{
+  min-width:0;margin:0;padding:21px;
+  background:#fff;border:1px solid #E1E1E8;border-radius:24px;
+  box-shadow:0 7px 24px rgba(28,28,30,.045);
+}
+.page-home>.section:nth-child(1),
+.page-home>.section:nth-child(2){align-self:stretch}
+.page-home>.section:nth-child(3),
+.page-home>.section:nth-child(4){align-self:stretch}
+.page-home .home-stat-grid{gap:12px}
+.page-home .home-stat-grid .card{border-radius:18px;box-shadow:none;background:#F8F9FC;border-color:#ECECF1}
+.page-home .stat{font-size:30px}
+.page-home .progress-track{margin-bottom:0}
+.page-home .home-week{gap:7px}
+.page-home .home-week-day{min-height:66px;border-radius:15px;padding:12px 3px}
+.page-home .home-week-detail{background:#F8F9FC;border-color:#ECECF1}
+.page-home .home-combined-card{height:100%;border:1px solid #C9DFFF;box-shadow:none}
+.page-home .competition-list{box-shadow:none;border:0;padding:0;background:transparent}
+.page-home .competition{padding:12px 0}
+.page-training{gap:20px}
+.page-training>.home-hero{padding:clamp(24px,3vw,36px);border-radius:26px}
+.page-training .home-hero-title{font-size:clamp(22px,3vw,30px);font-weight:780;letter-spacing:-.05em}
+.page-training>.generate-box{border-radius:24px;box-shadow:0 7px 24px rgba(0,122,255,.055)}
+.page-training>.section{margin-top:0}
+.page-training .session-list{gap:15px}
+.page-training .session-card{border-radius:21px;box-shadow:0 7px 22px rgba(28,28,30,.05)}
+.page-calendar{grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:18px;align-items:start}
+.page-calendar>section:first-child{grid-column:1;grid-row:1 / span 2;margin:0}
+.page-calendar>#calendarSelectedDetail{grid-column:2;grid-row:1;margin:0;min-height:100%}
+.page-calendar>#calendarHistory{grid-column:2;grid-row:2;margin:0;min-height:100%}
+.page-calendar .month-day,.page-calendar .month-day-empty{border-radius:13px}
+.page-calendar .calendar-legend{padding-top:13px}
+.page-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.page-stats>.grid{grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.page-stats>.grid>.card{border-radius:21px;background:#fff;box-shadow:0 7px 24px rgba(28,28,30,.045)}
+.page-stats>section:nth-of-type(1){grid-column:1/-1;margin:0}
+.page-stats>section:nth-of-type(2),
+.page-stats>section:nth-of-type(3){margin:0;align-self:stretch}
+.page-stats .registration-overview{gap:20px}
+.page-coach{gap:20px}
+.page-coach>.section{margin-top:0}
+.page-coach .coach-feature-grid{gap:15px}
+.page-coach .coach-feature{border-radius:22px}
+.navbar{width:min(690px,calc(100% - 24px));border-radius:23px;padding:7px}
+.navbar button{min-height:56px;font-size:8px;letter-spacing:.035em}
+@media(max-width:900px){
+  .page-home{grid-template-columns:1fr 1fr}
+  .page-calendar{grid-template-columns:1fr 1fr}
+  .page-calendar>section:first-child{grid-column:1/-1;grid-row:auto}
+  .page-calendar>#calendarSelectedDetail,.page-calendar>#calendarHistory{grid-column:auto;grid-row:auto}
+  .page-stats{grid-template-columns:1fr}
+  .page-stats>.grid,.page-stats>section:nth-of-type(1),.page-stats>section:nth-of-type(2),.page-stats>section:nth-of-type(3){grid-column:1}
+}
+@media(max-width:680px){
+  .app-shell{padding:78px 14px 118px}
+  .page{gap:15px}
+  .page-home{grid-template-columns:1fr;gap:14px}
+  .page-home>.section{padding:17px;border-radius:21px}
+  .page-home .stat{font-size:27px}
+  .page-home .home-week-day{min-height:58px;padding:10px 2px}
+  .page-calendar{grid-template-columns:1fr;gap:14px}
+  .page-calendar>section:first-child,.page-calendar>#calendarSelectedDetail,.page-calendar>#calendarHistory{grid-column:1;grid-row:auto}
+  .page-stats{grid-template-columns:1fr;gap:14px}
+  .page-stats>.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  .page-stats>.grid>.card{padding:13px 9px;border-radius:17px}
+  .page-stats>.grid .stat{font-size:clamp(17px,5vw,23px)}
+  .page-training>.home-hero{padding:21px;border-radius:22px}
+  .page-training>.generate-box{padding:18px;border-radius:21px}
+  .navbar{bottom:max(7px,env(safe-area-inset-bottom));width:calc(100% - 18px);padding:5px;border-radius:19px}
+  .navbar button{min-height:52px;gap:3px;font-size:7px}
+}
+@media(max-width:380px){
+  .page-home>.section{padding:15px}
+  .page-stats>.grid{gap:5px}
+  .page-stats>.grid>.card{padding:11px 7px}
+}
+
 </style>
 </head>
 
@@ -640,7 +799,27 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <nav id="footNav" class="navbar" hidden></nav>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+/* CONFIGURACIÓN SUPABASE: reemplaza estos dos valores por los de tu proyecto. */
+const SUPABASE_URL='PEGA_AQUI_TU_PROJECT_URL';
+const SUPABASE_ANON_KEY='PEGA_AQUI_TU_PUBLISHABLE_O_ANON_KEY';
+let supabaseClient=null;
+let novaAuthUser=null;
+let authMode='signup';
+try{
+  if(window.supabase?.createClient && SUPABASE_URL.startsWith('https://') && !SUPABASE_ANON_KEY.startsWith('PEGA_AQUI')){
+    supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+    supabaseClient.auth.getUser().then(({data,error})=>{
+      if(!error){novaAuthUser=data.user||null;if(activeModal==='profile')openProfile();}
+    }).catch(error=>console.warn('No se pudo consultar la sesión de NOVA SWIM.',error));
+    supabaseClient.auth.onAuthStateChange((_event,session)=>{
+      novaAuthUser=session?.user||null;
+      if(activeModal==='profile')openProfile();
+    });
+  }
+}catch(error){console.warn('No se pudo iniciar Supabase Auth.',error)}
+
 const SITE_URL='https://jooiin.github.io/Swimming/';
 // Enlaces de pago oficiales de Mercado Pago por programa.
 const MERCADOPAGO_LINKS={
@@ -842,7 +1021,7 @@ function icon(name,active=tab===name){
     <path class="wave-line" d="M2 12c3-3 5-3 8 0s5 3 8 0 4-3 4 0"/>
     <path class="wave-line" d="M2 17c3-3 5-3 8 0s5 3 8 0 4-3 4 0"/>
   </svg>`;
-  if(name==='Calendario')return `
+  if(name==='Calendario'||name==='CalendarioProgreso')return `
   <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
     <g class="calendar-sheet"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></g>
     <text class="calendar-one" x="12" y="18" text-anchor="middle" font-size="8" font-weight="800" fill="currentColor" stroke="none">1</text>
@@ -872,17 +1051,25 @@ function icon(name,active=tab===name){
 function nav(){
   const n=$('#footNav');
   n.hidden=screenMode!=='app';
-
+  const tabs=[
+    {id:'Inicio',label:'PANEL'},
+    {id:'Entrenar',label:'ENTRENAMIENTOS'},
+    {id:'CalendarioProgreso',label:'CALENDARIO'},
+    {id:'COACH',label:'COACH'}
+  ];
   n.innerHTML=screenMode==='app'
-    ?['Inicio','Entrenar','Calendario','Progreso','COACH'].map(t=>`
-      <button type="button" class="${tab===t?'active':''} ${navAnimation===t?'nav-anim-'+t.toLowerCase():''}" data-tab="${t}">
-        ${icon(t,t===tab)}<span>${t==='Entrenar'?'ENTRENAMIENTO':t.toUpperCase()}</span>
-      </button>`).join('')
+    ?tabs.map(item=>{
+      const animationKey=item.id==='CalendarioProgreso'?'calendario':item.id.toLowerCase();
+      return `<button type="button" class="${tab===item.id?'active':''} ${navAnimation===item.id?'nav-anim-'+animationKey:''}" data-tab="${item.id}">
+        ${icon(item.id,item.id===tab)}<span>${item.label}</span>
+      </button>`;
+    }).join('')
     :'';
 }
 function topBar(){
-  const sectionTitle=tab==='Entrenar'?'ENTRENAMIENTO':tab.toUpperCase();
+  const sectionTitle=tab==='Entrenar'?'ENTRENAMIENTOS':tab==='Inicio'?'INICIO':tab==='CalendarioProgreso'?'CALENDARIO':tab;
   return `<header class="app-top"><div class="brand">${sectionTitle}</div><div class="top-actions">
+    <button class="round-icon" data-action="brand-info" aria-label="Información y ajustes" title="Información y ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.1.9-1.2 2.1-1.4-.5a7.7 7.7 0 0 1-1.5.9l-.2 1.5h-2.5l-.3-1.5a7.7 7.7 0 0 1-1.5-.9l-1.4.5-1.2-2.1 1.1-.9a7.2 7.2 0 0 1 0-1.8l-1.1-.9 1.2-2.1 1.4.5a7.7 7.7 0 0 1 1.5-.9l.3-1.5h2.5l.2 1.5a7.7 7.7 0 0 1 1.5.9l1.4-.5 1.2 2.1-1.1.9a7.2 7.2 0 0 1 0 1.7Z"/></svg></button>
     <button class="round-icon profile-trigger" data-action="open-profile" aria-label="Abrir perfil" title="Mi perfil">
       ${state.profileImage?`<img src="${state.profileImage}" alt="Foto de perfil">`:`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.7"/><path d="M4.5 20.5c.6-4 3.2-6.1 7.5-6.1s6.9 2.1 7.5 6.1"/></svg>`}
     </button></div></header>`;
@@ -1760,7 +1947,7 @@ function completeWorkout(id){
     workoutId:id,date:completedDate,completedAt:new Date().toISOString(),
     distance:w.distance,title:w.title,zone:w.zone
   });
-  save();closeModal();tab='Progreso';render();showToast('Entrenamiento enviado a Progreso.');
+  save();closeModal();tab='CalendarioProgreso';render();showToast('Entrenamiento enviado a Progreso.');
 }
 
 function homeWeekDetailMarkup(dateKey){
@@ -1782,72 +1969,38 @@ function competitionMarkup(event){
     <div class="competition-copy"><b>${esc(event.name)}</b><small>${esc(event.place)} · ${event.end?'Del '+formatDate(event.date,{day:'numeric',month:'short'})+' al '+formatDate(event.end,{day:'numeric',month:'short'}):formatDate(event.date,{day:'numeric',month:'long'})}</small></div>
     <a href="${event.url}" target="_blank" rel="noopener">DETALLES</a></div>`;
 }
-function homePage(){
-  const firstName=(state.name||'Atleta').trim().split(/\s+/)[0];
-  const completed=state.completed;
-  const meters=completed.reduce((sum,x)=>sum+(Number(x.distance)||0),0);
-  const percent=state.workouts.length?Math.round(completed.length/state.workouts.length*100):0;
-  const today=parseDate(todayISO()),monday=addDays(today,-((today.getDay()+6)%7));
-  const labels=['L','M','M','J','V','S','D'];
-  const week=labels.map((label,i)=>{
-    const date=addDays(monday,i),id=state.assignments[iso(date)],workout=id?getWorkout(id):null;
-    return `<button type="button" class="home-week-day ${iso(date)===todayISO()?'today':''} ${iso(date)===selectedWeekDate?'selected':''} ${workout&&isCompleted(id)?'done':''}" data-week-date="${iso(date)}" aria-label="${date.toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'})}"><b>${label}</b><small>${date.getDate()}</small>${workout?'<i></i>':''}</button>`;
-  }).join('');
-  const next=Object.entries(state.assignments).filter(([date,id])=>date>=todayISO()&&getWorkout(id)&&!isCompleted(id)).sort((a,b)=>a[0].localeCompare(b[0]))[0];
-  const nextWorkout=next?getWorkout(next[1]):null,upcoming=upcomingCompetitions();
 
-  return `<div class="page">
-
-  <section class="section"><div class="flex"><h2>Actividad</h2><span class="tag accent">${completed.length} sesiones registradas</span></div>
-    <div class="home-stat-grid"><div class="card"><span class="stat-label">ENTRENAMIENTOS</span><div class="stat">${completed.length}</div><span class="stat-support">Completados</span></div>
-    <div class="card"><span class="stat-label">DISTANCIA</span><div class="stat">${(meters/1000).toFixed(2)}</div><span class="stat-support">Kilómetros registrados</span></div></div>
-    <div class="progress-track"><i style="width:${percent}%"></i></div>
-  </section>
-
-  <section class="section"><div class="flex"><h2>Tu semana</h2><span class="muted">Actividad programada</span></div><div class="home-week">${week}</div><div id="homeWeekDetail" class="home-week-detail">${homeWeekDetailMarkup(selectedWeekDate)}</div></section>
-
-  <section class="section">
-    <div class="card home-combined-card">
-      ${nextWorkout?`<div class="next-session-panel">
-        <div class="eyebrow">PRÓXIMA SESIÓN</div>
-        <div><h2 style="font-size:19px;margin:4px 0">${esc(nextWorkout.title)}</h2>
-          <p>${distanceText(nextWorkout.distance)} · ${formatDate(next[0],{weekday:'long',day:'numeric',month:'long'})}</p></div>
-        <button class="primary" type="button" data-workout="${nextWorkout.id}" aria-label="Ver ${esc(nextWorkout.title)}">VER</button>
-      </div>`:`<div class="next-session-panel next-session-empty">
-        <div class="eyebrow">SIGUIENTE PASO</div><h2 style="margin:4px 0">Crea tu entrenamiento.</h2>
-        <p>Genera una sesión y prográmala en el día que prefieras.</p>
-      </div>`}
-    </div>
-  </section>
-
-  <section class="section"><div class="flex"><h2>Próximas competencias</h2><a href="${EVENTS_URL}" target="_blank" rel="noopener" style="font-size:10px;color:var(--accent-ink);font-weight:750;text-decoration:none">VER CALENDARIO</a></div>
-    <div class="card competition-list">${upcoming.length?upcoming.map(competitionMarkup).join(''):'<p>No hay próximas competencias cargadas.</p>'}</div>
-  </section>
-
-  </div>`;
+function sectionHeading(iconName,title,subtitle=''){
+  const paths={user:'<circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c.5-3.8 3-5.8 7.5-5.8s7 2 7.5 5.8"/>',calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>',activity:'<path d="M3 12h4l3-8 4 16 3-8h4"/>',trophy:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4ZM7 6H4v2a4 4 0 0 0 4 4M17 6h3v2a4 4 0 0 1-4 4"/>',plus:'<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',route:'<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h3a3 3 0 0 0 3-3V9a3 3 0 0 1 3-3"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',list:'<path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/>',settings:'<circle cx="12" cy="12" r="3"/><path d="m19 13 2 1-2 3-2-1-2 1v2h-4v-2l-2-1-2 1-2-3 2-1v-2l-2-1 2-3 2 1 2-1V5h4v2l2 1 2-1 2 3-2 1z"/>'};
+  return `<div class="page-heading"><span class="heading-icon"><svg viewBox="0 0 24 24" aria-hidden="true">${paths[iconName]||paths.activity}</svg></span><div><h2 style="margin:0">${title}</h2>${subtitle?`<p style="margin:3px 0 0;font-size:10px">${subtitle}</p>`:''}</div></div>`;
+}
+function weekStripMarkup(){
+  const today=parseDate(todayISO()),monday=addDays(today,-((today.getDay()+6)%7)),labels=['L','M','M','J','V','S','D'];
+  const week=labels.map((label,i)=>{const date=addDays(monday,i),key=iso(date),id=state.assignments[key],workout=id?getWorkout(id):null;return `<button type="button" class="home-week-day ${key===todayISO()?'today':''} ${key===selectedWeekDate?'selected':''} ${workout&&isCompleted(id)?'done':''}" data-week-date="${key}" aria-label="${date.toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'})}"><b>${label}</b><small>${date.getDate()}</small>${workout?'<i></i>':''}</button>`}).join('');
+  return `<div class="home-week">${week}</div><div id="homeWeekDetail" class="home-week-detail">${homeWeekDetailMarkup(selectedWeekDate)}</div>`;
 }
 
+function homePage(){
+  const firstName=(state.name||'Atleta').trim().split(/\s+/)[0];
+  const completed=state.completed,meters=completed.reduce((sum,x)=>sum+(Number(x.distance)||0),0);
+  const next=Object.entries(state.assignments).filter(([date,id])=>date>=todayISO()&&getWorkout(id)&&!isCompleted(id)).sort((a,b)=>a[0].localeCompare(b[0]))[0];
+  const nextWorkout=next?getWorkout(next[1]):null;
+  return `<div class="page page-home">
+    <section class="section card"><div class="profile-summary"><div class="profile-summary-avatar">${state.profileImage?`<img src="${state.profileImage}" alt="Foto de perfil">`:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c.5-3.8 3-5.8 7.5-5.8s7 2 7.5 5.8"/></svg>'}</div><div class="profile-summary-copy"><strong>${esc(firstName)}</strong><small>Tu perfil de atleta · ${esc(currentPlanLabel())}</small></div><button class="secondary" type="button" data-action="open-profile">VER PERFIL</button></div></section>
+    <section class="section">${sectionHeading('calendar','Semana','Consulta y organiza tus sesiones programadas')}<div class="card"><div class="week-panel-head"><div><strong style="font-size:13px">Tu semana</strong><div class="muted">Actividad programada</div></div><button class="week-open" type="button" data-tab="CalendarioProgreso" aria-label="Abrir calendario completo" title="Abrir calendario completo"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M12 13v5M9.5 15.5h5"/></svg></button></div>${weekStripMarkup()}</div></section>
+    <section class="section">${sectionHeading('activity','Actividad','Resumen de tus entrenamientos registrados')}<div class="home-stat-grid"><div class="card"><span class="stat-label">ENTRENAMIENTOS</span><div class="stat">${completed.length}</div><span class="stat-support">Sesiones completadas</span></div><div class="card"><span class="stat-label">DISTANCIA TOTAL</span><div class="stat">${(meters/1000).toFixed(2)} km</div><span class="stat-support">Metros registrados</span></div></div></section>
+    <section class="section">${sectionHeading('route','Próxima sesión')}<div class="card home-combined-card">${nextWorkout?`<div class="next-session-panel"><div class="eyebrow">PRÓXIMA SESIÓN</div><div><h2 style="font-size:19px;margin:4px 0">${esc(nextWorkout.title)}</h2><p>${distanceText(nextWorkout.distance)} · ${formatDate(next[0],{weekday:'long',day:'numeric',month:'long'})}</p></div><button class="primary" type="button" data-workout="${nextWorkout.id}" aria-label="Ver ${esc(nextWorkout.title)}">VER</button></div>`:`<div class="next-session-panel next-session-empty"><div class="eyebrow">SIGUIENTE PASO</div><h2 style="margin:4px 0">Crea tu entrenamiento.</h2><p>Genera una sesión y prográmala en el día que prefieras.</p><button class="primary" data-tab="Entrenar">IR A ENTRENAMIENTOS</button></div>`}</div></section>
+  </div>`;
+}
 /* ENTRENAR */
 function trainingPage(){
-  const all=[...state.workouts],recent=all.slice(0,8);
-  const remaining=cycleRemaining();
-  const window=getCycleWindow();
-  return `<div class="page">
-    <section class="home-hero">
-      <h1 class="home-hero-title">Cada sesión cuenta.</h1>
-      <p>Construye constancia en el agua. Organiza tu semana, entrena con intención y registra cada avance.</p>
-      <div class="home-actions">
-        <button class="primary" data-action="open-challenge">CREAR DESAFÍO</button>
-        <button class="secondary" data-action="open-generator">CREAR ENTREN</button>
-      </div>
-    </section>
-    <div class="generate-box section"><div class="flex"><div><div class="eyebrow">GENERACIONES POR CICLO</div><div class="quota-number">${remaining} <span class="muted">/ 7 disponibles</span></div></div><span class="tag accent">CICLO DE 30 DÍAS</span></div>
-      <div class="quota-dots">${Array.from({length:7},(_,i)=>`<i class="${i<Number(window.used||0)?'used':''}"></i>`).join('')}</div>
-      <p>${isPremium()?'Tienes una membresía activa.':`Tu ciclo actual termina el ${formatDate(window.end,{day:'numeric',month:'long',year:'numeric'})}.`}</p>
-    </div>
-    <section class="section"><div class="flex"><h2>Mis entrenamientos</h2><span class="tag">${all.length} generados</span></div>
-      ${recent.length?`<div class="session-list">${recent.map((w,i)=>sessionCard(w,i)).join('')}</div>`:`<div class="card empty-state"><h3>Aún no tienes sesiones.</h3><p>Tu primer entrenamiento estará aquí cuando lo generes.</p><button class="secondary" data-action="open-generator">CREAR MI PRIMERA SESIÓN</button></div>`}
-    </section></div>`;
+  const all=[...state.workouts],recent=all.slice(0,8),remaining=cycleRemaining(),window=getCycleWindow();
+  return `<div class="page page-training">
+    <section class="section">${sectionHeading('trophy','Crear desafío','Entrenamientos especiales para poner a prueba tu rendimiento')}<button class="action-card" type="button" data-action="open-challenge"><span class="action-card-icon"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4ZM7 6H4v2a4 4 0 0 0 4 4M17 6h3v2a4 4 0 0 1-4 4"/></svg></span><span><strong>Crear desafío</strong><small>Elige un reto de técnica, resistencia o velocidad.</small></span></button></section>
+    <section class="section">${sectionHeading('plus','Crear entreno','Diseña una sesión de natación según tus objetivos')}<button class="action-card" type="button" data-action="open-generator"><span class="action-card-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></span><span><strong>Crear entreno</strong><small>Genera una sesión personalizada y prográmala en tu calendario.</small></span></button></section>
+    <section class="section card"><div class="flex"><div><div class="eyebrow">GENERACIONES POR CICLO</div><div class="quota-number">${remaining} <span class="muted">/ 7 disponibles</span></div></div><span class="tag accent">CICLO DE 30 DÍAS</span></div><div class="quota-dots">${Array.from({length:7},(_,i)=>`<i class="${i<Number(window.used||0)?'used':''}"></i>`).join('')}</div><p>${isPremium()?'Tienes una membresía activa.':`Tu ciclo actual termina el ${formatDate(window.end,{day:'numeric',month:'long',year:'numeric'})}.`}</p></section>
+    <section class="section">${sectionHeading('list','Mis entrenamientos',`${all.length} sesiones en tu biblioteca`)}${recent.length?`<div class="session-list">${recent.map((w,i)=>sessionCard(w,i)).join('')}</div>`:`<div class="card empty-state"><h3>Aún no tienes sesiones.</h3><p>Tu primer entrenamiento estará aquí cuando lo generes.</p><button class="secondary" data-action="open-generator">CREAR MI PRIMERA SESIÓN</button></div>`}</section>
+  </div>`;
 }
 function sessionCard(w,index=0){
   const done=isCompleted(w.id);
@@ -1878,28 +2031,14 @@ function monthCalendar(){
 }
 function calendarPage(){
   syncCalendarWindow();
-  const minMonth=currentCalendarMonth();
-  const maxMonth=nextCalendarMonth();
-  const atCurrent=iso(calendarMonth).slice(0,7)===iso(minMonth).slice(0,7);
-  const atNext=iso(calendarMonth).slice(0,7)===iso(maxMonth).slice(0,7);
+  const minMonth=currentCalendarMonth(),maxMonth=nextCalendarMonth();
+  const atCurrent=iso(calendarMonth).slice(0,7)===iso(minMonth).slice(0,7),atNext=iso(calendarMonth).slice(0,7)===iso(maxMonth).slice(0,7);
   const window=getCycleWindow();
-
-  return `<div class="page">
-    <section class="card"><div class="flex" style="margin-bottom:13px">
-      <button class="round-icon" data-action="month-prev" aria-label="Mes anterior" ${atCurrent?'disabled':''}>‹</button>
-      <h2 style="text-transform:capitalize;margin:0">${calendarMonth.toLocaleDateString('es-MX',{month:'long',year:'numeric'})}</h2>
-      <button class="round-icon" data-action="month-next" aria-label="Mes siguiente" ${atNext?'disabled':''}>›</button></div>
-      <div class="month-grid">${['L','M','M','J','V','S','D'].map(x=>`<div class="month-head">${x}</div>`).join('')}${monthCalendar()}</div>
-      <div class="calendar-legend"><span><i></i> Programada</span><span><i class="done-dot"></i> Completada</span></div>
-      <p class="notice">Ciclo: ${formatDate(window.start,{day:'numeric',month:'short'})} – ${formatDate(window.end,{day:'numeric',month:'short',year:'numeric'})}.</p>
-    </section>
-    <section class="section card" id="calendarSelectedDetail">${calendarSelectedDetailMarkup(selectedDate)}</section>
-    <section class="section card" id="calendarHistory">
-      <div class="flex"><div><div class="eyebrow">REGISTRO DE ACTIVIDAD</div><h2 style="margin:6px 0 0">Entrenamientos realizados.</h2></div></div>
-      ${activityGraphMarkup()}
-    </section></div>`;
+  return `<div class="page page-calendar">
+    <section class="section">${sectionHeading('calendar','Semana','Vista rápida de tu actividad programada')}<div class="card">${weekStripMarkup()}</div></section>
+    <section class="section">${sectionHeading('calendar','Calendario completo','Selecciona un día para consultar o gestionar tu sesión')}<div class="card"><div class="flex" style="margin-bottom:13px"><button class="round-icon" data-action="month-prev" aria-label="Mes anterior" ${atCurrent?'disabled':''}>‹</button><h2 style="text-transform:capitalize;margin:0">${calendarMonth.toLocaleDateString('es-MX',{month:'long',year:'numeric'})}</h2><button class="round-icon" data-action="month-next" aria-label="Mes siguiente" ${atNext?'disabled':''}>›</button></div><div class="month-grid">${['L','M','M','J','V','S','D'].map(x=>`<div class="month-head">${x}</div>`).join('')}${monthCalendar()}</div><div class="calendar-legend"><span><i></i> Programada</span><span><i class="done-dot"></i> Completada</span></div><p class="notice">Ciclo: ${formatDate(window.start,{day:'numeric',month:'short'})} – ${formatDate(window.end,{day:'numeric',month:'short',year:'numeric'})}.</p></div><section class="section card" id="calendarSelectedDetail">${calendarSelectedDetailMarkup(selectedDate)}</section></section>
+  </div>`;
 }
-
 function calendarSelectedDetailMarkup(dateKey){
   const date=parseDate(dateKey),id=state.assignments[dateKey],workout=id?getWorkout(id):null;
   const window=getCycleWindow(),selectedAllowed=dateInCycle(dateKey,window);
@@ -1928,60 +2067,31 @@ function activityGraphMarkup(){
     </div><div class="activity-graph-summary"><span>${sessions} ${sessions===1?'sesión':'sesiones'} esta semana</span><span>${total.toLocaleString('es-MX')} m acumulados</span></div></div>`;
 }
 function statsPage(){
-  const completed=state.completed,meters=completed.reduce((sum,x)=>sum+(Number(x.distance)||0),0);
-  const generated=state.workouts.length,percent=generated?Math.round(completed.length/generated*100):0;
-  const intensityCount=intensities.map(item=>{
-    const entries=completed.filter(c=>intensityLabel(c)===item.id);
-    const used=[...new Set(entries.flatMap(entry=>(getWorkout(entry.workoutId)?.material||entry.material||'Sin material').split('+').map(material=>material.trim()).filter(Boolean)))];
-    return {...item,count:entries.length,materials:used};
-  });
-  return `<div class="page">
-    <div class="grid">
-      <div class="card"><span class="stat-label">ENTRENAMIENTOS</span><div class="stat">${completed.length}</div><span class="stat-support">Sesiones completadas</span></div>
-      <div class="card"><span class="stat-label">DISTANCIA TOTAL</span><div class="stat">${(meters/1000).toFixed(2)} km</div><span class="stat-support">Metros registrados</span></div>
-      <div class="card"><span class="stat-label">SESIONES GENERADAS</span><div class="stat">${generated}</div><span class="stat-support">En tu biblioteca</span></div>
-    </div>
-    <section class="section card"><div class="flex"><div><div class="eyebrow">REGISTRO DE ACTIVIDAD</div><h2 style="margin:6px 0 0">Entrenamientos realizados.</h2></div></div>
-      ${activityGraphMarkup()}
-    </section>
-    <section class="section card"><div class="flex"><h2>Actividad registrada</h2><span class="tag accent">${percent}%</span></div>
-      <div class="registration-overview">
-        <div class="registration-ring" style="--ring-value:${percent}%"><strong>${percent}%</strong></div>
-        <div class="registration-copy"><span class="stat-label">SESIONES COMPLETADAS</span><div class="stat" style="font-size:23px;margin:5px 0">${completed.length} <span class="muted">/ ${generated}</span></div><div class="progress-track"><i style="width:${percent}%"></i></div><p>${completed.length} de ${generated} entrenamientos generados han sido registrados.</p></div>
-      </div>
-    </section>
-    <section class="section card"><h2>INTENSIDAD GENERAL</h2>
-      ${intensityCount.map(z=>{const share=completed.length?Math.round(z.count/completed.length*100):0;return `<div class="zone-registration">
-        <div class="zone-ring" style="--ring-value:${share}%"><span>${share}%</span></div>
-        <div class="zone-registration-main"><div class="flex"><span style="font-size:11px;font-weight:700">${z.name}</span><span class="muted">${z.count} ${z.count===1?'sesión':'sesiones'}</span></div>
-        <div class="progress-track"><i style="width:${share}%"></i></div>
-        ${z.count?`<div class="material-icons" aria-label="Material utilizado en ${z.name}">${z.materials.map(material=>`<span class="material-name-pill ${material==='Sin material'?'no-material':''}">${esc(material)}</span>`).join('')}</div>`:'<small class="muted">Sin sesiones registradas en esta intensidad.</small>'}</div>
-        <div class="zone-registration-count">${z.count}</div>
-      </div>`}).join('')}
-    </section></div>`;
+  const completed=state.completed,meters=completed.reduce((sum,x)=>sum+(Number(x.distance)||0),0),generated=state.workouts.length;
+  const percent=generated?Math.min(100,Math.round(completed.length/generated*100)):0;
+  const intensityCount=intensities.map(item=>{const entries=completed.filter(c=>intensityLabel(c)===item.id);const used=[...new Set(entries.flatMap(entry=>(getWorkout(entry.workoutId)?.material||entry.material||'Sin material').split('+').map(material=>material.trim()).filter(Boolean)))];return {...item,count:entries.length,materials:used};});
+  const distancePercent=Math.min(100,meters?Math.round(meters/10000*100):0),generatedPercent=Math.min(100,generated?Math.round(generated/7*100):0);
+  return `<div class="page page-stats">
+    ${sectionHeading('activity','Tu progreso','Un resumen de tu evolución en el agua')}
+    <div class="donut-grid"><div class="donut-card"><div class="donut" style="--donut-value:${distancePercent}%"><strong>${(meters/1000).toFixed(1)}</strong></div><div class="donut-copy"><span class="stat-label">DISTANCIA TOTAL</span><small>${meters.toLocaleString('es-MX')} metros registrados</small></div></div><div class="donut-card"><div class="donut" style="--donut-value:${generatedPercent}%"><strong>${generated}</strong></div><div class="donut-copy"><span class="stat-label">SESIONES GENERADAS</span><small>${generated} entrenamientos en tu biblioteca</small></div></div></div>
+    <section class="section card"><div class="flex"><div>${sectionHeading('activity','Entrenamientos realizados','Actividad por día de la semana actual')}</div><span class="tag accent">${completed.length} sesiones</span></div>${activityGraphMarkup()}</section>
+    <section class="section card"><div class="flex"><div>${sectionHeading('target','Actividad registrada','Relación entre sesiones generadas y completadas')}</div><span class="tag accent">${percent}%</span></div><div class="registration-overview"><div class="registration-ring" style="--ring-value:${percent}%"><strong>${percent}%</strong></div><div class="registration-copy"><span class="stat-label">SESIONES COMPLETADAS</span><div class="stat" style="font-size:23px;margin:5px 0">${completed.length} <span class="muted">/ ${generated}</span></div><div class="progress-track"><i style="width:${percent}%"></i></div><p>${completed.length} de ${generated} entrenamientos generados han sido registrados.</p></div></div></section>
+    <section class="section card"><div class="page-heading"><span class="heading-icon"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><h2 style="margin:0">INTENSIDAD GENERAL</h2></div>${intensityCount.map(z=>{const share=completed.length?Math.round(z.count/completed.length*100):0;return `<div class="zone-registration"><div class="zone-ring" style="--ring-value:${share}%"><span>${share}%</span></div><div class="zone-registration-main"><div class="flex"><span style="font-size:11px;font-weight:700">${z.name}</span><span class="muted">${z.count} ${z.count===1?'sesión':'sesiones'}</span></div><div class="progress-track"><i style="width:${share}%"></i></div>${z.count?`<div class="material-icons" aria-label="Material utilizado en ${z.name}">${z.materials.map(material=>`<span class="material-name-pill ${material==='Sin material'?'no-material':''}">${esc(material)}</span>`).join('')}</div>`:'<small class="muted">Sin sesiones registradas en esta intensidad.</small>'}</div><div class="zone-registration-count">${z.count}</div></div>`}).join('')}</section>
+  </div>`;
 }
-
 /* ÁREA COACH · BENEFICIOS DE MEMBRESÍA */
 function coachDashboardPage(){
-  const unlocked=isPremium();
+  const plans=getNovaPlans(),upcoming=upcomingCompetitions();
   const features=[
-    {icon:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="m8 6 1.5-2h5L16 6M12 10a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/>',title:'Análisis de videos de nado',desc:'Comparte tus videos para revisar técnica, posición, coordinación y puntos prioritarios de mejora.',image:APP_IMAGES.videoAnalysis,planIndex:2},
-    {icon:'<path d="M4 9v6M7 7v10M17 7v10M20 9v6M7 12h10M2 10v4M22 10v4"/>',title:'Plan de fuerza fuera del agua',desc:'Trabajo complementario de fuerza y estabilidad, organizado según tus objetivos de natación.',image:APP_IMAGES.strength,planIndex:1},
-    {icon:'<path d="M8 6h13M8 12h13M8 18h13"/><path d="m3 6 1.5 1.5L6.5 5M3 12l1.5 1.5 2-2.5M3 18l1.5 1.5 2-2.5"/>',title:'Rutinas personalizadas',desc:'Sesiones adaptadas a tu nivel, disponibilidad, objetivos y evolución.',image:APP_IMAGES.customTraining,planIndex:0}
+    {icon:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="m8 6 1.5-2h5L16 6M12 10a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/>',title:'Análisis técnico',desc:'Reviso tu técnica de nado para identificar oportunidades de mejora.'},
+    {icon:'<path d="M4 9v6M7 7v10M17 7v10M20 9v6M7 12h10M2 10v4M22 10v4"/>',title:'Fuerza complementaria',desc:'Desarrollamos fuerza, estabilidad y potencia fuera del agua.'},
+    {icon:'<path d="M8 6h13M8 12h13M8 18h13M3 6l1.5 1.5L6.5 5M3 12l1.5 1.5 2-2.5M3 18l1.5 1.5 2-2.5"/>',title:'Planificación',desc:'Organizamos sesiones de acuerdo con tu nivel, objetivos y evolución.'}
   ];
-  return `<div class="page">
-    <section class="coach-page-hero">
-      <h2 style="margin:8px 0 6px">Hola${state.name?' '+esc(state.name.trim().split(/\s+/)[0]):''}, bienvenido a tu espacio Coach.</h2>
-      <p>Este es el lugar para trabajar directamente con Coach Alan, revisar tu técnica y construir un plan de entrenamiento a tu medida.</p>
-    </section>
-    <section class="section">
-      <div class="flex" style="margin-bottom:12px"><div><div class="eyebrow">TU ACOMPAÑAMIENTO</div><h2 style="margin:6px 0 0">Herramientas de tu plan.</h2></div><span class="tag ${unlocked?'green':'accent'}">${unlocked?'ACCESO ACTIVO':'ACCESO CON PAGO'}</span></div>
-      <div class="coach-feature-grid">${features.map(f=>`<article class="coach-feature ${unlocked?'':'locked'}" ${unlocked?'':'role="button" tabindex="0"'} ${unlocked?'':`data-plan-index="${f.planIndex}" aria-label="Ver plan correspondiente a ${f.title}"`}>
-        <img class="coach-feature-media" src="${f.image}" alt="" loading="lazy">
-        ${unlocked?'':`<span class="feature-lock" aria-label="Bloqueado"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>`}
-        <div class="feature-icon"><svg viewBox="0 0 24 24">${f.icon}</svg></div><h3>${f.title}</h3><p>${f.desc}</p>
-      </article>`).join('')}</div>
-    </section>
+  return `<div class="page page-coach">
+    <section class="coach-page-hero"><div class="coach-intro"><div class="coach-intro-copy"><div class="eyebrow">NOVA SWIM · COACH</div><h1 style="font-size:clamp(24px,3.5vw,34px);margin:8px 0">Entrena con dirección.</h1><p>Un acompañamiento enfocado en tu técnica, preparación física y evolución como nadador. Trabajo contigo para convertir tus objetivos en un plan claro.</p></div><img class="coach-intro-image" src="${APP_IMAGES.customTraining}" alt="Entrenamiento de natación" loading="lazy"></div></section>
+    <section class="section">${sectionHeading('activity','Cómo trabajo','Un proceso de entrenamiento con objetivos claros')}<div class="coach-method-list">${features.map(f=>`<article class="coach-method"><span class="heading-icon"><svg viewBox="0 0 24 24">${f.icon}</svg></span><strong>${f.title}</strong><p>${f.desc}</p></article>`).join('')}</div></section>
+    <section class="section">${sectionHeading('list','Planes NOVA','Elige el tipo de acompañamiento que necesitas')}<div class="plan-list">${plans.map(p=>planCardMarkup(p)).join('')}</div></section>
+    <section class="section coach-competitions">${sectionHeading('trophy','Próximas competencias','Eventos para planificar tus siguientes objetivos')}<div class="card competition-list">${upcoming.length?upcoming.map(competitionMarkup).join(''):'<p>No hay próximas competencias cargadas por el momento.</p>'}<a href="${EVENTS_URL}" target="_blank" rel="noopener" style="display:inline-flex;margin-top:12px;font-size:10px;color:var(--accent-ink);font-weight:750;text-decoration:none">CONSULTAR CALENDARIO DE COMPETENCIAS</a></div></section>
   </div>`;
 }
 function coachChatMarkup(){
@@ -2140,6 +2250,69 @@ function saveProfilePhoto(file){
   reader.onerror=()=>showToast('No se pudo leer la imagen.');
   reader.readAsDataURL(file);
 }
+function authMarkup(mode=authMode){
+  const registering=mode==='signup';
+  return `<section class="modal-card auth-modal" role="dialog" aria-modal="true" aria-label="Cuenta NOVA SWIM">
+    <div class="modal-head"><div><div class="eyebrow">NOVA SWIM · MI CUENTA</div><h2>${registering?'Crea tu cuenta.':'Inicia sesión.'}</h2><p>${registering?'Registra tu correo para tener una cuenta NOVA.':'Accede con el correo y contraseña de tu cuenta.'}</p></div>
+      <button class="modal-close" type="button" data-action="close-modal" aria-label="Cerrar">×</button></div>
+    <form id="novaAuthForm" class="auth-form" data-mode="${registering?'signup':'login'}">
+      <label>Correo electrónico<input id="novaAuthEmail" name="email" type="email" autocomplete="email" placeholder="nombre@correo.com" required maxlength="254"></label>
+      <label>Contraseña<input id="novaAuthPassword" name="password" type="password" autocomplete="${registering?'new-password':'current-password'}" placeholder="Mínimo 6 caracteres" minlength="6" required></label>
+      <div id="novaAuthFeedback" class="auth-error" role="status" aria-live="polite"></div>
+      <button class="primary" type="submit">${registering?'CREAR CUENTA':'INICIAR SESIÓN'}</button>
+    </form>
+    <div class="auth-switch">${registering?'¿Ya tienes una cuenta?':'¿Todavía no tienes cuenta?'}<button type="button" data-action="switch-auth" data-mode="${registering?'login':'signup'}">${registering?'Inicia sesión':'Regístrate'}</button></div>
+    <div class="auth-providers"><button class="secondary" type="button" disabled>Apple · Próximamente</button><button class="secondary" type="button" disabled>Google · Próximamente</button></div>
+    <div class="auth-note">Crear una cuenta es opcional. Puedes seguir utilizando NOVA SWIM libremente aunque no te registres. La cuenta de correo se administra con Supabase.</div>
+  </section>`;
+}
+function openAuthModal(mode='signup'){
+  authMode=mode;
+  openModal(authMarkup(authMode),'auth');
+}
+async function submitNovaAuth(form){
+  const feedback=$('#novaAuthFeedback');
+  const email=String($('#novaAuthEmail')?.value||'').trim();
+  const password=String($('#novaAuthPassword')?.value||'');
+  const mode=form.dataset.mode;
+  if(!supabaseClient){
+    if(feedback)feedback.textContent='Primero configura SUPABASE_URL y SUPABASE_ANON_KEY en el código.';
+    return;
+  }
+  if(!email||!password){if(feedback)feedback.textContent='Escribe tu correo y contraseña.';return}
+  if(password.length<6){if(feedback)feedback.textContent='La contraseña debe tener al menos 6 caracteres.';return}
+  const submit=form.querySelector('button[type="submit"]');
+  if(submit){submit.disabled=true;submit.textContent='PROCESANDO…'}
+  if(feedback)feedback.textContent='';
+  try{
+    let result;
+    if(mode==='signup')result=await supabaseClient.auth.signUp({email,password});
+    else result=await supabaseClient.auth.signInWithPassword({email,password});
+    if(result.error)throw result.error;
+    novaAuthUser=result.data?.user||result.data?.session?.user||null;
+    if(mode==='signup'&&!result.data?.session){
+      openModal(`<section class="modal-card auth-modal" role="dialog" aria-modal="true"><div class="modal-head"><div><div class="eyebrow">NOVA SWIM · VERIFICACIÓN</div><h2>Revisa tu correo.</h2><p>Si la confirmación de correo está activada en Supabase, te enviamos un mensaje para verificar tu cuenta antes de iniciar sesión.</p></div><button class="modal-close" type="button" data-action="close-modal">×</button></div><button class="primary" style="width:100%" type="button" data-action="close-modal">ENTENDIDO</button></section>`,'auth-confirm');
+    }else{
+      showToast(mode==='signup'?'Cuenta creada correctamente.':'Sesión iniciada.');
+      openProfile();
+    }
+  }catch(error){
+    const message=error?.message||'No fue posible completar el acceso. Inténtalo de nuevo.';
+    if(feedback)feedback.textContent=message;
+    if(submit){submit.disabled=false;submit.textContent=mode==='signup'?'CREAR CUENTA':'INICIAR SESIÓN'}
+  }
+}
+async function signOutNova(){
+  if(!supabaseClient){showToast('Configura primero la conexión con Supabase.');return}
+  try{
+    const {error}=await supabaseClient.auth.signOut();
+    if(error)throw error;
+    novaAuthUser=null;
+    openProfile();
+    showToast('Sesión cerrada. Puedes seguir usando NOVA SWIM.');
+  }catch(error){showToast(error?.message||'No fue posible cerrar la sesión.')}
+}
+
 function profileMarkup(){
   const firstName=(state.name||'Atleta').trim().split(/\s+/)[0];
   const plan=currentPlanLabel();
@@ -2172,6 +2345,13 @@ function profileMarkup(){
         <div class="profile-usage-meta"><span>Generaciones utilizadas</span><span>7 por cada 30 días</span></div>
       </div>
     </div>
+    <section class="account-card">
+      <div class="account-card-head"><span class="account-mail-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span>
+        <div><h3>Mi cuenta</h3><p>${novaAuthUser?'Tu cuenta está conectada con correo electrónico.':'Regístrate con tu correo electrónico. Es opcional.'}</p></div>
+      </div>
+      ${novaAuthUser?`<div class="account-email">${esc(novaAuthUser.email||'Cuenta de NOVA SWIM')}</div><div class="account-actions"><button class="secondary" type="button" data-action="signout-nova">CERRAR SESIÓN</button></div>`:`<div class="account-actions"><button class="primary" type="button" data-action="open-auth-signup">CONTINUAR CON CORREO ELECTRÓNICO</button></div>`}
+      <div class="auth-note">El registro no es obligatorio y no limita el acceso a tus entrenamientos. Apple y Google se agregarán posteriormente.</div>
+    </section>
     ${notificationSettingsMarkup()}
   </section>`;
 }
@@ -2197,8 +2377,7 @@ function render(){
   let page='';
   if(tab==='Inicio')page=homePage();
   else if(tab==='Entrenar')page=trainingPage();
-  else if(tab==='Calendario')page=calendarPage();
-  else if(tab==='Progreso')page=statsPage();
+  else if(tab==='CalendarioProgreso')page=calendarPage()+statsPage();
   else if(tab==='COACH')page=coachDashboardPage();
   screen.innerHTML=`<div class="app-shell">${topBar()}${page}</div>`;
 }
@@ -2278,6 +2457,9 @@ document.addEventListener('click',async e=>{
       screenMode='app';tab='Inicio';render();break;
     }
     case'open-profile':button.classList.add('is-tapping');setTimeout(()=>button.classList.remove('is-tapping'),540);openProfile();break;
+    case'open-auth-signup':openAuthModal('signup');break;
+    case'switch-auth':openAuthModal(button.dataset.mode==='login'?'login':'signup');break;
+    case'signout-nova':signOutNova();break;
     case'enable-notifications':enableDeviceNotifications();break;
     case'remove-profile-photo':state.profileImage='';save();openProfile();render();showToast('Foto de perfil eliminada.');break;
     case'open-payment':openPayment(button.dataset.plan||'');break;
@@ -2315,6 +2497,13 @@ document.addEventListener('click',async e=>{
     case'open-coach':openCoach();break;
     case'open-coach-chat':openCoachChat();break;
     case'send-coach-message':sendCoachMessage();break;
+  }
+});
+
+document.addEventListener('submit',e=>{
+  if(e.target?.id==='novaAuthForm'){
+    e.preventDefault();
+    submitNovaAuth(e.target);
   }
 });
 
