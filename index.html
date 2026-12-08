@@ -632,6 +632,188 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .home-week-detail .pill{flex:none;padding:8px 12px}
 .next-session-panel{border-bottom:0}
 
+
+
+/* RENOVACIÓN NOVA SWIM · ETAPA 1 · PULIDO VISUAL SELECTIVO
+   Solo presentación: no modifica funciones, eventos ni animaciones SVG existentes. */
+:root{
+  --line:#E1E1E6;
+  --shadow:0 16px 42px rgba(28,28,30,.075);
+  --surface-radius:23px;
+}
+html,body{background:#F2F2F7}
+.app-shell{padding-top:78px}
+.app-top{
+  min-height:66px;
+  background:rgba(242,242,247,.86);
+  -webkit-backdrop-filter:saturate(180%) blur(22px);
+  backdrop-filter:saturate(180%) blur(22px);
+  border:0;
+  box-shadow:0 1px 0 rgba(28,28,30,.035);
+}
+.brand{font-size:14px;font-weight:780;letter-spacing:.075em}
+.round-icon{
+  border-color:rgba(60,60,67,.12);
+  box-shadow:0 2px 8px rgba(28,28,30,.035);
+}
+.page{padding-bottom:4px}
+.page h1{letter-spacing:-.055em}
+.page h2{font-size:18px;letter-spacing:-.04em}
+.page h3{letter-spacing:-.03em}
+.page p{color:#68686D}
+.section{margin-top:25px}
+.card,.page>.section.card,.page>.card:first-child{
+  border-color:rgba(60,60,67,.11);
+  box-shadow:0 4px 18px rgba(28,28,30,.035);
+}
+.home-hero,.generate-box,.coach-page-hero{
+  border-color:rgba(0,122,255,.16);
+  box-shadow:0 5px 20px rgba(0,80,180,.035);
+}
+.home-hero{background:linear-gradient(145deg,#EAF3FF 0%,#F8FBFF 52%,#FFFFFF 100%)}
+.home-hero .eyebrow,.coach-page-hero .eyebrow{letter-spacing:.13em}
+.primary,.secondary,.pill{
+  min-height:40px;
+  padding:11px 17px;
+  font-size:10px;
+  letter-spacing:.055em;
+  transition:background .2s,border-color .2s,box-shadow .2s,filter .2s;
+}
+.primary{box-shadow:0 5px 13px rgba(0,122,255,.16)}
+.primary:hover{background:#006FE6;box-shadow:0 7px 18px rgba(0,122,255,.22)}
+.secondary:hover,.pill:hover{background:#F7FAFF;border-color:#B8D8FF;color:var(--accent-ink)}
+.tag{border-color:rgba(60,60,67,.12);background:#FAFAFC}
+.tag.accent{background:#EAF3FF;border-color:#C8DFFF}
+.stat{font-variant-numeric:tabular-nums}
+.home-stat-grid .card{box-shadow:none;background:rgba(255,255,255,.88)}
+.home-week-day{border-color:rgba(60,60,67,.10);box-shadow:0 2px 7px rgba(28,28,30,.025)}
+.home-week-day.today{border-color:#A8CEFF;background:#EDF5FF}
+.home-week-day.selected{background:#E5F1FF}
+.home-week-detail{border-color:rgba(60,60,67,.10);box-shadow:0 2px 8px rgba(28,28,30,.025)}
+.home-combined-card{box-shadow:0 5px 20px rgba(0,80,180,.045)}
+.next-session-panel{padding:19px 20px}
+.next-session-panel .primary{justify-self:start;min-width:94px}
+.competition-list{box-shadow:none}
+.competition{border-color:#ECECF0}
+.competition-date{background:#EAF3FF;color:#0066CC}
+.session-card{border-color:rgba(60,60,67,.10);box-shadow:0 4px 16px rgba(28,28,30,.04)}
+.session-card img{background:#E8E8ED}
+.session-content{gap:2px}
+.session-content .pill{min-height:34px}
+.generate-box{background:linear-gradient(145deg,#EAF3FF,#F7FAFF 58%,#FFFFFF)}
+.quota-dots i{background:#DCE8F5}
+.quota-dots i.used{background:#007AFF}
+.month-day,.month-day-empty{border-color:rgba(60,60,67,.07);box-shadow:0 1px 4px rgba(28,28,30,.025)}
+.month-day.selected{background:#007AFF;color:#fff;border-color:#007AFF}
+.month-day.today:not(.selected){box-shadow:inset 0 0 0 1.5px #007AFF}
+.calendar-legend{padding-top:3px}
+.registration-ring,.zone-ring{filter:drop-shadow(0 2px 3px rgba(0,122,255,.08))}
+.plan-card{border-color:rgba(60,60,67,.12);box-shadow:0 3px 12px rgba(28,28,30,.035)}
+.plan-card .price{font-variant-numeric:tabular-nums}
+.coach-feature{box-shadow:0 5px 18px rgba(28,28,30,.07)}
+.coach-access-note{background:linear-gradient(135deg,#EFF6FF,#FAFCFF);border-color:#D5E6FA}
+.modal-backdrop{background:rgba(20,22,30,.38)}
+.modal-card{border-color:rgba(255,255,255,.7);box-shadow:0 24px 70px rgba(15,18,28,.20)}
+.modal-head h2{letter-spacing:-.045em}
+.navbar{
+  background:rgba(255,255,255,.72);
+  border-color:rgba(255,255,255,.86);
+  box-shadow:0 9px 30px rgba(28,28,30,.12),inset 0 1px 0 rgba(255,255,255,.9);
+}
+.navbar button{font-weight:750;letter-spacing:.035em}
+.navbar button.active{background:rgba(0,122,255,.075);color:#007AFF}
+.toast{box-shadow:0 7px 22px rgba(0,0,0,.18)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:2px solid rgba(0,122,255,.72);outline-offset:3px;
+}
+@media(max-width:700px){
+  .app-shell{padding-top:77px}
+  .app-top{min-height:64px}
+  .brand{font-size:13px}
+  .section{margin-top:21px}
+  .home-hero,.coach-page-hero,.generate-box{border-radius:21px}
+  .home-week-day{min-height:58px}
+  .next-session-panel{padding:17px 16px}
+  .modal-card{box-shadow:0 18px 55px rgba(15,18,28,.19)}
+  .navbar{padding:5px;border-radius:19px}
+}
+@media(max-width:380px){
+  .app-shell{padding-inline:12px}
+  .brand{font-size:12px}
+  .primary,.secondary,.pill{padding-inline:13px}
+}
+
+
+/* RENOVACIÓN · NUEVA ESTRUCTURA DE INICIO Y HERRAMIENTAS */
+.settings-trigger svg{width:22px;height:22px;transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+.settings-trigger:active svg{transform:rotate(65deg)}
+.home-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.home-shortcut-card{display:flex;align-items:center;gap:10px;min-width:0;padding:13px;background:#fff;border:1px solid var(--line);border-radius:17px;text-align:left;color:var(--ink);box-shadow:0 4px 16px rgba(35,31,55,.035)}
+.home-shortcut-card>span:nth-child(2){display:grid;gap:4px;min-width:0;flex:1}
+.home-shortcut-card b,.home-feature-card>b{font-size:10px;letter-spacing:.04em}
+.home-shortcut-card small,.home-feature-card small{font-size:10px;line-height:1.4;color:var(--muted)}
+.shortcut-icon,.home-feature-icon{width:36px;height:36px;flex:none;border-radius:12px;background:var(--accent-soft);color:var(--accent-ink);display:grid;place-items:center}
+.shortcut-icon svg,.home-feature-icon svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.shortcut-chevron{color:var(--muted);font-size:22px}
+.home-week-card{padding:16px}
+.home-week{margin-top:14px}
+.home-feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.home-feature-card{display:flex;flex-direction:column;align-items:flex-start;gap:9px;min-height:180px;padding:16px;border:1px solid var(--line);border-radius:19px;background:#fff;text-align:left;color:var(--ink);box-shadow:0 4px 16px rgba(35,31,55,.035)}
+.home-feature-card .home-feature-icon{width:39px;height:39px}
+.home-feature-card small{flex:1}
+.home-feature-link{font-size:9px;font-weight:800;color:var(--accent-ink);letter-spacing:.04em}
+.analysis-home-card{background:linear-gradient(145deg,#F1F7FF,#fff)}
+.premium-banner{width:100%;display:flex;align-items:center;gap:12px;padding:15px;border:1px solid #B8D8FF;border-radius:19px;background:linear-gradient(110deg,#E5F1FF,#fff);text-align:left;color:var(--ink)}
+.premium-banner-icon{width:39px;height:39px;border-radius:13px;background:#fff;color:#0066CC;display:grid;place-items:center;font-size:22px}
+.premium-banner>span:nth-child(2){display:grid;gap:4px;flex:1;min-width:0}
+.premium-banner b{font-size:11px}.premium-banner small{font-size:10px;line-height:1.4;color:var(--muted)}.premium-banner strong{font-size:9px;color:var(--accent-ink);white-space:nowrap}
+.next-home-session{padding:16px}
+.training-entry-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.training-entry-card{position:relative;min-height:310px;border-radius:22px;overflow:hidden;background:#1C1C1E;isolation:isolate}
+.training-entry-card>img{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.training-entry-card:after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.04),rgba(0,0,0,.78))}
+.training-entry-card:hover>img{transform:scale(1.04)}
+.training-entry-overlay{position:absolute;inset:auto 0 0;padding:18px;color:#fff}
+.training-entry-overlay .eyebrow{color:#D5E9FF}
+.training-entry-overlay h2{font-size:19px;line-height:1.15;margin:8px 0;color:#fff}
+.training-entry-overlay p{font-size:11px;line-height:1.5;color:rgba(255,255,255,.88);min-height:49px}
+.training-entry-overlay .primary{width:100%;margin-top:9px;background:#fff;color:#0066CC;box-shadow:none}
+.training-quota{margin-top:8px}
+.generator-modal,.quick-generator-modal,.settings-modal,.premium-modal,.analysis-modal{width:min(100%,600px)}
+.generator-modal .field{margin-top:12px}
+.generator-modal .field select{width:100%;border:1px solid var(--line);border-radius:13px;padding:13px;background:#fff;color:var(--ink);font-size:13px}
+.generator-modal .survey-section{padding-bottom:3px}
+.generator-modal .survey-section h3{display:flex;align-items:baseline;gap:6px}
+.quick-generator-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.quick-generator-option{min-height:115px;border:1px solid var(--line);border-radius:17px;background:#fff;color:var(--ink);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:7px;padding:15px;text-align:left}
+.quick-generator-option>span{width:34px;height:34px;border-radius:11px;background:var(--accent-soft);color:var(--accent-ink);display:grid;place-items:center;font-size:23px}
+.quick-generator-option b{font-size:11px}.quick-generator-option small{font-size:9px;color:var(--muted)}
+.settings-menu-list{display:grid;gap:4px}
+.settings-menu-item{width:100%;display:flex;align-items:center;gap:12px;padding:13px 4px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);text-align:left}
+.settings-menu-item:last-child{border-bottom:0}
+.settings-menu-item>span:nth-child(2){display:grid;gap:4px;flex:1}
+.settings-menu-item b{font-size:12px}.settings-menu-item small{font-size:10px;color:var(--muted)}.settings-menu-item>strong{font-size:20px;color:var(--muted);font-weight:400}
+.settings-menu-symbol{width:36px;height:36px;border-radius:12px;background:var(--accent-soft);color:var(--accent-ink);display:grid;place-items:center;font-size:19px}
+.info-qa{padding:13px 0;border-bottom:1px solid var(--line)}.info-qa:last-child{border:0}.info-qa b{font-size:12px}.info-qa p{font-size:11px;margin:6px 0 0}
+.premium-plan-list{display:grid;gap:10px}
+.premium-plan{padding:16px;border:1px solid var(--line);border-radius:17px;background:#fff}
+.premium-plan.featured{border-color:#80B8FF;background:#F5F9FF}
+.premium-plan h3{margin:6px 0}.premium-price{font-size:27px;font-weight:780;letter-spacing:-.05em;margin:9px 0}.premium-price small{display:block;font-size:10px;color:var(--muted);font-weight:600;letter-spacing:0}.premium-plan p{font-size:11px}.premium-plan .primary{width:100%;margin-top:8px}
+.analysis-image-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.analysis-image-grid img{width:100%;height:150px;object-fit:cover;border-radius:15px;background:var(--paper)}
+.analysis-detail{padding:13px;border-radius:15px;background:var(--paper);margin:12px 0}.analysis-detail h3{font-size:13px}.analysis-detail ul{padding-left:18px;margin:8px 0;font-size:11px;line-height:1.7;color:#636366}
+.competition-source-links{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
+.competition-source-links a{display:flex;justify-content:space-between;align-items:center;padding:12px;border:1px solid var(--line);border-radius:13px;text-decoration:none;color:var(--accent-ink);font-size:10px;font-weight:800}
+.competition-text-only{align-items:center}.competition-text-only .competition-copy{flex:1}
+.activity-distance-card{background:linear-gradient(145deg,#fff,#F4F8FF)}
+.distance-medal{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#F2F2F7;color:#A1A1AA;font-size:23px}.distance-medal.earned{background:#FFF3CC;color:#A36A00}
+.distance-progress-track{height:13px;background:#E5E5EA;border-radius:99px;overflow:hidden;margin:18px 0 10px}.distance-progress-track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#5AC8FA,#007AFF);transition:width .5s}
+.activity-distance-card small{font-size:10px;color:var(--muted)}
+.activity-stat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.activity-stat-grid .card{min-width:0}.activity-donut{width:78px;height:78px;border-radius:50%;margin:15px auto 0;background:conic-gradient(#007AFF var(--donut),#E5E5EA 0);display:grid;place-items:center;position:relative}.activity-donut:before{content:"";position:absolute;inset:8px;background:#fff;border-radius:50%}.activity-donut span{position:relative;font-size:14px;font-weight:800}
+@media(max-width:650px){.training-entry-grid{grid-template-columns:1fr}.training-entry-card{min-height:260px}.home-shortcuts{gap:8px}.home-shortcut-card{padding:11px 9px}.home-feature-grid{gap:8px}.home-feature-card{padding:13px;min-height:190px}.premium-banner{align-items:flex-start}.premium-banner strong{font-size:8px}.activity-stat-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:380px){.home-shortcut-card{gap:7px}.shortcut-icon{width:31px;height:31px}.home-shortcut-card b{font-size:9px}.home-feature-card>b{font-size:9px}.premium-banner strong{white-space:normal;text-align:right;max-width:70px}}
+
 </style>
 </head>
 
@@ -683,11 +865,12 @@ let calendarMonth=new Date(new Date().getFullYear(),new Date().getMonth(),1);
 let navAnimation='';
 
 let survey={
-  goal:['Resistencia'],
+  goal:[],
   level:['Intermedio'],
   distance:'1500',
-  styles:['Crol'],
-  materials:['Sin material'],
+  duration:60,mode:'distance',
+  styles:[],
+  materials:[],
   date:''
 };
 
@@ -715,7 +898,11 @@ const APP_IMAGES={
   workout5:'img/WhatsApp PERFIL.jpeg',
   videoAnalysis:'img/nova 10.jpg',
   strength:'img/WhatsApp Image 3.jpeg',
-  customTraining:'img/WhatsApp Image 4.jpeg'
+  customTraining:'img/WhatsApp Image 4.jpeg',
+  customGenerator:'img/chaps.3.jpg',
+  quickGenerator:'img/WhatsApp Image 4.jpeg',
+  analysisOne:'img/nova 10.jpg',
+  analysisTwo:'img/WhatsApp Image 3.jpeg'
 };
 const photos=[APP_IMAGES.workout1,APP_IMAGES.workout2,APP_IMAGES.workout3,APP_IMAGES.workout4,APP_IMAGES.workout5];
 
@@ -763,23 +950,23 @@ function getWorkout(id){return state.workouts.find(w=>w.id===id)||null}
 function isCompleted(id){return state.completed.some(x=>x.workoutId===id)}
 function isPremium(){return !!state.subscription?.active}
 
-/* CICLO DE 30 DÍAS */
-function cycleIsActive(){
-  return !!(state.cycleStart&&state.cycleEnd&&todayISO()>=state.cycleStart&&todayISO()<=state.cycleEnd);
+/* CUPO MENSUAL · 10 ENTRENAMIENTOS POR MES CALENDARIO */
+function currentQuotaMonth(){return todayISO().slice(0,7)}
+function monthBounds(monthKey=currentQuotaMonth()){
+  const [year,month]=monthKey.split('-').map(Number);
+  return {start:`${monthKey}-01`,end:iso(new Date(year,month,0))};
 }
+function cycleIsActive(){return state.quotaMonth===currentQuotaMonth()}
 function getCycleWindow(){
-  if(cycleIsActive()){
-    return {start:state.cycleStart,end:state.cycleEnd,used:Number(state.cycleGenerations)||0,active:true};
-  }
-  const start=todayISO();
-  return {start,end:iso(addDays(parseDate(start),29)),used:0,active:false};
+  const bounds=monthBounds();
+  return {...bounds,used:cycleCount(),active:cycleIsActive()};
 }
 function cycleCount(){
-  return cycleIsActive()?Number(state.cycleGenerations)||0:0;
+  const month=currentQuotaMonth();
+  if(state.quotaMonth===month)return Number(state.monthlyGenerations??state.cycleGenerations)||0;
+  return state.workouts.filter(workout=>String(workout.createdAt||'').slice(0,7)===month).length;
 }
-function cycleRemaining(){
-  return Math.max(0,7-cycleCount());
-}
+function cycleRemaining(){return Math.max(0,10-cycleCount())}
 function dateInCycle(date,window=getCycleWindow()){
   return !!date&&date>=window.start&&date<=window.end;
 }
@@ -788,7 +975,8 @@ function ensureSurveyDate(){
   const unavailable= date=>!dateInCycle(date,window)||date<todayISO()||!!state.assignments[date];
   if(unavailable(survey.date)){
     let candidate='';
-    for(let i=0;i<30;i++){
+    const daysInMonth=parseDate(window.end).getDate();
+    for(let i=0;i<daysInMonth;i++){
       const date=iso(addDays(parseDate(window.start),i));
       if(!unavailable(date)){candidate=date;break}
     }
@@ -796,11 +984,13 @@ function ensureSurveyDate(){
   }
 }
 function startNewCycleIfNeeded(){
-  if(!cycleIsActive()){
-    state.cycleStart=todayISO();
-    state.cycleEnd=iso(addDays(parseDate(state.cycleStart),29));
-    state.cycleGenerations=0;
+  const month=currentQuotaMonth(),bounds=monthBounds(month);
+  if(state.quotaMonth!==month){
+    state.quotaMonth=month;
+    state.monthlyGenerations=state.workouts.filter(workout=>String(workout.createdAt||'').slice(0,7)===month).length;
   }
+  state.cycleStart=bounds.start;state.cycleEnd=bounds.end;
+  state.cycleGenerations=Number(state.monthlyGenerations)||0;
 }
 /* CONTROL DEL CALENDARIO: MES ACTUAL Y SIGUIENTE */
 function currentCalendarMonth(){
@@ -876,16 +1066,14 @@ function nav(){
   n.innerHTML=screenMode==='app'
     ?['Inicio','Entrenar','Calendario','Progreso','COACH'].map(t=>`
       <button type="button" class="${tab===t?'active':''} ${navAnimation===t?'nav-anim-'+t.toLowerCase():''}" data-tab="${t}">
-        ${icon(t,t===tab)}<span>${t==='Entrenar'?'ENTRENAMIENTO':t.toUpperCase()}</span>
+        ${icon(t,t===tab)}<span>${t==='Entrenar'?'ENTRENAMIENTOS':t==='Progreso'?'ACTIVIDAD':t.toUpperCase()}</span>
       </button>`).join('')
     :'';
 }
 function topBar(){
-  const sectionTitle=tab==='Entrenar'?'ENTRENAMIENTO':tab.toUpperCase();
+  const sectionTitle=tab==='Entrenar'?'ENTRENAMIENTOS':tab==='Progreso'?'ACTIVIDAD':tab.toUpperCase();
   return `<header class="app-top"><div class="brand">${sectionTitle}</div><div class="top-actions">
-    <button class="round-icon profile-trigger" data-action="open-profile" aria-label="Abrir perfil" title="Mi perfil">
-      ${state.profileImage?`<img src="${state.profileImage}" alt="Foto de perfil">`:`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.7"/><path d="M4.5 20.5c.6-4 3.2-6.1 7.5-6.1s6.9 2.1 7.5 6.1"/></svg>`}
-    </button></div></header>`;
+    <button class="round-icon settings-trigger" data-action="open-settings" aria-label="Abrir información y ajustes" title="Información y ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6Z"/><path d="m19.4 13.5 1.1.9-1.1 1.9-1.4-.5a7.9 7.9 0 0 1-1.5.9l-.2 1.5h-2.2l-.4-1.4a7.8 7.8 0 0 1-1.7 0l-.8 1.2-1.9-1.1.5-1.4a7.9 7.9 0 0 1-.9-1.5l-1.5-.2v-2.2l1.4-.4a7.8 7.8 0 0 1 0-1.7L5.6 8.7l1.1-1.9 1.4.5a7.9 7.9 0 0 1 1.5-.9l.2-1.5H12l.4 1.4a7.8 7.8 0 0 1 1.7 0l.8-1.2 1.9 1.1-.5 1.4a7.9 7.9 0 0 1 .9 1.5l1.5.2v2.2l-1.4.4a7.8 7.8 0 0 1 0 1.6Z"/></svg></button></div></header>`;
 }
 function welcome(){
   return `<section class="welcome">
@@ -1324,7 +1512,8 @@ function surveyCalendarMarkup(){
   let html='';
   for(let i=0;i<offset;i++)html+='<span class="month-day-empty"></span>';
 
-  for(let i=0;i<30;i++){
+  const daysInMonth=parseDate(window.end).getDate();
+  for(let i=0;i<daysInMonth;i++){
     const date=iso(addDays(start,i));
     const past=date<todayISO();
     const selected=survey.date===date;
@@ -1341,84 +1530,23 @@ function surveyCalendarMarkup(){
 }
 
 function surveyMarkup(challengeMode=false){
-  const multi=(key,items)=>items.map(item=>`
-    <button type="button" class="option ${(survey[key]||[]).includes(item)?'selected':''}" data-survey-multi="${key}" data-value="${esc(item)}">${esc(item)}</button>
-  `).join('');
-  const window=getCycleWindow();
-  const used=window.used;
-  const remaining=Math.max(0,7-used);
-  const cycleEndLabel=formatDate(window.end,{day:'numeric',month:'long',year:'numeric'});
-  const cycleStartLabel=formatDate(window.start,{day:'numeric',month:'long',year:'numeric'});
-  const quotaBlocked=remaining===0&&!isPremium();
-
-  return `<div class="modal-card">
-    <div class="modal-head"><div>
-      <div class="eyebrow">${challengeMode?'NOVA SWIM · DESAFÍO':'GENERADOR NOVA'}</div>
-      <h2>${challengeMode?'Diseña tu desafío.':'Diseña tu sesión.'}</h2>
-      <p>${challengeMode?'Define el reto y sus características. NOVA preparará una sesión acorde a tu objetivo.':'Configura los detalles para generar un entrenamiento.'}</p>
-    </div><button class="modal-close" data-action="close-modal" aria-label="Cerrar">×</button></div>
-
-    <div class="generate-box"><div class="flex"><div>
-      <div class="eyebrow">GENERACIONES POR CICLO</div>
-      <div class="quota-number">${remaining} <span class="muted">de 7 disponibles</span></div>
-    </div><span class="tag accent">30 DÍAS</span></div>
-    <div class="quota-dots">${Array.from({length:7},(_,i)=>`<i class="${i<used?'used':''}"></i>`).join('')}</div>
-    <div class="cycle-summary">
-      <span>Inicio: <b>${cycleStartLabel}</b></span>
-      <span>Fin: <b>${cycleEndLabel}</b></span>
-    </div>
-    <p>${isPremium()?'Tu membresía está activa.':'Tu ciclo permite generar hasta siete entrenamientos durante 30 días consecutivos. Al terminar, comienza un nuevo ciclo con tu siguiente generación.'}</p></div>
-
-    <section class="survey-section"><h3>1. ¿Cuál es tu objetivo?</h3>
-      <p class="muted">Puedes elegir más de uno.</p>
-      <div class="options">${multi('goal',['Técnica','Resistencia','Velocidad','Preparación general'])}</div>
+  const window=getCycleWindow(),used=Math.min(10,Number(window.used)||0),remaining=Math.max(0,10-used),quotaBlocked=remaining===0&&!isPremium();
+  const distances=Array.from({length:23},(_,i)=>600+i*200).filter(x=>x<=5000);
+  const durationOptions=Array.from({length:10},(_,i)=>30+i*10);
+  const multi=(key,items)=>items.map(item=>`<button type="button" class="option ${(survey[key]||[]).includes(item)?'selected':''}" data-survey-multi="${key}" data-value="${esc(item)}">${esc(item)}</button>`).join('');
+  const selectedMode=survey.mode||'distance';
+  return `<section class="modal-card generator-modal" role="dialog" aria-modal="true"><div class="modal-head"><div><div class="eyebrow">NOVA SWIM · GENERADOR</div><h2>Diseña tu entrenamiento.</h2><p>Selecciona los datos principales. Equipamiento y objetivo son opcionales.</p></div><button class="modal-close" data-action="close-modal" aria-label="Cerrar">×</button></div>
+    <div class="generate-box"><div class="flex"><div><div class="eyebrow">GENERACIONES DISPONIBLES</div><div class="quota-number">${remaining}<span class="muted"> / 10</span></div></div><span class="tag accent">CUPO MENSUAL</span></div><div class="quota-dots">${Array.from({length:10},(_,i)=>`<i class="${i<used?'used':''}"></i>`).join('')}</div></div>
+    <section class="survey-section"><h3>1. ¿Cómo quieres definir tu sesión?</h3><div class="options"><button type="button" class="option ${selectedMode==='distance'?'selected':''}" data-survey-single="mode" data-value="distance">DISTANCIA</button><button type="button" class="option ${selectedMode==='duration'?'selected':''}" data-survey-single="mode" data-value="duration">DURACIÓN</button></div>
+      ${selectedMode==='duration'?`<label class="field">Duración<select id="generatorDuration">${durationOptions.map(v=>`<option value="${v}" ${String(survey.duration||60)===String(v)?'selected':''}>${v} minutos</option>`).join('')}</select></label>`:`<label class="field">Distancia<select id="generatorDistance">${distances.map(v=>`<option value="${v}" ${String(survey.distance||1500)===String(v)?'selected':''}>${v.toLocaleString('es-MX')} metros</option>`).join('')}</select></label>`}
     </section>
-
-    <section class="survey-section"><h3>2. ¿Cuál es tu nivel actual?</h3>
-      <p class="muted">Selecciona una sola opción.</p>
-      <div class="options">${['Principiante','Intermedio','Avanzado'].map(item=>`
-        <button type="button" class="option ${(survey.level||[]).includes(item)?'selected':''}" data-survey-single="level" data-value="${esc(item)}">${esc(item)}</button>
-      `).join('')}</div>
-    </section>
-
-    <section class="survey-section"><h3>3. ¿Qué distancia quieres trabajar?</h3>
-      <p class="muted">Selecciona una sola distancia.</p>
-      <div class="options">${distances.map(d=>`
-        <button type="button" class="option ${survey.distance===String(d)?'selected':''}" data-survey-single="distance" data-value="${d}">${d.toLocaleString('es-MX')} m</button>
-      `).join('')}</div>
-    </section>
-
-    <section class="survey-section"><h3>4. ¿Qué estilos quieres incluir?</h3>
-      <p class="muted">Puedes elegir más de uno.</p>
-      <div class="options">${multi('styles',styles)}</div>
-    </section>
-
-    <section class="survey-section"><h3>5. ¿Qué material tienes disponible?</h3>
-      <p class="muted">Puedes seleccionar varios.</p>
-      <div class="options">${multi('materials',materials)}</div>
-    </section>
-
-    <section class="survey-section"><h3>6. ¿Qué día entrenarás?</h3>
-      <p class="muted">Selecciona una fecha disponible. Los días marcados ya tienen un entrenamiento asignado.</p>
-      <div class="survey-calendar">
-        <div class="month-grid">
-          ${['L','M','M','J','V','S','D'].map(x=>`<div class="month-head">${x}</div>`).join('')}
-          ${surveyCalendarMarkup()}
-        </div>
-      </div>
-      <div class="cycle-summary">
-        <span>Fecha seleccionada:</span>
-        <b>${survey.date?formatDate(survey.date,{weekday:'long',day:'numeric',month:'long'}):'Selecciona un día'}</b>
-      </div>
-    </section>
-
-    <button class="primary" style="width:100%;margin-top:23px" data-action="${challengeMode?'generate-challenge':'generate-workout'}" ${quotaBlocked?'disabled':''}>
-      ${quotaBlocked?'LÍMITE DEL CICLO ALCANZADO':challengeMode?'CREAR DESAFÍO':'GENERAR ENTRENAMIENTO'}
-    </button>
-    ${quotaBlocked?`<p class="notice">Ya utilizaste tus siete generaciones de este ciclo. Podrás generar nuevamente cuando termine el periodo de 30 días.</p><button class="secondary" style="width:100%;margin-top:9px" data-action="open-coach">VER PAQUETES NOVA</button>`:''}
-  </div>`;
+    <section class="survey-section"><h3>2. Estilo de nado</h3><div class="options">${multi('styles',['Crol','Espalda','Pecho','Mariposa','Combinado'])}</div></section>
+    <section class="survey-section"><h3>3. ¿Qué día entrenarás?</h3><p class="muted">Elige una fecha libre del calendario.</p><div class="survey-calendar"><div class="month-grid">${['L','M','M','J','V','S','D'].map(x=>`<div class="month-head">${x}</div>`).join('')}${surveyCalendarMarkup()}</div></div><div class="cycle-summary"><span>Fecha seleccionada</span><b>${survey.date?formatDate(survey.date,{weekday:'long',day:'numeric',month:'long'}):'Selecciona un día'}</b></div></section>
+    <section class="survey-section"><h3>4. Equipamiento <span class="muted">· opcional</span></h3><div class="options">${multi('materials',['Aletas','Paletas','Pull boy','Tabla','Snorkel'])}</div></section>
+    <section class="survey-section"><h3>5. Objetivo <span class="muted">· opcional</span></h3><div class="options">${multi('goal',['Técnica','Resistencia','Velocidad','Nado recreativo'])}</div></section>
+    <button class="primary" style="width:100%;margin-top:22px" data-action="generate-workout" ${quotaBlocked?'disabled':''}>${quotaBlocked?'LÍMITE DEL CICLO ALCANZADO':'GENERAR ENTRENAMIENTO'}</button>${quotaBlocked?'<p class="notice">Ya utilizaste tus 10 generaciones de este mes calendario.</p>':''}
+  </section>`;
 }
-
 /* Actualiza las opciones sin reconstruir la ventana ni reiniciar su animación */
 function refreshSurveyModal(){
   const modal=$('#activeModal');
@@ -1432,37 +1560,52 @@ function refreshSurveyModal(){
 }
 
 function generateAndOpen(challengeMode=false){
-  ensureSurveyDate();
+  const modal=$('#activeModal');
+  const distanceInput=modal?.querySelector('#generatorDistance');
+  const durationInput=modal?.querySelector('#generatorDuration');
+  const mode=survey.mode||'distance';
+  let distance=mode==='duration'?Math.round((Number(durationInput?.value||survey.duration||60)*40)/25)*25:Number(distanceInput?.value||survey.distance||1500);
+  if(mode==='duration')survey.duration=Number(durationInput?.value||survey.duration||60);
   const window=getCycleWindow();
-
-  if(!survey.goal.length||!survey.level.length||!survey.distance||!survey.styles.length||!survey.materials.length){
-    showToast('Completa todas las opciones del entrenamiento.');return;
-  }
-  if(!survey.date||survey.date<todayISO()||!dateInCycle(survey.date,window)){
-    showToast('Selecciona una fecha válida dentro de tu ciclo.');return;
-  }
-  if(cycleRemaining()<=0&&!isPremium()){
-    showToast('Alcanzaste las siete generaciones de este ciclo.');return;
-  }
-  if(state.assignments[survey.date]){
-    showToast('Ya tienes un entrenamiento asignado para esa fecha.');return;
-  }
-
+  if(!survey.date||survey.date<todayISO()||!dateInCycle(survey.date,window)){showToast('Selecciona el día en que entrenarás.');return}
+  if(cycleRemaining()<=0&&!isPremium()){showToast('Alcanzaste los diez entrenamientos de este mes.');return}
+  if(state.assignments[survey.date]){showToast('Ya tienes un entrenamiento asignado para esa fecha.');return}
   startNewCycleIfNeeded();
-  const workout=buildWorkout({...survey,distance:Number(survey.distance)});
-  if(challengeMode){
-    const challengeName=(document.querySelector('#challengeName')?.value||'').trim();
-    workout.title=challengeName||`Desafío ${workout.goal}`;
-    workout.challenge=true;
-  }
-  state.workouts.unshift(workout);
-  state.assignments[workout.date]=workout.id;
-  state.cycleGenerations=(Number(state.cycleGenerations)||0)+1;
-  state.survey={...survey};
-  save();
-  openWorkoutModal(workout.id);
+  const chosenStyles=(survey.styles||[]).filter(x=>x!=='Combinado').map(x=>x==='Espalda'?'Dorso':x);
+  const finalStyles=survey.styles?.includes('Combinado')?['Crol','Dorso','Pecho','Mariposa']:(chosenStyles.length?chosenStyles:['Crol']);
+  const selectedGoal=(survey.goal||[]).length?survey.goal:['Nado recreativo'];
+  const selectedMaterials=(survey.materials||[]).length?survey.materials:['Sin material'];
+  const workout=buildWorkout({goal:selectedGoal,level:['Intermedio'],distance,styles:finalStyles,materials:selectedMaterials,date:survey.date});
+  if(mode==='duration')workout.title=`${workout.title} · ${survey.duration} min`;
+  workout.duration=mode==='duration'?survey.duration:null;
+  workout.style=survey.styles?.includes('Combinado')?'Combinado':(survey.styles||[]).join(' + ')||'Crol';
+  state.workouts.unshift(workout);state.assignments[workout.date]=workout.id;
+  state.cycleGenerations=(Number(state.cycleGenerations)||0)+1;state.monthlyGenerations=state.cycleGenerations;state.quotaMonth=currentQuotaMonth();
+  state.survey={...survey};save();openWorkoutModal(workout.id);
 }
 
+function generateQuickWorkout(kind){
+  if(cycleRemaining()<=0&&!isPremium()){showToast('Alcanzaste los diez entrenamientos de este mes.');return}
+  const presets={
+    crawlBack:{goal:['Resistencia'],styles:['Crol','Dorso'],distance:1800,materials:['Sin material'],title:'Crol + dorso'},
+    breastFly:{goal:['Técnica'],styles:['Pecho','Mariposa'],distance:1600,materials:['Sin material'],title:'Pecho + mariposa'},
+    technique:{goal:['Técnica'],styles:['Crol','Dorso'],distance:1200,materials:['Sin material'],title:'Técnica'},
+    resistance:{goal:['Resistencia'],styles:['Crol'],distance:2500,materials:['Pull boy'],title:'Resistencia'},
+    speed:{goal:['Velocidad'],styles:['Crol'],distance:1600,materials:['Sin material'],title:'Velocidad'}
+  };
+  const preset=presets[kind];if(!preset)return;
+  const date=survey.date&&survey.date>=todayISO()&&!state.assignments[survey.date]?survey.date:todayISO();
+  if(state.assignments[date]){showToast('Ya tienes una sesión asignada para hoy. Elige otra fecha en el generador personalizado.');return}
+  startNewCycleIfNeeded();
+  const workout=buildWorkout({goal:preset.goal,level:['Intermedio'],distance:preset.distance,styles:preset.styles,materials:preset.materials,date});
+  workout.title=preset.title;workout.quickGenerated=true;
+  state.workouts.unshift(workout);state.assignments[date]=workout.id;state.cycleGenerations=(Number(state.cycleGenerations)||0)+1;state.monthlyGenerations=state.cycleGenerations;state.quotaMonth=currentQuotaMonth();save();openWorkoutModal(workout.id);
+}
+function quickGeneratorMarkup(){
+  const options=[['crawlBack','CROL + DORSO','waves'],['breastFly','PECHO + MARIPOSA','swim'],['technique','TÉCNICA','target'],['resistance','RESISTENCIA','activity'],['speed','VELOCIDAD','zap']];
+  const icons={waves:'≋',swim:'〰',target:'◎',activity:'⌁',zap:'↗'};
+  return `<section class="modal-card quick-generator-modal" role="dialog" aria-modal="true"><div class="modal-head"><div><div class="eyebrow">NOVA SWIM · SESIÓN RÁPIDA</div><h2>¿Qué quieres trabajar?</h2><p>Selecciona una opción para crear tu entrenamiento.</p></div><button class="modal-close" data-action="close-modal">×</button></div><div class="quick-generator-grid">${options.map(([key,label,ico])=>`<button class="quick-generator-option" data-fast-generate="${key}"><span>${icons[ico]}</span><b>${label}</b><small>Generar sesión</small></button>`).join('')}</div></section>`;
+}
 
 /* DESAFÍO AUTOMÁTICO · TÉCNICA + RESISTENCIA + VELOCIDAD */
 function buildChallengeWorkout(type,challengeId){
@@ -1642,7 +1785,7 @@ function createChallenge(){
   });
 
   state.challenges.unshift(challenge);
-  state.cycleGenerations=(Number(state.cycleGenerations)||0)+3;
+  state.cycleGenerations=(Number(state.cycleGenerations)||0)+3;state.monthlyGenerations=state.cycleGenerations;state.quotaMonth=currentQuotaMonth();
   save();
   openModal(challengeModalMarkup(challenge),'challenge-result');
   showToast('Desafío creado: 3 entrenamientos listos.');
@@ -1691,7 +1834,7 @@ function workoutModalMarkup(w){
           <p>Esta fecha quedó asignada al generar la sesión y ya no se puede modificar.</p>
           <span class="tag accent">FECHA BLOQUEADA</span>
         `:`
-          <p>Selecciona una fecha disponible dentro de tu ciclo de 30 días.</p>
+          <p>Selecciona una fecha disponible dentro de tu mes calendario.</p>
           <label class="field">Día de entrenamiento
             <input id="workoutDate" type="date" min="${todayISO()}" max="${window.end}">
           </label>
@@ -1742,7 +1885,7 @@ function scheduleWorkout(id){
   if(w.date){showToast('La fecha de esta sesión ya está bloqueada.');return}
   const window=getCycleWindow();
   if(date<todayISO()||!dateInCycle(date,window)){
-    showToast('Selecciona una fecha dentro de tu ciclo de 30 días.');return;
+    showToast('Selecciona una fecha dentro de tu mes calendario.');return;
   }
   if(state.assignments[date]&&state.assignments[date]!==id){
     showToast('Ya tienes otro entrenamiento asignado ese día.');return;
@@ -1777,77 +1920,46 @@ function upcomingCompetitions(limit=5){
 }
 function competitionMarkup(event){
   const d=parseDate(event.date);
-  return `<div class="competition"><div class="competition-date"><b>${d.getDate()}</b><small>${d.toLocaleDateString('es-MX',{month:'short'})}</small></div>
-    ${event.image?`<a class="competition-image-link" href="${event.url}" target="_blank" rel="noopener" aria-label="Ver ${esc(event.name)} en Gran Retto"><img class="competition-image" src="${event.image}" alt="Imagen oficial de ${esc(event.name)}" loading="lazy"></a>`:''}
-    <div class="competition-copy"><b>${esc(event.name)}</b><small>${esc(event.place)} · ${event.end?'Del '+formatDate(event.date,{day:'numeric',month:'short'})+' al '+formatDate(event.end,{day:'numeric',month:'short'}):formatDate(event.date,{day:'numeric',month:'long'})}</small></div>
-    <a href="${event.url}" target="_blank" rel="noopener">DETALLES</a></div>`;
+  return `<div class="competition competition-text-only"><div class="competition-date"><b>${d.getDate()}</b><small>${d.toLocaleDateString('es-MX',{month:'short'})}</small></div><div class="competition-copy"><b>${esc(event.name)}</b><small>${esc(event.place)} · ${formatDate(event.date,{day:'numeric',month:'long'})}</small></div><a href="${esc(event.url)}" target="_blank" rel="noopener">DETALLES ↗</a></div>`;
 }
+
 function homePage(){
-  const firstName=(state.name||'Atleta').trim().split(/\s+/)[0];
   const completed=state.completed;
   const meters=completed.reduce((sum,x)=>sum+(Number(x.distance)||0),0);
-  const percent=state.workouts.length?Math.round(completed.length/state.workouts.length*100):0;
+  const firstName=(state.name||'Atleta').trim().split(/\s+/)[0];
   const today=parseDate(todayISO()),monday=addDays(today,-((today.getDay()+6)%7));
   const labels=['L','M','M','J','V','S','D'];
   const week=labels.map((label,i)=>{
-    const date=addDays(monday,i),id=state.assignments[iso(date)],workout=id?getWorkout(id):null;
-    return `<button type="button" class="home-week-day ${iso(date)===todayISO()?'today':''} ${iso(date)===selectedWeekDate?'selected':''} ${workout&&isCompleted(id)?'done':''}" data-week-date="${iso(date)}" aria-label="${date.toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'})}"><b>${label}</b><small>${date.getDate()}</small>${workout?'<i></i>':''}</button>`;
+    const date=addDays(monday,i),key=iso(date),id=state.assignments[key],workout=id?getWorkout(id):null;
+    return `<button type="button" class="home-week-day ${key===todayISO()?'today':''} ${key===selectedWeekDate?'selected':''} ${workout&&isCompleted(id)?'done':''}" data-week-date="${key}" aria-label="${date.toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'})}"><b>${label}</b><small>${date.getDate()}</small>${workout?'<i></i>':''}</button>`;
   }).join('');
   const next=Object.entries(state.assignments).filter(([date,id])=>date>=todayISO()&&getWorkout(id)&&!isCompleted(id)).sort((a,b)=>a[0].localeCompare(b[0]))[0];
-  const nextWorkout=next?getWorkout(next[1]):null,upcoming=upcomingCompetitions();
-
+  const nextWorkout=next?getWorkout(next[1]):null;
+  const used=Math.min(10,cycleCount()),remaining=cycleRemaining();
   return `<div class="page">
-
-  <section class="section"><div class="flex"><h2>Actividad</h2><span class="tag accent">${completed.length} sesiones registradas</span></div>
-    <div class="home-stat-grid"><div class="card"><span class="stat-label">ENTRENAMIENTOS</span><div class="stat">${completed.length}</div><span class="stat-support">Completados</span></div>
-    <div class="card"><span class="stat-label">DISTANCIA</span><div class="stat">${(meters/1000).toFixed(2)}</div><span class="stat-support">Kilómetros registrados</span></div></div>
-    <div class="progress-track"><i style="width:${percent}%"></i></div>
-  </section>
-
-  <section class="section"><div class="flex"><h2>Tu semana</h2><span class="muted">Actividad programada</span></div><div class="home-week">${week}</div><div id="homeWeekDetail" class="home-week-detail">${homeWeekDetailMarkup(selectedWeekDate)}</div></section>
-
-  <section class="section">
-    <div class="card home-combined-card">
-      ${nextWorkout?`<div class="next-session-panel">
-        <div class="eyebrow">PRÓXIMA SESIÓN</div>
-        <div><h2 style="font-size:19px;margin:4px 0">${esc(nextWorkout.title)}</h2>
-          <p>${distanceText(nextWorkout.distance)} · ${formatDate(next[0],{weekday:'long',day:'numeric',month:'long'})}</p></div>
-        <button class="primary" type="button" data-workout="${nextWorkout.id}" aria-label="Ver ${esc(nextWorkout.title)}">VER</button>
-      </div>`:`<div class="next-session-panel next-session-empty">
-        <div class="eyebrow">SIGUIENTE PASO</div><h2 style="margin:4px 0">Crea tu entrenamiento.</h2>
-        <p>Genera una sesión y prográmala en el día que prefieras.</p>
-      </div>`}
-    </div>
-  </section>
-
-  <section class="section"><div class="flex"><h2>Próximas competencias</h2><a href="${EVENTS_URL}" target="_blank" rel="noopener" style="font-size:10px;color:var(--accent-ink);font-weight:750;text-decoration:none">VER CALENDARIO</a></div>
-    <div class="card competition-list">${upcoming.length?upcoming.map(competitionMarkup).join(''):'<p>No hay próximas competencias cargadas.</p>'}</div>
-  </section>
-
+    <section class="home-hero home-welcome-card"><div class="eyebrow">NOVA SWIM · TRAINING</div><h1>Hola, ${esc(firstName)}.</h1><p>Cada sesión cuenta. Organiza tu semana y sigue construyendo tu mejor versión en el agua.</p></section>
+    <section class="home-shortcuts section">
+      <button class="home-shortcut-card" data-action="open-profile"><span class="shortcut-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c.5-4 3-6 7.5-6s7 2 7.5 6"/></svg></span><span><b>PERFIL</b><small>Tu cuenta e información</small></span><span class="shortcut-chevron">›</span></button>
+      <button class="home-shortcut-card" data-tab="Calendario"><span class="shortcut-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4m8-4v4M3 10h18"/></svg></span><span><b>CALENDARIO</b><small>Tu semana de entrenamiento</small></span><span class="shortcut-chevron">›</span></button>
+    </section>
+    <section class="section card home-week-card"><div class="flex"><div><div class="eyebrow">SEMANA ACTUAL</div><h2 style="margin:5px 0 0">Tu calendario.</h2></div><span class="tag accent">${used}/10 sesiones</span></div><div class="home-week">${week}</div><div id="homeWeekDetail" class="home-week-detail">${homeWeekDetailMarkup(selectedWeekDate)}</div></section>
+    <section class="home-feature-grid section">
+      <button class="home-feature-card" data-action="open-activity-detail"><span class="home-feature-icon"><svg viewBox="0 0 24 24"><path d="M4 19V5m0 14h17M8 15l3-4 3 2 5-7"/></svg></span><b>ENTRENAMIENTOS GENERADOS</b><small>${state.workouts.length} sesiones en tu biblioteca · ${completed.length} completadas</small><span class="home-feature-link">VER ACTIVIDAD <b>›</b></span></button>
+      <button class="home-feature-card analysis-home-card" data-action="open-analysis"><span class="home-feature-icon"><svg viewBox="0 0 24 24"><path d="M3 12c2.2-4 5-6 9-6s6.8 2 9 6c-2.2 4-5 6-9 6s-6.8-2-9-6Z"/><circle cx="12" cy="12" r="2.5"/></svg></span><b>OBTENER ANÁLISIS</b><small>Revisa tu técnica y detecta oportunidades de mejora.</small><span class="home-feature-link">CONTRATAR <b>›</b></span></button>
+    </section>
+    <button class="premium-banner section" data-action="open-premium"><span class="premium-banner-icon">✦</span><span><b>NOVA PREMIUM</b><small>Más herramientas para llevar tu natación al siguiente nivel.</small></span><strong>VER PLANES&nbsp; ›</strong></button>
+    ${nextWorkout?`<section class="section card next-home-session"><div class="eyebrow">PRÓXIMA SESIÓN</div><div class="flex"><div><h2 style="margin:5px 0">${esc(nextWorkout.title)}</h2><p>${distanceText(nextWorkout.distance)} · ${formatDate(next[0],{weekday:'long',day:'numeric',month:'long'})}</p></div><button class="primary" data-workout="${nextWorkout.id}">VER</button></div></section>`:''}
   </div>`;
 }
-
 /* ENTRENAR */
 function trainingPage(){
-  const all=[...state.workouts],recent=all.slice(0,8);
-  const remaining=cycleRemaining();
-  const window=getCycleWindow();
-  return `<div class="page">
-    <section class="home-hero">
-      <h1 class="home-hero-title">Cada sesión cuenta.</h1>
-      <p>Construye constancia en el agua. Organiza tu semana, entrena con intención y registra cada avance.</p>
-      <div class="home-actions">
-        <button class="primary" data-action="open-challenge">CREAR DESAFÍO</button>
-        <button class="secondary" data-action="open-generator">CREAR ENTRENAMIENTO</button>
-      </div>
+  const all=[...state.workouts],recent=all.slice(0,6),remaining=cycleRemaining(),window=getCycleWindow();
+  return `<div class="page"><section class="generate-box training-quota"><div class="flex"><div><div class="eyebrow">GENERACIONES DEL CICLO</div><div class="quota-number">${remaining}<span class="muted"> / 10 disponibles</span></div></div><span class="tag accent">30 DÍAS</span></div><div class="quota-dots">${Array.from({length:10},(_,i)=>`<i class="${i<Number(window.used||0)?'used':''}"></i>`).join('')}</div><p>${isPremium()?'Tu membresía está activa.':`Tu periodo actual termina el ${formatDate(window.end,{day:'numeric',month:'long',year:'numeric'})}.`}</p></section>
+    <section class="training-entry-grid section">
+      <article class="training-entry-card">${APP_IMAGES.customGenerator?`<img src="${APP_IMAGES.customGenerator}" alt="Entrenamiento personalizado">`:``}<div class="training-entry-overlay"><span class="eyebrow">A TU MEDIDA</span><h2>Entrenamiento personalizado</h2><p>Elige distancia o duración, estilo, equipamiento y fecha.</p><button class="primary" data-action="open-generator">CONTINUAR</button></div></article>
+      <article class="training-entry-card">${APP_IMAGES.quickGenerator?`<img src="${APP_IMAGES.quickGenerator}" alt="Entrenamiento por objetivo">`:``}<div class="training-entry-overlay"><span class="eyebrow">SESIÓN RÁPIDA</span><h2>Entrenamiento por objetivo</h2><p>Genera una sesión con una selección rápida.</p><button class="primary" data-action="open-quick-generator">GENERAR ENTRENAMIENTO</button></div></article>
     </section>
-    <div class="generate-box section"><div class="flex"><div><div class="eyebrow">GENERACIONES POR CICLO</div><div class="quota-number">${remaining} <span class="muted">/ 7 disponibles</span></div></div><span class="tag accent">CICLO DE 30 DÍAS</span></div>
-      <div class="quota-dots">${Array.from({length:7},(_,i)=>`<i class="${i<Number(window.used||0)?'used':''}"></i>`).join('')}</div>
-      <p>${isPremium()?'Tienes una membresía activa.':`Tu ciclo actual termina el ${formatDate(window.end,{day:'numeric',month:'long',year:'numeric'})}.`}</p>
-    </div>
-    <section class="section"><div class="flex"><h2>Mis entrenamientos</h2><span class="tag">${all.length} generados</span></div>
-      ${recent.length?`<div class="session-list">${recent.map((w,i)=>sessionCard(w,i)).join('')}</div>`:`<div class="card empty-state"><h3>Aún no tienes sesiones.</h3><p>Tu primer entrenamiento estará aquí cuando lo generes.</p><button class="secondary" data-action="open-generator">CREAR MI PRIMERA SESIÓN</button></div>`}
-    </section></div>`;
+    <section class="section"><div class="flex"><h2>Mis entrenamientos</h2><span class="tag">${all.length} generados</span></div>${recent.length?`<div class="session-list">${recent.map((w,i)=>sessionCard(w,i)).join('')}</div>`:`<div class="card empty-state"><h3>Aún no tienes sesiones.</h3><p>Elige una de las dos opciones para crear tu primer entrenamiento.</p></div>`}</section></div>`;
 }
 function sessionCard(w,index=0){
   const done=isCompleted(w.id);
@@ -1872,34 +1984,19 @@ function monthCalendar(){
     const d=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth(),day),key=iso(d);
     const id=state.assignments[key],w=id?getWorkout(id):null;
     const allowed=dateInCycle(key,window);
-    html+=`<button type="button" class="month-day ${key===selectedDate?'selected':''} ${key===todayISO()?'today':''} ${w?'assigned':''} ${w&&isCompleted(id)?'done':''}" data-date="${key}" ${allowed?'':'disabled'} title="${allowed?'Fecha disponible dentro del ciclo':'Fuera del ciclo de 30 días'}"><span>${day}</span>${w?'<i></i>':''}</button>`;
+    html+=`<button type="button" class="month-day ${key===selectedDate?'selected':''} ${key===todayISO()?'today':''} ${w?'assigned':''} ${w&&isCompleted(id)?'done':''}" data-date="${key}" ${allowed?'':'disabled'} title="${allowed?'Fecha disponible dentro del ciclo':'Fuera del mes calendario'}"><span>${day}</span>${w?'<i></i>':''}</button>`;
   }
   return html;
 }
 function calendarPage(){
-  syncCalendarWindow();
-  const minMonth=currentCalendarMonth();
-  const maxMonth=nextCalendarMonth();
-  const atCurrent=iso(calendarMonth).slice(0,7)===iso(minMonth).slice(0,7);
-  const atNext=iso(calendarMonth).slice(0,7)===iso(maxMonth).slice(0,7);
-  const window=getCycleWindow();
-
-  return `<div class="page">
-    <section class="card"><div class="flex" style="margin-bottom:13px">
-      <button class="round-icon" data-action="month-prev" aria-label="Mes anterior" ${atCurrent?'disabled':''}>‹</button>
-      <h2 style="text-transform:capitalize;margin:0">${calendarMonth.toLocaleDateString('es-MX',{month:'long',year:'numeric'})}</h2>
-      <button class="round-icon" data-action="month-next" aria-label="Mes siguiente" ${atNext?'disabled':''}>›</button></div>
-      <div class="month-grid">${['L','M','M','J','V','S','D'].map(x=>`<div class="month-head">${x}</div>`).join('')}${monthCalendar()}</div>
-      <div class="calendar-legend"><span><i></i> Programada</span><span><i class="done-dot"></i> Completada</span></div>
-      <p class="notice">Ciclo: ${formatDate(window.start,{day:'numeric',month:'short'})} – ${formatDate(window.end,{day:'numeric',month:'short',year:'numeric'})}.</p>
-    </section>
+  syncCalendarWindow();const minMonth=currentCalendarMonth(),maxMonth=nextCalendarMonth();
+  const atCurrent=iso(calendarMonth).slice(0,7)===iso(minMonth).slice(0,7),atNext=iso(calendarMonth).slice(0,7)===iso(maxMonth).slice(0,7);
+  const upcoming=upcomingCompetitions(8);
+  return `<div class="page"><section class="card"><div class="flex" style="margin-bottom:13px"><button class="round-icon" data-action="month-prev" aria-label="Mes anterior" ${atCurrent?'disabled':''}>‹</button><h2 style="text-transform:capitalize;margin:0">${calendarMonth.toLocaleDateString('es-MX',{month:'long',year:'numeric'})}</h2><button class="round-icon" data-action="month-next" aria-label="Mes siguiente" ${atNext?'disabled':''}>›</button></div><div class="month-grid">${['L','M','M','J','V','S','D'].map(x=>`<div class="month-head">${x}</div>`).join('')}${monthCalendar()}</div><div class="calendar-legend"><span><i></i> Programada</span><span><i class="done-dot"></i> Completada</span></div><p class="notice">Se muestran únicamente el mes actual y el siguiente.</p></section>
     <section class="section card" id="calendarSelectedDetail">${calendarSelectedDetailMarkup(selectedDate)}</section>
-    <section class="section card" id="calendarHistory">
-      <div class="flex"><div><div class="eyebrow">REGISTRO DE ACTIVIDAD</div><h2 style="margin:6px 0 0">Entrenamientos realizados.</h2></div></div>
-      ${activityGraphMarkup()}
-    </section></div>`;
+    <section class="section card"><div class="eyebrow">COMPETENCIAS</div><h2 style="margin:6px 0 4px">Próximas competencias.</h2><p>Consulta los calendarios oficiales de eventos.</p><div class="competition-source-links"><a href="https://www.granretto.com/" target="_blank" rel="noopener">GRAN RETTO <span>↗</span></a><a href="https://www.roadto.com.mx/" target="_blank" rel="noopener">ROAD TO <span>↗</span></a></div>${upcoming.length?`<div class="competition-list">${upcoming.map(event=>`<div class="competition competition-text-only"><div class="competition-date"><b>${parseDate(event.date).getDate()}</b><small>${parseDate(event.date).toLocaleDateString('es-MX',{month:'short'})}</small></div><div class="competition-copy"><b>${esc(event.name)}</b><small>${esc(event.place)} · ${formatDate(event.date,{day:'numeric',month:'short',year:'numeric'})}</small></div><a href="${esc(event.url)}" target="_blank" rel="noopener">DETALLES ↗</a></div>`).join('')}</div>`:'<p class="notice">No hay eventos próximos cargados en este momento.</p>'}</section>
+  </div>`;
 }
-
 function calendarSelectedDetailMarkup(dateKey){
   const date=parseDate(dateKey),id=state.assignments[dateKey],workout=id?getWorkout(id):null;
   const window=getCycleWindow(),selectedAllowed=dateInCycle(dateKey,window);
@@ -1907,7 +2004,7 @@ function calendarSelectedDetailMarkup(dateKey){
   return `<div class="eyebrow">${date.toLocaleDateString('es-MX',{dateStyle:'full'})}</div>
     ${workout?`<h2 style="margin-top:10px">${esc(workout.title)}</h2><p>${distanceText(workout.distance)} · INTENSIDAD · ${esc(intensityLabel(workout))} · ${isCompleted(id)?'Completada':selectedMissed?'Día transcurrido · sin registro':'Programada'}</p><button class="primary" style="margin-top:10px" data-workout="${id}">ABRIR ENTRENAMIENTO</button>`:
     selectedAllowed?`<h2 style="margin-top:10px">Día libre.</h2><p>No tienes una sesión asignada para esta fecha.</p><button class="secondary" style="margin-top:10px" data-action="open-generator">GENERAR ENTRENAMIENTO</button>`:
-    `<h2 style="margin-top:10px">Fuera del ciclo.</h2><p>Esta fecha no está disponible para programar entrenamientos.</p>`}`;
+    `<h2 style="margin-top:10px">Fuera del mes.</h2><p>Esta fecha no está disponible para programar entrenamientos.</p>`}`;
 }
 
 /* PROGRESO */
@@ -1928,39 +2025,17 @@ function activityGraphMarkup(){
     </div><div class="activity-graph-summary"><span>${sessions} ${sessions===1?'sesión':'sesiones'} esta semana</span><span>${total.toLocaleString('es-MX')} m acumulados</span></div></div>`;
 }
 function statsPage(){
-  const completed=state.completed,meters=completed.reduce((sum,x)=>sum+(Number(x.distance)||0),0);
+  const completed=state.completed,meters=completed.reduce((sum,x)=>sum+(Number(x.distance)||0),0),km=meters/1000;
   const generated=state.workouts.length,percent=generated?Math.round(completed.length/generated*100):0;
-  const intensityCount=intensities.map(item=>{
-    const entries=completed.filter(c=>intensityLabel(c)===item.id);
-    const used=[...new Set(entries.flatMap(entry=>(getWorkout(entry.workoutId)?.material||entry.material||'Sin material').split('+').map(material=>material.trim()).filter(Boolean)))];
-    return {...item,count:entries.length,materials:used};
+  const distancePercent=Math.min(100,km/10*100),medal=km>=10;
+  const intensityCount=intensities.filter(item=>['Suave','Moderado','Fuerte'].includes(item.id)).map(item=>{
+    const entries=completed.filter(c=>intensityLabel(c)===item.id);return {...item,count:entries.length};
   });
-  return `<div class="page">
-    <div class="grid">
-      <div class="card"><span class="stat-label">ENTRENAMIENTOS</span><div class="stat">${completed.length}</div><span class="stat-support">Sesiones completadas</span></div>
-      <div class="card"><span class="stat-label">DISTANCIA TOTAL</span><div class="stat">${(meters/1000).toFixed(2)} km</div><span class="stat-support">Metros registrados</span></div>
-      <div class="card"><span class="stat-label">SESIONES GENERADAS</span><div class="stat">${generated}</div><span class="stat-support">En tu biblioteca</span></div>
-    </div>
-    <section class="section card"><div class="flex"><div><div class="eyebrow">REGISTRO DE ACTIVIDAD</div><h2 style="margin:6px 0 0">Entrenamientos realizados.</h2></div></div>
-      ${activityGraphMarkup()}
-    </section>
-    <section class="section card"><div class="flex"><h2>Actividad registrada</h2><span class="tag accent">${percent}%</span></div>
-      <div class="registration-overview">
-        <div class="registration-ring" style="--ring-value:${percent}%"><strong>${percent}%</strong></div>
-        <div class="registration-copy"><span class="stat-label">SESIONES COMPLETADAS</span><div class="stat" style="font-size:23px;margin:5px 0">${completed.length} <span class="muted">/ ${generated}</span></div><div class="progress-track"><i style="width:${percent}%"></i></div><p>${completed.length} de ${generated} entrenamientos generados han sido registrados.</p></div>
-      </div>
-    </section>
-    <section class="section card"><h2>INTENSIDAD GENERAL</h2>
-      ${intensityCount.map(z=>{const share=completed.length?Math.round(z.count/completed.length*100):0;return `<div class="zone-registration">
-        <div class="zone-ring" style="--ring-value:${share}%"><span>${share}%</span></div>
-        <div class="zone-registration-main"><div class="flex"><span style="font-size:11px;font-weight:700">${z.name}</span><span class="muted">${z.count} ${z.count===1?'sesión':'sesiones'}</span></div>
-        <div class="progress-track"><i style="width:${share}%"></i></div>
-        ${z.count?`<div class="material-icons" aria-label="Material utilizado en ${z.name}">${z.materials.map(material=>`<span class="material-name-pill ${material==='Sin material'?'no-material':''}">${esc(material)}</span>`).join('')}</div>`:'<small class="muted">Sin sesiones registradas en esta intensidad.</small>'}</div>
-        <div class="zone-registration-count">${z.count}</div>
-      </div>`}).join('')}
-    </section></div>`;
+  return `<div class="page"><section class="card activity-distance-card"><div class="flex"><div><div class="eyebrow">DISTANCIA ACUMULADA</div><h2 style="margin:6px 0 0">${km.toFixed(2)} km <span class="muted">/ 10 km</span></h2></div><div class="distance-medal ${medal?'earned':''}">${medal?'🏅':'○'}</div></div><div class="distance-progress-track"><i style="width:${distancePercent}%"></i></div><div class="flex"><small>${medal?'¡Meta de 10 km alcanzada!':'Sigue sumando kilómetros para conseguir tu medalla.'}</small><b>${Math.round(distancePercent)}%</b></div></section>
+    <section class="section card"><div class="eyebrow">ENTRENAMIENTOS REALIZADOS</div><h2 style="margin:6px 0 0">Actividad semanal.</h2>${activityGraphMarkup()}</section>
+    <section class="section activity-stat-grid"><div class="card"><div class="eyebrow">ACTIVIDAD REGISTRADA</div><div class="stat">${completed.length}</div><span class="stat-support">Sesiones completadas</span><div class="activity-donut" style="--donut:${percent}%"><span>${percent}%</span></div></div><div class="card"><div class="eyebrow">ENTRENAMIENTOS GENERADOS</div><div class="stat">${generated}</div><span class="stat-support">Sesiones en tu biblioteca</span><div class="progress-track"><i style="width:${percent}%"></i></div><small class="muted">${completed.length} registradas de ${generated}</small></div></section>
+    <section class="section card"><div class="eyebrow">INTENSIDAD GENERAL</div><h2 style="margin:6px 0 15px">Distribución de sesiones.</h2>${intensityCount.map(z=>{const share=completed.length?Math.round(z.count/completed.length*100):0;return `<div class="zone-registration"><div class="zone-ring" style="--ring-value:${share}%"><span>${share}%</span></div><div class="zone-registration-main"><div class="flex"><b style="font-size:12px">${z.name}</b><span class="muted">${z.count} sesiones</span></div><div class="progress-track"><i style="width:${share}%"></i></div></div><div class="zone-registration-count">${z.count}</div></div>`}).join('')}</section></div>`;
 }
-
 /* ÁREA COACH · BENEFICIOS DE MEMBRESÍA */
 function coachDashboardPage(){
   const unlocked=isPremium();
@@ -2109,7 +2184,7 @@ function notificationSettingsMarkup(){
 function currentPlanLabel(){
   const plan=state.subscription?.name||state.subscription?.plan||state.planName||state.currentPlan;
   if(plan)return String(plan);
-  return isPremium()?'Membresía NOVA activa':'Plan inicial · 7 generaciones cada 30 días';
+  return isPremium()?'Membresía NOVA activa':'Plan inicial · 10 entrenamientos al mes';
 }
 function saveProfilePhoto(file){
   if(!file)return;
@@ -2144,9 +2219,9 @@ function profileMarkup(){
   const firstName=(state.name||'Atleta').trim().split(/\s+/)[0];
   const plan=currentPlanLabel();
   const window=getCycleWindow();
-  const used=Math.min(7,Number(window.used)||0);
-  const remaining=Math.max(0,7-used);
-  const percent=Math.round(used/7*100);
+  const used=Math.min(10,Number(window.used)||0);
+  const remaining=Math.max(0,10-used);
+  const percent=Math.round(used/10*100);
   return `<section class="modal-card profile-modal" role="dialog" aria-modal="true">
     <div class="modal-head"><div><h2>Mi perfil.</h2></div>
       <button class="modal-close" data-action="close-modal" aria-label="Cerrar">×</button></div>
@@ -2163,13 +2238,13 @@ function profileMarkup(){
     <div class="profile-plan">
       <div class="eyebrow">PLAN QUE ESTÁS USANDO</div>
       <strong>${esc(plan)}</strong>
-      <small>${isPremium()?'Tu acceso de membresía está activo.':'Este es tu acceso actual en NOVA SWIM. Tu cuenta se renueva cada 30 días.'}</small>
+      <small>${isPremium()?'Tu acceso de membresía está activo.':'Este es tu acceso actual en NOVA SWIM. Tu cupo se renueva al iniciar cada mes.'}</small>
       <div class="profile-usage">
-        <div class="flex"><span class="eyebrow">CUENTA DE ENTRENAMIENTOS</span><b>${used} <small>/ 7 usados</small></b></div>
+        <div class="flex"><span class="eyebrow">CUENTA DE ENTRENAMIENTOS</span><b>${used} <small>/ 10 usados</small></b></div>
         <div class="progress-track"><i style="width:${percent}%"></i></div>
         <div class="profile-usage-meta"><span>${remaining} ${remaining===1?'generación disponible':'generaciones disponibles'}</span><span>${isPremium()?'Plan activo':`Reinicio: ${formatDate(window.end,{day:'numeric',month:'short'})}`}</span></div>
-        <div class="quota-chart" role="img" aria-label="${used} de 7 generaciones utilizadas">${Array.from({length:7},(_,i)=>`<div class="quota-chart-unit"><i class="${i<used?'used':''}"></i><small>${i+1}</small></div>`).join('')}</div>
-        <div class="profile-usage-meta"><span>Generaciones utilizadas</span><span>7 por cada 30 días</span></div>
+        <div class="quota-chart" role="img" aria-label="${used} de 10 generaciones utilizadas">${Array.from({length:10},(_,i)=>`<div class="quota-chart-unit"><i class="${i<used?'used':''}"></i><small>${i+1}</small></div>`).join('')}</div>
+        <div class="profile-usage-meta"><span>Generaciones utilizadas</span><span>10 por mes calendario</span></div>
       </div>
     </div>
     ${notificationSettingsMarkup()}
@@ -2182,11 +2257,43 @@ function brandInfoMarkup(){
   return `<div class="modal-card"><div class="modal-head"><div><div class="eyebrow">INFORMACIÓN</div><h2>NOVA SWIM</h2><p>Entrena con dirección.</p></div><button class="modal-close" data-action="close-modal">×</button></div>
     <div class="brand-panel"><div class="brand-mark">NOVA</div><h2>NOVA SWIM</h2><p>Un espacio para organizar tus entrenamientos, trabajar con objetivos claros y registrar tu evolución en natación.</p><a class="primary" href="${SITE_URL}" target="_blank" rel="noopener">VISITAR SITIO NOVA SWIM</a></div>
     <div class="workout-part"><div class="part-title"><span class="part-number">01</span><h3>Tu entrenamiento</h3></div><p>Genera sesiones, define distancias, estilos, materiales e intensidad.</p></div>
-    <div class="workout-part"><div class="part-title"><span class="part-number">02</span><h3>Tu calendario</h3></div><p>Organiza tus sesiones en los días que prefieras dentro de tu ciclo de 30 días.</p></div>
+    <div class="workout-part"><div class="part-title"><span class="part-number">02</span><h3>Tu calendario</h3></div><p>Organiza tus sesiones en los días que prefieras dentro de tu mes calendario.</p></div>
     <div class="workout-part"><div class="part-title"><span class="part-number">03</span><h3>Tu progreso</h3></div><p>Registra los entrenamientos terminados y consulta tu actividad acumulada.</p></div>
     <p class="notice">NOVA SWIM · Training. Tus datos de actividad se guardan localmente en este dispositivo.</p></div>`;
 }
 function openBrandInfo(){openModal(brandInfoMarkup(),'brand')}
+
+/* CENTRO DE INFORMACIÓN Y SERVICIOS */
+function settingsMenuMarkup(){
+  const items=[['open-profile','Cuenta','Datos personales y perfil'],['open-premium','Suscripción','Planes y acceso Premium'],['open-faq','Preguntas y respuestas','Ayuda sobre NOVA SWIM'],['open-terms','Términos y condiciones','Condiciones de uso'],['open-privacy','Aviso de privacidad','Uso y protección de datos'],['open-app-sections','Apartados de la app','Conoce cada herramienta'],['open-analysis','Análisis de nado','Servicio de análisis técnico'],['share-app','Compartir con amigos','Invita a otros nadadores']];
+  return `<section class="modal-card settings-modal" role="dialog" aria-modal="true"><div class="modal-head"><div><div class="eyebrow">CENTRO NOVA</div><h2>Información y ajustes.</h2><p>Todo lo que necesitas para gestionar tu experiencia.</p></div><button class="modal-close" data-action="close-modal">×</button></div><div class="settings-menu-list">${items.map(([action,title,desc])=>`<button class="settings-menu-item" data-action="${action}"><span class="settings-menu-symbol">${title==='Cuenta'?'◎':title==='Suscripción'?'✦':title==='Compartir con amigos'?'↗':'›'}</span><span><b>${title}</b><small>${desc}</small></span><strong>›</strong></button>`).join('')}</div></section>`;
+}
+function openSettings(){openModal(settingsMenuMarkup(),'settings')}
+function simpleInfoMarkup(type){
+  const content={
+    faq:['PREGUNTAS Y RESPUESTAS','Ayuda NOVA SWIM',[['¿Cómo genero un entrenamiento?','Entra en Entrenamientos y elige una de las dos tarjetas para crear una sesión personalizada o rápida.'],['¿Cuántos entrenamientos puedo generar?','Puedes generar hasta 10 entrenamientos por mes calendario.'],['¿Cómo registro una sesión?','Abre el entrenamiento y pulsa “Registrar en Actividad” al terminar.'],['¿Dónde consulto mis avances?','Entra en Actividad para revisar distancia, sesiones e intensidad.']]],
+    terms:['TÉRMINOS Y CONDICIONES','Condiciones de uso',[['Documento pendiente','Este apartado queda preparado para incorporar los términos y condiciones oficiales de NOVA SWIM antes de publicar la aplicación.']]],
+    privacy:['AVISO DE PRIVACIDAD','Privacidad de tus datos',[['Documento pendiente','Este apartado queda preparado para incorporar el aviso de privacidad oficial y los datos del responsable del tratamiento.']]],
+    sections:['APARTADOS DE LA APP','Conoce NOVA SWIM',[['Inicio','Resumen de tu cuenta, semana, actividad, análisis y planes.'],['Entrenamientos','Generación personalizada y sesiones rápidas.'],['Calendario','Organización de tus entrenamientos y competencias.'],['Actividad','Distancia acumulada, sesiones e intensidad.'],['Coach','Herramientas y acompañamiento NOVA.']]]
+  }[type];
+  return `<section class="modal-card settings-modal"><div class="modal-head"><div><div class="eyebrow">${content[0]}</div><h2>${content[1]}.</h2></div><button class="modal-close" data-action="close-modal">×</button></div>${content[2].map(([q,a])=>`<article class="info-qa"><b>${q}</b><p>${a}</p></article>`).join('')}</section>`;
+}
+function openSimpleInfo(type){openModal(simpleInfoMarkup(type),'info')}
+function premiumMarkup(){
+  const plans=[['NOVA START','$499','1 mensualidad','Acceso mensual a NOVA SWIM'],['NOVA PERFORMANCE','$1,499','1 mensualidad','Experiencia ampliada y herramientas de rendimiento'],['NOVA ELITE','$3,999','3 meses','Acceso por tres meses']];
+  return `<section class="modal-card premium-modal"><div class="modal-head"><div><div class="eyebrow">NOVA SWIM · PREMIUM</div><h2>Elige tu plan.</h2><p>Selecciona la modalidad que mejor se adapte a tus objetivos.</p></div><button class="modal-close" data-action="close-modal">×</button></div><div class="premium-plan-list">${plans.map(([name,price,period,desc],i)=>`<article class="premium-plan ${i===1?'featured':''}"><div class="eyebrow">${i===0?'INICIO':i===1?'RENDIMIENTO':'TRIMESTRAL'}</div><h3>${name}</h3><div class="premium-price">${price}<small>MXN · ${period}</small></div><p>${desc}</p><button class="primary" data-action="premium-request" data-plan-name="${name}" data-plan-price="${price}">CONTRATAR</button></article>`).join('')}</div><p class="notice">Los enlaces de cobro específicos para estas tres modalidades deben asociarse antes de activar el cobro desde la app.</p></section>`;
+}
+function openPremium(){openModal(premiumMarkup(),'premium')}
+function analysisMarkup(){
+  return `<section class="modal-card analysis-modal"><div class="modal-head"><div><div class="eyebrow">NOVA SWIM · SERVICIO DE PAGO</div><h2>Análisis de nado.</h2><p>Identifica oportunidades de mejora y recibe observaciones técnicas de tu estilo.</p></div><button class="modal-close" data-action="close-modal">×</button></div><div class="analysis-image-grid">${APP_IMAGES.analysisOne?`<img src="${APP_IMAGES.analysisOne}" alt="Análisis técnico de natación">`:``}${APP_IMAGES.analysisTwo?`<img src="${APP_IMAGES.analysisTwo}" alt="Evaluación de técnica de natación">`:``}</div><div class="analysis-detail"><h3>¿Qué incluye?</h3><ul><li>Revisión de tu video de nado.</li><li>Identificación de áreas prioritarias de mejora.</li><li>Correcciones y recomendaciones técnicas.</li></ul></div><button class="primary" style="width:100%" data-action="analysis-request">CONTRATAR ANÁLISIS</button><p class="notice">Servicio de pago. El costo y el enlace de contratación se confirmarán antes de habilitar el cobro.</p></section>`;
+}
+function openAnalysis(){openModal(analysisMarkup(),'analysis')}
+function shareApp(){
+  const shareData={title:'NOVA SWIM',text:'Entrena con dirección. Conoce NOVA SWIM.',url:SITE_URL};
+  if(navigator.share){navigator.share(shareData).catch(()=>{});return}
+  if(navigator.clipboard?.writeText){navigator.clipboard.writeText(`${shareData.text} ${shareData.url}`).then(()=>showToast('Enlace de NOVA SWIM copiado.')).catch(()=>showToast('No fue posible compartir el enlace.'));return}
+  showToast('Comparte este enlace: '+SITE_URL);
+}
 
 /* RENDER */
 function render(){
@@ -2229,6 +2336,7 @@ document.addEventListener('click',async e=>{
   if(button.dataset.surveySingle){
     const key=button.dataset.surveySingle;
     survey[key]=key==='level'?[button.dataset.value]:button.dataset.value;
+    if(key==='mode')survey.mode=button.dataset.value;
     refreshSurveyModal();
     return;
   }
@@ -2237,7 +2345,7 @@ document.addEventListener('click',async e=>{
     const date=button.dataset.surveyDate;
     const window=getCycleWindow();
     if(date<todayISO()||!dateInCycle(date,window)){
-      showToast('Selecciona una fecha disponible del ciclo.');return;
+      showToast('Selecciona una fecha disponible de este mes.');return;
     }
     if(state.assignments[date]){
       showToast('Ya tienes un entrenamiento asignado para ese día.');return;
@@ -2248,6 +2356,7 @@ document.addEventListener('click',async e=>{
   }
 
   if(button.dataset.workout){openWorkoutModal(button.dataset.workout);return}
+  if(button.dataset.fastGenerate){generateQuickWorkout(button.dataset.fastGenerate);return}
 
   if(button.dataset.weekDate){
     selectedWeekDate=button.dataset.weekDate;
@@ -2277,7 +2386,19 @@ document.addEventListener('click',async e=>{
       state.name=name;state.planGenerated=true;save();
       screenMode='app';tab='Inicio';render();break;
     }
-    case'open-profile':button.classList.add('is-tapping');setTimeout(()=>button.classList.remove('is-tapping'),540);openProfile();break;
+    case'open-profile':openProfile();break;
+    case'open-settings':openSettings();break;
+    case'open-premium':openPremium();break;
+    case'open-analysis':openAnalysis();break;
+    case'open-activity-detail':closeModal();tab='Progreso';navAnimation='Progreso';render();break;
+    case'open-faq':openSimpleInfo('faq');break;
+    case'open-terms':openSimpleInfo('terms');break;
+    case'open-privacy':openSimpleInfo('privacy');break;
+    case'open-app-sections':openSimpleInfo('sections');break;
+    case'share-app':shareApp();break;
+    case'premium-request':showToast('Falta asociar el enlace de pago de '+button.dataset.planName+'.');break;
+    case'analysis-request':showToast('Falta configurar el precio y enlace de pago del análisis.');break;
+    case'open-quick-generator':openModal(quickGeneratorMarkup(),'quick-generator');break;
     case'enable-notifications':enableDeviceNotifications();break;
     case'remove-profile-photo':state.profileImage='';save();openProfile();render();showToast('Foto de perfil eliminada.');break;
     case'open-payment':openPayment(button.dataset.plan||'');break;
@@ -2288,12 +2409,14 @@ document.addEventListener('click',async e=>{
       closeModal();createChallenge();break;
     case'open-generator':
       closeModal();
+      survey={...survey,mode:survey.mode||'distance',styles:survey.styles||[],materials:survey.materials||[],goal:survey.goal||[],date:survey.date||''};
       ensureSurveyDate();
       if(selectedDate&&dateInCycle(selectedDate,getCycleWindow())&&selectedDate>=todayISO()&&!state.assignments[selectedDate]){
         survey.date=selectedDate;
       }
       tab='Entrenar';render();openModal(surveyMarkup(),'generator');break;
     case'generate-workout':generateAndOpen();break;
+    case'generate-quick':generateQuickWorkout(button.dataset.kind);break;
     case'generate-challenge':createChallenge();break;
     case'schedule-workout':scheduleWorkout(button.dataset.id);break;
     case'share-workout':shareWorkout(button.dataset.id);break;
