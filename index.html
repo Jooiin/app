@@ -865,6 +865,14 @@ body{background:var(--paper);color:var(--ink)}
 .modal-card{overscroll-behavior:contain}
 .modal-card button,.modal-card a{touch-action:manipulation}
 
+
+/* RENOVACIÓN · HEADER Y ACCIONES */
+.app-top .top-actions .round-icon{width:42px;height:42px;flex:0 0 42px;border-radius:50%;display:grid;place-items:center}
+.app-top .settings-trigger svg{width:21px;height:21px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;fill:none;transition:transform .28s ease}
+.app-top .settings-trigger:active svg{transform:rotate(90deg) scale(.94)}
+.home-feature-link{display:flex;align-items:center;justify-content:flex-end;font-size:25px;line-height:1;font-weight:400;letter-spacing:0}
+.home-shortcut-card small{overflow-wrap:anywhere}
+
 </style>
 </head>
 
@@ -1127,7 +1135,7 @@ function topBar(){
   const sectionTitle=tab==='Entrenar'?'ENTRENAMIENTOS':tab==='Progreso'?'ACTIVIDAD':tab.toUpperCase();
   return `<header class="app-top"><div class="brand">${sectionTitle}</div><div class="top-actions">
     <button class="round-icon calendar-header-trigger ${navAnimation==='Calendario'?'nav-anim-calendario':''}" data-action="open-calendar" aria-label="Abrir calendario" title="Calendario">${icon('Calendario')}</button>
-    <button class="round-icon settings-trigger" data-action="open-settings" aria-label="Abrir información y ajustes" title="Información y ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6Z"/><path d="m19.4 13.5 1.1.9-1.1 1.9-1.4-.5a7.9 7.9 0 0 1-1.5.9l-.2 1.5h-2.2l-.4-1.4a7.8 7.8 0 0 1-1.7 0l-.8 1.2-1.9-1.1.5-1.4a7.9 7.9 0 0 1-.9-1.5l-1.5-.2v-2.2l1.4-.4a7.8 7.8 0 0 1 0-1.7L5.6 8.7l1.1-1.9 1.4.5a7.9 7.9 0 0 1 1.5-.9l.2-1.5H12l.4 1.4a7.8 7.8 0 0 1 1.7 0l.8-1.2 1.9 1.1-.5 1.4a7.9 7.9 0 0 1 .9 1.5l1.5.2v2.2l-1.4.4a7.8 7.8 0 0 1 0 1.6Z"/></svg></button></div></header>`;
+    <button class="round-icon settings-trigger" data-action="open-settings" aria-label="Abrir información y ajustes" title="Información y ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div></header>`;
 }
 function welcome(){
   return `<section class="welcome">
@@ -1994,13 +2002,13 @@ function homePage(){
   return `<div class="page">
     <section class="home-hero home-welcome-card"><div class="eyebrow">NOVA SWIM · TRAINING</div><h1>Hola, ${esc(firstName)}.</h1><p>Cada sesión cuenta. Organiza tu semana y sigue construyendo tu mejor versión en el agua.</p></section>
     <section class="home-shortcuts section">
-      <button class="home-shortcut-card" data-action="open-profile"><span class="shortcut-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c.5-4 3-6 7.5-6s7 2 7.5 6"/></svg></span><span><b>PERFIL</b><small>Tu cuenta e información</small></span><span class="shortcut-chevron">›</span></button>
+      <button class="home-shortcut-card" data-action="open-profile"><span class="shortcut-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c.5-4 3-6 7.5-6s7 2 7.5 6"/></svg></span><span><b>PERFIL</b><small>${esc((state.name||'Atleta').trim())}</small></span><span class="shortcut-chevron">›</span></button>
       <button class="home-shortcut-card" data-tab="Calendario"><span class="shortcut-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4m8-4v4M3 10h18"/></svg></span><span><b>CALENDARIO</b><small>Tu semana de entrenamiento</small></span><span class="shortcut-chevron">›</span></button>
     </section>
     <section class="section card home-week-card"><div class="flex"><div><div class="eyebrow">SEMANA ACTUAL</div><h2 style="margin:5px 0 0">Tu calendario.</h2></div><span class="tag accent">${used}/10 sesiones</span></div><div class="home-week">${week}</div><div id="homeWeekDetail" class="home-week-detail">${homeWeekDetailMarkup(selectedWeekDate)}</div></section>
     <section class="home-feature-grid section">
-      <button class="home-feature-card strength-home-card" data-action="open-strength"><span class="home-feature-icon"><svg viewBox="0 0 24 24"><path d="M4 9v6m3-9v12m10-12v12m3-9v6M7 12h10"/></svg></span><b>FUERZA COMPLEMENTARIA</b><small>Rutinas estructuradas para desarrollar fuerza y rendimiento en el agua.</small><span class="home-feature-link">CONTRATAR <b>›</b></span></button>
-      <button class="home-feature-card analysis-home-card" data-action="open-analysis"><span class="home-feature-icon"><svg viewBox="0 0 24 24"><path d="M3 12c2.2-4 5-6 9-6s6.8 2 9 6c-2.2 4-6 6-9 6s-6.8-2-9-6Z"/><circle cx="12" cy="12" r="2.5"/></svg></span><b>ANÁLISIS DE NADO</b><small>Revisa tu técnica y detecta oportunidades de mejora.</small><span class="home-feature-link">CONTRATAR <b>›</b></span></button>
+      <button class="home-feature-card strength-home-card" data-action="open-strength"><span class="home-feature-icon"><svg viewBox="0 0 24 24"><path d="M4 9v6m3-9v12m10-12v12m3-9v6M7 12h10"/></svg></span><b>FUERZA COMPLEMENTARIA</b><small>Rutinas estructuradas para desarrollar fuerza y rendimiento en el agua.</small><span class="home-feature-link" aria-label="Contratar" title="Contratar">›</span></button>
+      <button class="home-feature-card analysis-home-card" data-action="open-analysis"><span class="home-feature-icon"><svg viewBox="0 0 24 24"><path d="M3 12c2.2-4 5-6 9-6s6.8 2 9 6c-2.2 4-6 6-9 6s-6.8-2-9-6Z"/><circle cx="12" cy="12" r="2.5"/></svg></span><b>ANÁLISIS DE NADO</b><small>Revisa tu técnica y detecta oportunidades de mejora.</small><span class="home-feature-link" aria-label="Contratar" title="Contratar">›</span></button>
     </section>
     <button class="premium-banner section" data-action="open-premium"><span class="premium-banner-icon">✦</span><span><b>NOVA PREMIUM</b><small>Más herramientas para llevar tu natación al siguiente nivel.</small></span><strong>VER PLANES&nbsp; ›</strong></button>
     ${nextWorkout?`<section class="section card next-home-session"><div class="eyebrow">PRÓXIMA SESIÓN</div><div class="flex"><div><h2 style="margin:5px 0">${esc(nextWorkout.title)}</h2><p>${distanceText(nextWorkout.distance)} · ${formatDate(next[0],{weekday:'long',day:'numeric',month:'long'})}</p></div><button class="primary" data-workout="${nextWorkout.id}">VER</button></div></section>`:''}
@@ -2049,7 +2057,6 @@ function calendarPage(){
   const upcoming=upcomingCompetitions(8);
   return `<div class="page"><section class="card"><div class="flex" style="margin-bottom:13px"><button class="round-icon" data-action="month-prev" aria-label="Mes anterior" ${atCurrent?'disabled':''}>‹</button><h2 style="text-transform:capitalize;margin:0">${calendarMonth.toLocaleDateString('es-MX',{month:'long',year:'numeric'})}</h2><button class="round-icon" data-action="month-next" aria-label="Mes siguiente" ${atNext?'disabled':''}>›</button></div><div class="month-grid">${['L','M','M','J','V','S','D'].map(x=>`<div class="month-head">${x}</div>`).join('')}${monthCalendar()}</div><div class="calendar-legend"><span><i></i> Programada</span><span><i class="done-dot"></i> Completada</span></div><p class="notice">Se muestran únicamente el mes actual y el siguiente.</p></section>
     <section class="section card" id="calendarSelectedDetail">${calendarSelectedDetailMarkup(selectedDate)}</section>
-    <section class="section card"><div class="eyebrow">COMPETENCIAS</div><h2 style="margin:6px 0 4px">Próximas competencias.</h2><p>Consulta los calendarios oficiales de eventos.</p><div class="competition-source-links"><a href="https://www.granretto.com/" target="_blank" rel="noopener">GRAN RETTO <span>↗</span></a><a href="https://www.roadto.com.mx/" target="_blank" rel="noopener">ROAD TO <span>↗</span></a></div></section>
   </div>`;
 }
 function calendarSelectedDetailMarkup(dateKey){
