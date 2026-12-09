@@ -8,10 +8,10 @@
 
 <style>
 :root{
-  --paper:#F2F2F7;--white:#fff;--ink:#1C1C1E;--muted:#8E8E93;
+  --paper:#F2F2F7;--white:#FFFFFF;--ink:#1C1C1E;--muted:#8E8E93;
   --line:#D1D1D6;--accent:#007AFF;--accent-soft:#E5F1FF;
   --accent-ink:#0066CC;--green:#34C759;
-  --shadow:0 18px 55px rgba(30,25,50,.12)
+  --shadow:0 18px 55px rgba(0,0,0,.28)
 }
 *{box-sizing:border-box}
 html{background:var(--paper);scroll-behavior:smooth}
@@ -814,6 +814,57 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 @media(max-width:650px){.training-entry-grid{grid-template-columns:1fr}.training-entry-card{min-height:260px}.home-shortcuts{gap:8px}.home-shortcut-card{padding:11px 9px}.home-feature-grid{gap:8px}.home-feature-card{padding:13px;min-height:190px}.premium-banner{align-items:flex-start}.premium-banner strong{font-size:8px}.activity-stat-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:380px){.home-shortcut-card{gap:7px}.shortcut-icon{width:31px;height:31px}.home-shortcut-card b{font-size:9px}.home-feature-card>b{font-size:9px}.premium-banner strong{white-space:normal;text-align:right;max-width:70px}}
 
+
+/* RENOVACIÓN · NAVEGACIÓN, CARRUSEL Y SERVICIOS */
+.navbar{grid-template-columns:repeat(3,minmax(0,1fr))}
+.top-actions{gap:9px}
+.calendar-header-trigger .ico{width:20px;height:20px}
+.settings-back{width:34px;height:34px;flex:0 0 34px;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--ink);font-size:24px;line-height:1;display:grid;place-items:center;transition:background .2s,transform .2s}
+.settings-back:hover{background:var(--accent-soft)}
+.settings-back:active{transform:scale(.92)}
+.modal-head>.settings-back{align-self:flex-start;margin-right:1px}
+.session-list.session-carousel{display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;padding:2px 2px 12px;scroll-snap-type:x mandatory;scroll-padding-inline:2px;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.session-list.session-carousel::-webkit-scrollbar{height:5px}
+.session-list.session-carousel::-webkit-scrollbar-thumb{background:#C7C7CC;border-radius:99px}
+.session-list.session-carousel .session-card{flex:0 0 min(82%,320px);width:min(82%,320px);min-width:250px;scroll-snap-align:start;display:flex;flex-direction:column}
+.session-list.session-carousel .session-card img{width:100%;height:155px;min-height:155px;object-fit:cover}
+.session-list.session-carousel .session-content{flex:1}
+.session-list.session-carousel .session-content .flex{align-items:center;flex-direction:row}
+.session-list.session-carousel .session-content .pill{width:auto}
+.home-feature-card{min-width:0}
+@media(max-width:700px){
+  .session-list.session-carousel{margin-right:-2px;padding-bottom:12px}
+  .session-list.session-carousel .session-card{flex-basis:84vw;width:84vw;max-width:320px;min-width:250px;display:flex}
+  .session-list.session-carousel .session-card img{height:145px;min-height:145px}
+  .session-list.session-carousel .session-content .flex{align-items:center;flex-direction:row}
+  .session-list.session-carousel .session-content .pill{width:auto}
+}
+
+
+/* AJUSTES VISUALES · PALETA ORIGINAL NOVA SWIM */
+body{background:var(--paper);color:var(--ink)}
+.app-top{border:0!important;border-bottom:0!important;box-shadow:none!important}
+.round-icon.settings-trigger{
+  width:32px;height:42px;padding:0;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;color:var(--ink)
+}
+.round-icon.settings-trigger:hover{background:transparent!important;box-shadow:none!important}
+.settings-trigger svg{width:22px;height:22px}
+.nav-news{opacity:1;transform:scale(1.12);transform-origin:50% 50%;transform-box:fill-box}
+.nav-anim-inicio .nav-news{animation:newsPageFlip .68s cubic-bezier(.2,.75,.25,1)}
+@keyframes newsPageFlip{
+  0%{transform:perspective(80px) rotateY(0deg) scale(1.12);transform-origin:left center}
+  45%{transform:perspective(80px) rotateY(-88deg) scale(1.12);transform-origin:left center}
+  100%{transform:perspective(80px) rotateY(0deg) scale(1.12);transform-origin:left center}
+}
+/* El icono de noticias ocupa el mismo espacio visual que los otros iconos. */
+.navbar button .ico{width:20px;height:20px;flex:0 0 20px;overflow:visible}
+.navbar button[data-tab="Inicio"] .nav-news{stroke-width:1.8}
+/* Accesibilidad y estabilidad de ventanas. */
+.modal-backdrop{touch-action:pan-y}
+.modal-card{overscroll-behavior:contain}
+.modal-card button,.modal-card a{touch-action:manipulation}
+
 </style>
 </head>
 
@@ -859,6 +910,7 @@ if(!Number.isFinite(Number(state.cycleGenerations)))state.cycleGenerations=0;
 let tab='Inicio';
 let screenMode=state.planGenerated?'app':'welcome';
 let activeModal=null;
+let settingsOrigin=false;
 let selectedDate=todayISO();
 let selectedWeekDate=todayISO();
 let calendarMonth=new Date(new Date().getFullYear(),new Date().getMonth(),1);
@@ -936,15 +988,16 @@ function openModal(html,type='generic'){
   const holder=document.createElement('div');
   holder.className='modal-backdrop';holder.id='activeModal';
   holder.innerHTML=html;document.body.appendChild(holder);
-  requestAnimationFrame(()=>holder.classList.add('open'));
+  document.body.style.overflow='hidden';
+  requestAnimationFrame(()=>{holder.classList.add('open');const first=holder.querySelector('button:not([disabled]),input,select,textarea');if(first)first.focus({preventScroll:true})});
 }
 function closeModal(animate=true){
   const holder=$('#activeModal');
-  if(!holder){activeModal=null;return}
-  activeModal=null;
-  if(!animate){holder.remove();return}
+  if(!holder){activeModal=null;document.body.style.overflow='';return}
+  activeModal=null;document.body.style.overflow='';
+  if(!animate){holder.remove();document.body.style.overflow='';return}
   holder.classList.remove('open');holder.classList.add('closing');
-  setTimeout(()=>holder.remove(),300);
+  setTimeout(()=>{if(holder.isConnected&&holder.id==='activeModal')holder.remove()},300);
 }
 function getWorkout(id){return state.workouts.find(w=>w.id===id)||null}
 function isCompleted(id){return state.completed.some(x=>x.workoutId===id)}
@@ -963,8 +1016,9 @@ function getCycleWindow(){
 }
 function cycleCount(){
   const month=currentQuotaMonth();
-  if(state.quotaMonth===month)return Number(state.monthlyGenerations??state.cycleGenerations)||0;
-  return state.workouts.filter(workout=>String(workout.createdAt||'').slice(0,7)===month).length;
+  const tagged=state.workouts.filter(workout=>String(workout.createdAt||'').slice(0,7)===month).length;
+  const stored=state.quotaMonth===month?Number(state.monthlyGenerations??state.cycleGenerations)||0:0;
+  return Math.max(tagged,stored);
 }
 function cycleRemaining(){return Math.max(0,10-cycleCount())}
 function dateInCycle(date,window=getCycleWindow()){
@@ -1023,7 +1077,6 @@ function weekdayIndex(date){
 function icon(name,active=tab===name){
   if(name==='Inicio')return `
   <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
-    <g class="nav-home"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></g>
     <g class="nav-news"><rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></g>
   </svg>`;
   if(name==='Entrenar')return `
@@ -1064,7 +1117,7 @@ function nav(){
   n.hidden=screenMode!=='app';
 
   n.innerHTML=screenMode==='app'
-    ?['Inicio','Entrenar','Calendario','Progreso','COACH'].map(t=>`
+    ?['Inicio','Entrenar','Progreso'].map(t=>`
       <button type="button" class="${tab===t?'active':''} ${navAnimation===t?'nav-anim-'+t.toLowerCase():''}" data-tab="${t}">
         ${icon(t,t===tab)}<span>${t==='Entrenar'?'ENTRENAMIENTOS':t==='Progreso'?'ACTIVIDAD':t.toUpperCase()}</span>
       </button>`).join('')
@@ -1073,6 +1126,7 @@ function nav(){
 function topBar(){
   const sectionTitle=tab==='Entrenar'?'ENTRENAMIENTOS':tab==='Progreso'?'ACTIVIDAD':tab.toUpperCase();
   return `<header class="app-top"><div class="brand">${sectionTitle}</div><div class="top-actions">
+    <button class="round-icon calendar-header-trigger ${navAnimation==='Calendario'?'nav-anim-calendario':''}" data-action="open-calendar" aria-label="Abrir calendario" title="Calendario">${icon('Calendario')}</button>
     <button class="round-icon settings-trigger" data-action="open-settings" aria-label="Abrir información y ajustes" title="Información y ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6Z"/><path d="m19.4 13.5 1.1.9-1.1 1.9-1.4-.5a7.9 7.9 0 0 1-1.5.9l-.2 1.5h-2.2l-.4-1.4a7.8 7.8 0 0 1-1.7 0l-.8 1.2-1.9-1.1.5-1.4a7.9 7.9 0 0 1-.9-1.5l-1.5-.2v-2.2l1.4-.4a7.8 7.8 0 0 1 0-1.7L5.6 8.7l1.1-1.9 1.4.5a7.9 7.9 0 0 1 1.5-.9l.2-1.5H12l.4 1.4a7.8 7.8 0 0 1 1.7 0l.8-1.2 1.9 1.1-.5 1.4a7.9 7.9 0 0 1 .9 1.5l1.5.2v2.2l-1.4.4a7.8 7.8 0 0 1 0 1.6Z"/></svg></button></div></header>`;
 }
 function welcome(){
@@ -1541,10 +1595,10 @@ function surveyMarkup(challengeMode=false){
       ${selectedMode==='duration'?`<label class="field">Duración<select id="generatorDuration">${durationOptions.map(v=>`<option value="${v}" ${String(survey.duration||60)===String(v)?'selected':''}>${v} minutos</option>`).join('')}</select></label>`:`<label class="field">Distancia<select id="generatorDistance">${distances.map(v=>`<option value="${v}" ${String(survey.distance||1500)===String(v)?'selected':''}>${v.toLocaleString('es-MX')} metros</option>`).join('')}</select></label>`}
     </section>
     <section class="survey-section"><h3>2. Estilo de nado</h3><div class="options">${multi('styles',['Crol','Espalda','Pecho','Mariposa','Combinado'])}</div></section>
-    <section class="survey-section"><h3>3. ¿Qué día entrenarás?</h3><p class="muted">Elige una fecha libre del calendario.</p><div class="survey-calendar"><div class="month-grid">${['L','M','M','J','V','S','D'].map(x=>`<div class="month-head">${x}</div>`).join('')}${surveyCalendarMarkup()}</div></div><div class="cycle-summary"><span>Fecha seleccionada</span><b>${survey.date?formatDate(survey.date,{weekday:'long',day:'numeric',month:'long'}):'Selecciona un día'}</b></div></section>
+    <section class="survey-section"><h3>3. ¿Qué día entrenarás?</h3><p class="muted">Elige una fecha libre de este mes calendario.</p><div class="survey-calendar"><div class="month-grid">${['L','M','M','J','V','S','D'].map(x=>`<div class="month-head">${x}</div>`).join('')}${surveyCalendarMarkup()}</div></div><div class="cycle-summary"><span>Fecha seleccionada</span><b>${survey.date?formatDate(survey.date,{weekday:'long',day:'numeric',month:'long'}):'Selecciona un día'}</b></div></section>
     <section class="survey-section"><h3>4. Equipamiento <span class="muted">· opcional</span></h3><div class="options">${multi('materials',['Aletas','Paletas','Pull boy','Tabla','Snorkel'])}</div></section>
     <section class="survey-section"><h3>5. Objetivo <span class="muted">· opcional</span></h3><div class="options">${multi('goal',['Técnica','Resistencia','Velocidad','Nado recreativo'])}</div></section>
-    <button class="primary" style="width:100%;margin-top:22px" data-action="generate-workout" ${quotaBlocked?'disabled':''}>${quotaBlocked?'LÍMITE DEL CICLO ALCANZADO':'GENERAR ENTRENAMIENTO'}</button>${quotaBlocked?'<p class="notice">Ya utilizaste tus 10 generaciones de este mes calendario.</p>':''}
+    <button class="primary" style="width:100%;margin-top:22px" data-action="generate-workout" ${quotaBlocked?'disabled':''}>${quotaBlocked?'LÍMITE MENSUAL ALCANZADO':'GENERAR ENTRENAMIENTO'}</button>${quotaBlocked?'<p class="notice">Ya utilizaste tus 10 generaciones de este mes calendario.</p>':''}
   </section>`;
 }
 /* Actualiza las opciones sin reconstruir la ventana ni reiniciar su animación */
@@ -1594,8 +1648,9 @@ function generateQuickWorkout(kind){
     speed:{goal:['Velocidad'],styles:['Crol'],distance:1600,materials:['Sin material'],title:'Velocidad'}
   };
   const preset=presets[kind];if(!preset)return;
-  const date=survey.date&&survey.date>=todayISO()&&!state.assignments[survey.date]?survey.date:todayISO();
-  if(state.assignments[date]){showToast('Ya tienes una sesión asignada para hoy. Elige otra fecha en el generador personalizado.');return}
+  ensureSurveyDate();
+  const date=survey.date&&survey.date>=todayISO()&&!state.assignments[survey.date]?survey.date:'';
+  if(!date){showToast('No quedan fechas libres este mes. Puedes consultar el calendario.');return}
   startNewCycleIfNeeded();
   const workout=buildWorkout({goal:preset.goal,level:['Intermedio'],distance:preset.distance,styles:preset.styles,materials:preset.materials,date});
   workout.title=preset.title;workout.quickGenerated=true;
@@ -1944,8 +1999,8 @@ function homePage(){
     </section>
     <section class="section card home-week-card"><div class="flex"><div><div class="eyebrow">SEMANA ACTUAL</div><h2 style="margin:5px 0 0">Tu calendario.</h2></div><span class="tag accent">${used}/10 sesiones</span></div><div class="home-week">${week}</div><div id="homeWeekDetail" class="home-week-detail">${homeWeekDetailMarkup(selectedWeekDate)}</div></section>
     <section class="home-feature-grid section">
-      <button class="home-feature-card" data-action="open-activity-detail"><span class="home-feature-icon"><svg viewBox="0 0 24 24"><path d="M4 19V5m0 14h17M8 15l3-4 3 2 5-7"/></svg></span><b>ENTRENAMIENTOS GENERADOS</b><small>${state.workouts.length} sesiones en tu biblioteca · ${completed.length} completadas</small><span class="home-feature-link">VER ACTIVIDAD <b>›</b></span></button>
-      <button class="home-feature-card analysis-home-card" data-action="open-analysis"><span class="home-feature-icon"><svg viewBox="0 0 24 24"><path d="M3 12c2.2-4 5-6 9-6s6.8 2 9 6c-2.2 4-5 6-9 6s-6.8-2-9-6Z"/><circle cx="12" cy="12" r="2.5"/></svg></span><b>OBTENER ANÁLISIS</b><small>Revisa tu técnica y detecta oportunidades de mejora.</small><span class="home-feature-link">CONTRATAR <b>›</b></span></button>
+      <button class="home-feature-card strength-home-card" data-action="open-strength"><span class="home-feature-icon"><svg viewBox="0 0 24 24"><path d="M4 9v6m3-9v12m10-12v12m3-9v6M7 12h10"/></svg></span><b>FUERZA COMPLEMENTARIA</b><small>Rutinas estructuradas para desarrollar fuerza y rendimiento en el agua.</small><span class="home-feature-link">CONTRATAR <b>›</b></span></button>
+      <button class="home-feature-card analysis-home-card" data-action="open-analysis"><span class="home-feature-icon"><svg viewBox="0 0 24 24"><path d="M3 12c2.2-4 5-6 9-6s6.8 2 9 6c-2.2 4-6 6-9 6s-6.8-2-9-6Z"/><circle cx="12" cy="12" r="2.5"/></svg></span><b>ANÁLISIS DE NADO</b><small>Revisa tu técnica y detecta oportunidades de mejora.</small><span class="home-feature-link">CONTRATAR <b>›</b></span></button>
     </section>
     <button class="premium-banner section" data-action="open-premium"><span class="premium-banner-icon">✦</span><span><b>NOVA PREMIUM</b><small>Más herramientas para llevar tu natación al siguiente nivel.</small></span><strong>VER PLANES&nbsp; ›</strong></button>
     ${nextWorkout?`<section class="section card next-home-session"><div class="eyebrow">PRÓXIMA SESIÓN</div><div class="flex"><div><h2 style="margin:5px 0">${esc(nextWorkout.title)}</h2><p>${distanceText(nextWorkout.distance)} · ${formatDate(next[0],{weekday:'long',day:'numeric',month:'long'})}</p></div><button class="primary" data-workout="${nextWorkout.id}">VER</button></div></section>`:''}
@@ -1954,12 +2009,12 @@ function homePage(){
 /* ENTRENAR */
 function trainingPage(){
   const all=[...state.workouts],recent=all.slice(0,6),remaining=cycleRemaining(),window=getCycleWindow();
-  return `<div class="page"><section class="generate-box training-quota"><div class="flex"><div><div class="eyebrow">GENERACIONES DEL CICLO</div><div class="quota-number">${remaining}<span class="muted"> / 10 disponibles</span></div></div><span class="tag accent">30 DÍAS</span></div><div class="quota-dots">${Array.from({length:10},(_,i)=>`<i class="${i<Number(window.used||0)?'used':''}"></i>`).join('')}</div><p>${isPremium()?'Tu membresía está activa.':`Tu periodo actual termina el ${formatDate(window.end,{day:'numeric',month:'long',year:'numeric'})}.`}</p></section>
+  return `<div class="page"><section class="generate-box training-quota"><div class="flex"><div><div class="eyebrow">GENERACIONES DEL MES</div><div class="quota-number">${remaining}<span class="muted"> / 10 disponibles</span></div></div><span class="tag accent">MES CALENDARIO</span></div><div class="quota-dots">${Array.from({length:10},(_,i)=>`<i class="${i<Number(window.used||0)?'used':''}"></i>`).join('')}</div><p>${isPremium()?'Tu membresía está activa.':`Tu cupo se renueva el ${formatDate(iso(addDays(parseDate(window.end),1)),{day:'numeric',month:'long',year:'numeric'})}.`}</p></section>
     <section class="training-entry-grid section">
       <article class="training-entry-card">${APP_IMAGES.customGenerator?`<img src="${APP_IMAGES.customGenerator}" alt="Entrenamiento personalizado">`:``}<div class="training-entry-overlay"><span class="eyebrow">A TU MEDIDA</span><h2>Entrenamiento personalizado</h2><p>Elige distancia o duración, estilo, equipamiento y fecha.</p><button class="primary" data-action="open-generator">CONTINUAR</button></div></article>
       <article class="training-entry-card">${APP_IMAGES.quickGenerator?`<img src="${APP_IMAGES.quickGenerator}" alt="Entrenamiento por objetivo">`:``}<div class="training-entry-overlay"><span class="eyebrow">SESIÓN RÁPIDA</span><h2>Entrenamiento por objetivo</h2><p>Genera una sesión con una selección rápida.</p><button class="primary" data-action="open-quick-generator">GENERAR ENTRENAMIENTO</button></div></article>
     </section>
-    <section class="section"><div class="flex"><h2>Mis entrenamientos</h2><span class="tag">${all.length} generados</span></div>${recent.length?`<div class="session-list">${recent.map((w,i)=>sessionCard(w,i)).join('')}</div>`:`<div class="card empty-state"><h3>Aún no tienes sesiones.</h3><p>Elige una de las dos opciones para crear tu primer entrenamiento.</p></div>`}</section></div>`;
+    <section class="section"><div class="flex"><h2>Mis entrenamientos</h2><span class="tag">${all.length} generados</span></div>${recent.length?`<div class="session-list session-carousel">${recent.map((w,i)=>sessionCard(w,i)).join('')}</div>`:`<div class="card empty-state"><h3>Aún no tienes sesiones.</h3><p>Elige una de las dos opciones para crear tu primer entrenamiento.</p></div>`}</section></div>`;
 }
 function sessionCard(w,index=0){
   const done=isCompleted(w.id);
@@ -1994,7 +2049,7 @@ function calendarPage(){
   const upcoming=upcomingCompetitions(8);
   return `<div class="page"><section class="card"><div class="flex" style="margin-bottom:13px"><button class="round-icon" data-action="month-prev" aria-label="Mes anterior" ${atCurrent?'disabled':''}>‹</button><h2 style="text-transform:capitalize;margin:0">${calendarMonth.toLocaleDateString('es-MX',{month:'long',year:'numeric'})}</h2><button class="round-icon" data-action="month-next" aria-label="Mes siguiente" ${atNext?'disabled':''}>›</button></div><div class="month-grid">${['L','M','M','J','V','S','D'].map(x=>`<div class="month-head">${x}</div>`).join('')}${monthCalendar()}</div><div class="calendar-legend"><span><i></i> Programada</span><span><i class="done-dot"></i> Completada</span></div><p class="notice">Se muestran únicamente el mes actual y el siguiente.</p></section>
     <section class="section card" id="calendarSelectedDetail">${calendarSelectedDetailMarkup(selectedDate)}</section>
-    <section class="section card"><div class="eyebrow">COMPETENCIAS</div><h2 style="margin:6px 0 4px">Próximas competencias.</h2><p>Consulta los calendarios oficiales de eventos.</p><div class="competition-source-links"><a href="https://www.granretto.com/" target="_blank" rel="noopener">GRAN RETTO <span>↗</span></a><a href="https://www.roadto.com.mx/" target="_blank" rel="noopener">ROAD TO <span>↗</span></a></div>${upcoming.length?`<div class="competition-list">${upcoming.map(event=>`<div class="competition competition-text-only"><div class="competition-date"><b>${parseDate(event.date).getDate()}</b><small>${parseDate(event.date).toLocaleDateString('es-MX',{month:'short'})}</small></div><div class="competition-copy"><b>${esc(event.name)}</b><small>${esc(event.place)} · ${formatDate(event.date,{day:'numeric',month:'short',year:'numeric'})}</small></div><a href="${esc(event.url)}" target="_blank" rel="noopener">DETALLES ↗</a></div>`).join('')}</div>`:'<p class="notice">No hay eventos próximos cargados en este momento.</p>'}</section>
+    <section class="section card"><div class="eyebrow">COMPETENCIAS</div><h2 style="margin:6px 0 4px">Próximas competencias.</h2><p>Consulta los calendarios oficiales de eventos.</p><div class="competition-source-links"><a href="https://www.granretto.com/" target="_blank" rel="noopener">GRAN RETTO <span>↗</span></a><a href="https://www.roadto.com.mx/" target="_blank" rel="noopener">ROAD TO <span>↗</span></a></div></section>
   </div>`;
 }
 function calendarSelectedDetailMarkup(dateKey){
@@ -2094,7 +2149,7 @@ function sendCoachMessage(){
 function getNovaPlans(){
   return [
     {name:'NOVA START',price:'$1499',period:'MXN · pago mensual',label:'ENTRENAMIENTO PERSONALIZADO',desc:'Entrenamientos diseñados según tu nivel, objetivos y evolución deportiva.',items:['Sesiones adaptadas a tu nivel','Objetivos específicos por entrenamiento','Distribución de cargas y distancias','Actualización según evolución']},
-    {name:'NOVA PERFORMANCE',price:'$599',period:'MXN · pago mensual',label:'FUERZA COMPLEMENTARIA',desc:'Entrenamiento complementario para desarrollar fuerza, estabilidad y rendimiento dentro del agua.',items:['Planificación de fuerza personalizada','Ejercicios de movilidad y estabilidad','Desarrollo de fuerza y potencia','Progresión según objetivos']},
+    {name:'NOVA PERFORMANCE',price:'$599',period:'MXN · pago mensual',label:'FUERZA COMPLEMENTARIA',desc:'Programa de fuerza complementaria para acompañar tu entrenamiento de natación.',items:['Programa de rutinas estructuradas','2 a 3 sesiones por semana','Análisis de técnica con videos demostrativos','Seguimiento de tu progreso']},
     {name:'NOVA COACH',price:'$299',period:'MXN · Por análisis',label:'ANÁLISIS TÉCNICO',desc:'Evaluación técnica para identificar errores y mejorar la eficiencia de tu nado.',items:['Revisión de técnica de nado','1 video de nado (Identificación de 3 áreas de mejora)','Identificación de errores técnicos','Correcciones y recomendaciones','Evaluación de avances']}
   ];
 }
@@ -2223,7 +2278,7 @@ function profileMarkup(){
   const remaining=Math.max(0,10-used);
   const percent=Math.round(used/10*100);
   return `<section class="modal-card profile-modal" role="dialog" aria-modal="true">
-    <div class="modal-head"><div><h2>Mi perfil.</h2></div>
+    <div class="modal-head">${settingsBackMarkup()}<div><h2>Mi perfil.</h2></div>
       <button class="modal-close" data-action="close-modal" aria-label="Cerrar">×</button></div>
     <div class="profile-hero">
       <div class="profile-identity">
@@ -2238,7 +2293,7 @@ function profileMarkup(){
     <div class="profile-plan">
       <div class="eyebrow">PLAN QUE ESTÁS USANDO</div>
       <strong>${esc(plan)}</strong>
-      <small>${isPremium()?'Tu acceso de membresía está activo.':'Este es tu acceso actual en NOVA SWIM. Tu cupo se renueva al iniciar cada mes.'}</small>
+      <small>${isPremium()?'Tu acceso de membresía está activo.':'Este es tu acceso actual en NOVA SWIM. Tu cupo se renueva el primer día de cada mes.'}</small>
       <div class="profile-usage">
         <div class="flex"><span class="eyebrow">CUENTA DE ENTRENAMIENTOS</span><b>${used} <small>/ 10 usados</small></b></div>
         <div class="progress-track"><i style="width:${percent}%"></i></div>
@@ -2247,10 +2302,9 @@ function profileMarkup(){
         <div class="profile-usage-meta"><span>Generaciones utilizadas</span><span>10 por mes calendario</span></div>
       </div>
     </div>
-    ${notificationSettingsMarkup()}
   </section>`;
 }
-function openProfile(){openModal(profileMarkup(),'profile')}
+function openProfile(fromSettings=false){settingsOrigin=!!fromSettings;openModal(profileMarkup(),'profile')}
 
 /* INFORMACIÓN */
 function brandInfoMarkup(){
@@ -2265,29 +2319,37 @@ function openBrandInfo(){openModal(brandInfoMarkup(),'brand')}
 
 /* CENTRO DE INFORMACIÓN Y SERVICIOS */
 function settingsMenuMarkup(){
-  const items=[['open-profile','Cuenta','Datos personales y perfil'],['open-premium','Suscripción','Planes y acceso Premium'],['open-faq','Preguntas y respuestas','Ayuda sobre NOVA SWIM'],['open-terms','Términos y condiciones','Condiciones de uso'],['open-privacy','Aviso de privacidad','Uso y protección de datos'],['open-app-sections','Apartados de la app','Conoce cada herramienta'],['open-analysis','Análisis de nado','Servicio de análisis técnico'],['share-app','Compartir con amigos','Invita a otros nadadores']];
+  const items=[['settings-profile','Cuenta','Datos personales y perfil'],['settings-premium','Suscripción','Planes y acceso Premium'],['settings-faq','Preguntas y respuestas','Ayuda sobre NOVA SWIM'],['settings-terms','Términos y condiciones','Condiciones de uso'],['settings-privacy','Aviso de privacidad','Uso y protección de datos'],['settings-app-sections','Apartados de la app','Conoce cada herramienta'],['settings-analysis','Análisis de nado','Servicio de análisis técnico'],['share-app','Compartir con amigos','Invita a otros nadadores']];
   return `<section class="modal-card settings-modal" role="dialog" aria-modal="true"><div class="modal-head"><div><div class="eyebrow">CENTRO NOVA</div><h2>Información y ajustes.</h2><p>Todo lo que necesitas para gestionar tu experiencia.</p></div><button class="modal-close" data-action="close-modal">×</button></div><div class="settings-menu-list">${items.map(([action,title,desc])=>`<button class="settings-menu-item" data-action="${action}"><span class="settings-menu-symbol">${title==='Cuenta'?'◎':title==='Suscripción'?'✦':title==='Compartir con amigos'?'↗':'›'}</span><span><b>${title}</b><small>${desc}</small></span><strong>›</strong></button>`).join('')}</div></section>`;
 }
-function openSettings(){openModal(settingsMenuMarkup(),'settings')}
+function openSettings(){settingsOrigin=true;openModal(settingsMenuMarkup(),'settings')}
+function settingsBackMarkup(){return settingsOrigin?'<button class="settings-back" type="button" data-action="settings-back" aria-label="Regresar a información y ajustes">‹</button>':'';}
 function simpleInfoMarkup(type){
   const content={
     faq:['PREGUNTAS Y RESPUESTAS','Ayuda NOVA SWIM',[['¿Cómo genero un entrenamiento?','Entra en Entrenamientos y elige una de las dos tarjetas para crear una sesión personalizada o rápida.'],['¿Cuántos entrenamientos puedo generar?','Puedes generar hasta 10 entrenamientos por mes calendario.'],['¿Cómo registro una sesión?','Abre el entrenamiento y pulsa “Registrar en Actividad” al terminar.'],['¿Dónde consulto mis avances?','Entra en Actividad para revisar distancia, sesiones e intensidad.']]],
     terms:['TÉRMINOS Y CONDICIONES','Condiciones de uso',[['Documento pendiente','Este apartado queda preparado para incorporar los términos y condiciones oficiales de NOVA SWIM antes de publicar la aplicación.']]],
     privacy:['AVISO DE PRIVACIDAD','Privacidad de tus datos',[['Documento pendiente','Este apartado queda preparado para incorporar el aviso de privacidad oficial y los datos del responsable del tratamiento.']]],
-    sections:['APARTADOS DE LA APP','Conoce NOVA SWIM',[['Inicio','Resumen de tu cuenta, semana, actividad, análisis y planes.'],['Entrenamientos','Generación personalizada y sesiones rápidas.'],['Calendario','Organización de tus entrenamientos y competencias.'],['Actividad','Distancia acumulada, sesiones e intensidad.'],['Coach','Herramientas y acompañamiento NOVA.']]]
+    sections:['APARTADOS DE LA APP','Conoce NOVA SWIM',[['Inicio','Resumen de tu cuenta, semana, actividad, análisis y planes.'],['Entrenamientos','Generación personalizada y sesiones rápidas.'],['Calendario','Organización de tus entrenamientos y competencias.'],['Actividad','Distancia acumulada, sesiones e intensidad.']]]
   }[type];
-  return `<section class="modal-card settings-modal"><div class="modal-head"><div><div class="eyebrow">${content[0]}</div><h2>${content[1]}.</h2></div><button class="modal-close" data-action="close-modal">×</button></div>${content[2].map(([q,a])=>`<article class="info-qa"><b>${q}</b><p>${a}</p></article>`).join('')}</section>`;
+  return `<section class="modal-card settings-modal"><div class="modal-head">${settingsBackMarkup()}<div><div class="eyebrow">${content[0]}</div><h2>${content[1]}.</h2></div><button class="modal-close" data-action="close-modal">×</button></div>${content[2].map(([q,a])=>`<article class="info-qa"><b>${q}</b><p>${a}</p></article>`).join('')}</section>`;
 }
 function openSimpleInfo(type){openModal(simpleInfoMarkup(type),'info')}
 function premiumMarkup(){
-  const plans=[['NOVA START','$499','1 mensualidad','Acceso mensual a NOVA SWIM'],['NOVA PERFORMANCE','$1,499','1 mensualidad','Experiencia ampliada y herramientas de rendimiento'],['NOVA ELITE','$3,999','3 meses','Acceso por tres meses']];
-  return `<section class="modal-card premium-modal"><div class="modal-head"><div><div class="eyebrow">NOVA SWIM · PREMIUM</div><h2>Elige tu plan.</h2><p>Selecciona la modalidad que mejor se adapte a tus objetivos.</p></div><button class="modal-close" data-action="close-modal">×</button></div><div class="premium-plan-list">${plans.map(([name,price,period,desc],i)=>`<article class="premium-plan ${i===1?'featured':''}"><div class="eyebrow">${i===0?'INICIO':i===1?'RENDIMIENTO':'TRIMESTRAL'}</div><h3>${name}</h3><div class="premium-price">${price}<small>MXN · ${period}</small></div><p>${desc}</p><button class="primary" data-action="premium-request" data-plan-name="${name}" data-plan-price="${price}">CONTRATAR</button></article>`).join('')}</div><p class="notice">Los enlaces de cobro específicos para estas tres modalidades deben asociarse antes de activar el cobro desde la app.</p></section>`;
+  const plans=getNovaPlans();
+  return `<section class="modal-card premium-modal" role="dialog" aria-modal="true" aria-label="Planes NOVA SWIM"><div class="modal-head">${settingsBackMarkup()}<div><div class="eyebrow">NOVA SWIM · PLANES</div><h2>Elige tu programa.</h2><p>Consulta qué incluye cada servicio y continúa al pago seguro.</p></div><button class="modal-close" data-action="close-modal" aria-label="Cerrar">×</button></div><div class="premium-plan-list">${plans.map((plan,i)=>`<article class="premium-plan ${i===1?'featured':''}"><div class="eyebrow">${esc(plan.label)}</div><h3>${esc(plan.name)}</h3><div class="premium-price">${esc(plan.price)}<small>${esc(plan.period)}</small></div><p>${esc(plan.desc)}</p><ul>${plan.items.map(item=>`<li>${esc(item)}</li>`).join('')}</ul><button class="primary" data-action="open-payment" data-plan="${esc(plan.name)}">CONTRATAR</button></article>`).join('')}</div><p class="notice">El pago se realiza en Mercado Pago. La activación automática de membresías requiere una integración de pagos con servidor.</p></section>`;
 }
-function openPremium(){openModal(premiumMarkup(),'premium')}
+function openPremium(fromSettings=false){settingsOrigin=!!fromSettings;openModal(premiumMarkup(),'premium')}
 function analysisMarkup(){
-  return `<section class="modal-card analysis-modal"><div class="modal-head"><div><div class="eyebrow">NOVA SWIM · SERVICIO DE PAGO</div><h2>Análisis de nado.</h2><p>Identifica oportunidades de mejora y recibe observaciones técnicas de tu estilo.</p></div><button class="modal-close" data-action="close-modal">×</button></div><div class="analysis-image-grid">${APP_IMAGES.analysisOne?`<img src="${APP_IMAGES.analysisOne}" alt="Análisis técnico de natación">`:``}${APP_IMAGES.analysisTwo?`<img src="${APP_IMAGES.analysisTwo}" alt="Evaluación de técnica de natación">`:``}</div><div class="analysis-detail"><h3>¿Qué incluye?</h3><ul><li>Revisión de tu video de nado.</li><li>Identificación de áreas prioritarias de mejora.</li><li>Correcciones y recomendaciones técnicas.</li></ul></div><button class="primary" style="width:100%" data-action="analysis-request">CONTRATAR ANÁLISIS</button><p class="notice">Servicio de pago. El costo y el enlace de contratación se confirmarán antes de habilitar el cobro.</p></section>`;
+  return `<section class="modal-card analysis-modal"><div class="modal-head">${settingsBackMarkup()}<div><div class="eyebrow">NOVA SWIM · SERVICIO DE PAGO</div><h2>Análisis de nado.</h2><p>Identifica oportunidades de mejora y recibe observaciones técnicas de tu estilo.</p></div><button class="modal-close" data-action="close-modal">×</button></div><div class="analysis-image-grid">${APP_IMAGES.analysisOne?`<img src="${APP_IMAGES.analysisOne}" alt="Análisis técnico de natación">`:``}${APP_IMAGES.analysisTwo?`<img src="${APP_IMAGES.analysisTwo}" alt="Evaluación de técnica de natación">`:``}</div><div class="analysis-detail"><h3>¿Qué incluye?</h3><ul><li>Revisión de tu video de nado.</li><li>Identificación de áreas prioritarias de mejora.</li><li>Correcciones y recomendaciones técnicas.</li></ul></div><button class="primary" style="width:100%" data-action="open-payment" data-plan="NOVA COACH">CONTRATAR ANÁLISIS</button><p class="notice">$299 MXN · pago por análisis. El pago se realiza mediante Mercado Pago.</p></section>`;
 }
-function openAnalysis(){openModal(analysisMarkup(),'analysis')}
+function openAnalysis(fromSettings=false){settingsOrigin=!!fromSettings;openModal(analysisMarkup(),'analysis')}
+function strengthMarkup(){
+  return `<section class="modal-card analysis-modal"><div class="modal-head"><div><div class="eyebrow">NOVA SWIM · SERVICIO DE PAGO</div><h2>Fuerza complementaria.</h2><p>Un programa estructurado para desarrollar fuerza y complementar tu rendimiento en natación.</p></div><button class="modal-close" data-action="close-modal">×</button></div>
+    <div class="analysis-detail"><h3>¿Qué incluye?</h3><ul><li>Programa de rutinas estructuradas.</li><li>2 a 3 sesiones por semana.</li><li>Análisis de técnica con videos demostrativos.</li><li>Seguimiento de tu progreso.</li></ul></div>
+    <button class="primary" style="width:100%" data-action="open-payment" data-plan="NOVA PERFORMANCE">CONTRATAR FUERZA COMPLEMENTARIA</button>
+    <p class="notice">$599 MXN · pago mensual. El pago se procesa mediante el enlace configurado de Mercado Pago.</p></section>`;
+}
+function openStrength(){settingsOrigin=false;openModal(strengthMarkup(),'strength')}
 function shareApp(){
   const shareData={title:'NOVA SWIM',text:'Entrena con dirección. Conoce NOVA SWIM.',url:SITE_URL};
   if(navigator.share){navigator.share(shareData).catch(()=>{});return}
@@ -2312,6 +2374,7 @@ function render(){
 
 /* EVENTOS */
 document.addEventListener('click',async e=>{
+  if(e.target.id==='activeModal'&&e.target.classList.contains('modal-backdrop')){closeModal();return}
   const planFeature=e.target.closest('[data-plan-index]');
   if(planFeature){openPlanDetail(Number(planFeature.dataset.planIndex));return}
   const button=e.target.closest('button');if(!button)return;
@@ -2335,6 +2398,13 @@ document.addEventListener('click',async e=>{
 
   if(button.dataset.surveySingle){
     const key=button.dataset.surveySingle;
+    if(key==='mode'){
+      const modal=$('#activeModal');
+      const distanceValue=modal?.querySelector('#generatorDistance')?.value;
+      const durationValue=modal?.querySelector('#generatorDuration')?.value;
+      if(distanceValue)survey.distance=Number(distanceValue);
+      if(durationValue)survey.duration=Number(durationValue);
+    }
     survey[key]=key==='level'?[button.dataset.value]:button.dataset.value;
     if(key==='mode')survey.mode=button.dataset.value;
     refreshSurveyModal();
@@ -2388,16 +2458,26 @@ document.addEventListener('click',async e=>{
     }
     case'open-profile':openProfile();break;
     case'open-settings':openSettings();break;
+    case'open-calendar':closeModal();tab='Calendario';navAnimation='Calendario';render();break;
+    case'open-strength':openStrength();break;
     case'open-premium':openPremium();break;
     case'open-analysis':openAnalysis();break;
+    case'settings-back':openSettings();break;
+    case'settings-profile':openProfile(true);break;
+    case'settings-premium':openPremium(true);break;
+    case'settings-faq':settingsOrigin=true;openSimpleInfo('faq');break;
+    case'settings-terms':settingsOrigin=true;openSimpleInfo('terms');break;
+    case'settings-privacy':settingsOrigin=true;openSimpleInfo('privacy');break;
+    case'settings-app-sections':settingsOrigin=true;openSimpleInfo('sections');break;
+    case'settings-analysis':openAnalysis(true);break;
     case'open-activity-detail':closeModal();tab='Progreso';navAnimation='Progreso';render();break;
     case'open-faq':openSimpleInfo('faq');break;
     case'open-terms':openSimpleInfo('terms');break;
     case'open-privacy':openSimpleInfo('privacy');break;
     case'open-app-sections':openSimpleInfo('sections');break;
     case'share-app':shareApp();break;
-    case'premium-request':showToast('Falta asociar el enlace de pago de '+button.dataset.planName+'.');break;
-    case'analysis-request':showToast('Falta configurar el precio y enlace de pago del análisis.');break;
+    case'premium-request':openPayment(button.dataset.planName||'');break;
+    case'analysis-request':openPayment('NOVA COACH');break;
     case'open-quick-generator':openModal(quickGeneratorMarkup(),'quick-generator');break;
     case'enable-notifications':enableDeviceNotifications();break;
     case'remove-profile-photo':state.profileImage='';save();openProfile();render();showToast('Foto de perfil eliminada.');break;
@@ -2445,6 +2525,8 @@ document.addEventListener('input',e=>{
   if(e.target.id==='challengeName')survey.challengeName=e.target.value;
 });
 document.addEventListener('change',e=>{
+  if(e.target.id==='generatorDistance')survey.distance=Number(e.target.value);
+  if(e.target.id==='generatorDuration')survey.duration=Number(e.target.value);
   if(e.target.id==='workoutDate'){
     // La fecha se guarda únicamente al pulsar Guardar fecha.
   }
@@ -2455,10 +2537,12 @@ document.addEventListener('change',e=>{
   }
 });
 document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&$('#activeModal')){e.preventDefault();closeModal();return}
   if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-plan-index]')){
     e.preventDefault();openPlanDetail(Number(e.target.dataset.planIndex));
   }
 });
+document.addEventListener('submit',e=>{if(e.target.id==='paymentForm')e.preventDefault()});
 
 if(state.planGenerated)screenMode='app';
 else screenMode='welcome';
